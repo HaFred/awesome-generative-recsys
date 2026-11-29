@@ -200,6 +200,8 @@
 - Quality-Aware Collaborative Multi-Positive Contrastive Learning for Sequential Recommendation (QCMP-CL)
 - UFRec: Uncertainty-Guided Future Learning for Sequential Recommendation
 - LUMIR: Decoupled Multimodal Representation Learning from Heterogeneous Data for Next-POI Recommendation (LUMIR) — University of Klagenfurt, arXiv 2611.14004 [opensource]
+- NDL: Proactive Dimension-Adaptive Denoising for Graph Collaborative Filtering via Representation Coherence (NDL) — Netease Media Group, arXiv 2611.11801
+- DuTri: Dual-Branch Modeling with Triadic Factorization for Multimodal Multi-Scenario Recommendation (DuTri) — Shenzhen University, arXiv 2610.36836
 
 ### Conversational
 - Dialogue Generation for Conversational Recommendation Using User Search Interactions and Knowledge Graphs (SearCl) — KAIST & LG Electronics, arXiv 2610.25182
@@ -295,6 +297,7 @@
 - TokenFormer V2: Breaking the Resolution-Complexity Dilemma in Unified Recommendation (TokenFormer V2) — Tencent, arXiv 2611.19074
 - X-split Argus: Learning Reusable History Tokens for Efficient CTR Prediction (X-split Argus) — Yandex, arXiv 2611.24283 (candidate-independent reusable history tokens, +4.65% ACV online)
 - DNA: Unlocking Depth Scaling in CTR Models (DNA) — Alibaba Group / Taobao Search, arXiv 2611.25659 (Dual-stream Nexus Attention lets long behaviour sequences evolve with depth; deployed, +0.8% CTR / +0.5% GMV online)
+- TRIP: Rethinking Positional Encoding and Interaction Granularity for CTR Prediction (TRIP) — Wuhan University / Tencent / Peking University, arXiv 2610.37140
 
 ### Data Generation / Synthetic Data
 - From Clicks to Intent: Cross-Platform Session Embeddings with LLM-Distilled Taxonomy for Financial Services Recommendations
@@ -319,6 +322,7 @@
 - Denoising Implicit Feedback for Cold-start Recommendation (DIF)
 - When Recommendation Denoising Meets Popularity Bias: Understanding and Mitigating Their Interaction (PAD)
 - GroundedGEO: Auditing the Evidence Gap in Generative Search Rankings (GroundedGEO) — Shenzhen University, arXiv 2609.25189
+- NDL: Proactive Dimension-Adaptive Denoising for Graph Collaborative Filtering via Representation Coherence (NDL) — Netease Media Group, arXiv 2611.11801
 
 ### Diagnostics / Analysis
 - LIME-Rec: Auditing Semantic Gains in Sequential Recommendation (LIME-Rec)
@@ -407,6 +411,7 @@
 - Optimizing Effective Training Time for Large-Scale Recommendation Systems — Meta, arXiv 2610.02057
 - GroundedGEO: Auditing the Evidence Gap in Generative Search Rankings (GroundedGEO) — Shenzhen University, arXiv 2609.25189
 - RecoGEM: A Serving System for Production-Scale Generative Recommendation (RecoGEM) — The University of Hong Kong / Kuaishou, arXiv 2611.12296
+- FI-ITEP: Intelligent Embedding Pruning for Large-Scale Recommendation Models (FI-ITEP) — Meta, arXiv 2611.25288
 
 ### Evaluation / Benchmark
 - The Recall Ceiling of LLM Recommendation Reranking (RecallCeiling) — University of Southern California, arXiv 2609.27953
@@ -492,6 +497,8 @@
 - Learning the Platform, Not the Learner: Sequencing Shortcuts in the Offline Evaluation of Educational Recommender Systems and LLM Rankers — ENSAD / Hassan II University of Casablanca, arXiv 2611.33240 [opensource; syllabus-aware checklist and lift-over-structure package]
 - Agentic Waterfall: An Intent-Driven Information Discovery Framework for Reclaiming User Control in the Attention Economy — 2012 Laboratories, Huawei, arXiv 2611.34407 [opensource; 50 trajectories, 300 checkpoints, replay + blind evaluation]
 - Finding the Right Balance: Relevance and Diversity in LLM Retrieval — Université du Québec à Trois-Rivières, arXiv 2610.09412 [opensource]
+- CHO-Bench: How Do Context Hints Affect Ad Rankings in LLM Advertising? (CHO-Bench) — National University of Singapore / PyroWis AI, arXiv 2611.11955
+- LapPE: Enriching Sequential Recommendation with Graph Laplacian Positional Embeddings (LapPE) — HSE University, CIKM 2026, arXiv 2609.31253
 
 ### Fairness
 - What Gets Hacked in a Collaborative Reward for LLM Recommenders: The Part That Does Not Depend on the User (LLM4Rec-CF-Bias) — University of California, San Diego, arXiv 2611.07588 [opensource]
@@ -594,6 +601,7 @@
 
 ### Feature Selection
 - LeAP: Learnable Adaptive Permutation for Feature Selection in Heterogeneous and Sparse Recommender Systems (LeAP)
+- FI-ITEP: Intelligent Embedding Pruning for Large-Scale Recommendation Models (FI-ITEP) — Meta, arXiv 2611.25288
 
 ### Federated Recommendation
 - Beyond Centralization: User-Controlled Federated Recommendations in Practice
@@ -1015,6 +1023,8 @@
 - BehaveRec: When Does Long-Term Behavioral History Help Sequential Recommendation? — Walmart Global Tech, arXiv 2610.36239 (GraphSAGE over a user-user graph from behavioral-embedding similarity)
 - Generative Learning on Dynamic Text-Attributed Graphs — SID decoding over dynamic text-attributed graphs
 - MKGE: Grounding User Preferences in Shared Multimodal Concepts for Recommendation — Fudan University, WSDM 2027, arXiv 2611.34436 [opensource; multimodal KG with canonical concept vocabulary and dual-path preference modelling]
+- NDL: Proactive Dimension-Adaptive Denoising for Graph Collaborative Filtering via Representation Coherence (NDL) — Netease Media Group, arXiv 2611.11801
+- LapPE: Enriching Sequential Recommendation with Graph Laplacian Positional Embeddings (LapPE) — HSE University, CIKM 2026, arXiv 2609.31253
 
 ### Group Recommendation
 - AgentGR: Semantic-aware Agentic Group Decision-Making Simulator for Group Recommendation
@@ -1298,6 +1308,9 @@
 - Towards Efficient Whole Page Ranking with One-Pass Inference (MIS) — Meta Platforms, Inc., arXiv 2611.05542
 - ECHO: Efficient Cascade with Homogeneous Operators for Distillation-Guided 100K-Sequence Modeling — Kuaishou Technology, arXiv 2610.28569
 - Unified Heterogeneous Feature Interaction via Effective-Rank Scaling for Recommender Systems (HiRank) — Alibaba Group / Renmin University of China, arXiv 2610.35318
+- CHO-Bench: How Do Context Hints Affect Ad Rankings in LLM Advertising? (CHO-Bench) — National University of Singapore / PyroWis AI, arXiv 2611.11955
+- FI-ITEP: Intelligent Embedding Pruning for Large-Scale Recommendation Models (FI-ITEP) — Meta, arXiv 2611.25288
+- DuTri: Dual-Branch Modeling with Triadic Factorization for Multimodal Multi-Scenario Recommendation (DuTri) — Shenzhen University, arXiv 2610.36836
 
 ### Inference
 - CompRank: Efficient LLM Reranking via Token-Level Compression and Decoding-Free Scoring (CompRank)
@@ -1366,6 +1379,8 @@
 - Speculative Decoding for Semantic-ID-Based Generative Recommendations (SIDECAR) — Etsy Inc., arXiv 2611.32855 (tree-attention draft verification replaces L sequential beam-search calls)
 - GistRank: Gist-Compressed Listwise Ranking with Large Language Models — Southwest University / Tencent Yuanbao Team, arXiv 2610.39610
 - ECHO: Efficient Cascade with Homogeneous Operators for Distillation-Guided 100K-Sequence Modeling — Kuaishou Technology, arXiv 2610.28569
+- MARS-MR: Multi-resolution Adaptive Routing for Sequential Recommendation (MARS-MR) — Duke University / Meta, arXiv 2610.07505
+- DSRec: Dual-Interest Sequential Product Recommendation With Multi-Granular SSM (DSRec) — Hong Kong University of Science and Technology, arXiv 2609.21548
 
 ### Infrastructure / Serving
 - FlashVector: Agent for Hierarchical Model Serving Stack Optimization (FlashVector) — Stanford University / Unity
@@ -1391,6 +1406,7 @@
 - Weight Coding: Evolving Web-Scale Recommenders through Direct Weight Edits with LLM Agents (Weight Coding) — Pinterest, Inc. — arXiv 2611.29613
 
 - Speculative Decoding for Semantic-ID-Based Generative Recommendations (SIDECAR) — Etsy Inc., arXiv 2611.32855 (per-request approximation factor for quality-aware serving and early stopping)
+- FI-ITEP: Intelligent Embedding Pruning for Large-Scale Recommendation Models (FI-ITEP) — Meta, arXiv 2611.25288
 
 ### Knowledge Distillation
 - BAHSD: Bridging the Long-tail Gap via Adaptive Distillation in Black-box Sequential Recommendation (BAHSD)
@@ -1725,6 +1741,7 @@
 - Agentic Waterfall: An Intent-Driven Information Discovery Framework for Reclaiming User Control in the Attention Economy — 2012 Laboratories, Huawei, arXiv 2611.34407 [opensource; intent-driven LM feed controller]
 - Learning the Platform, Not the Learner: Sequencing Shortcuts in the Offline Evaluation of Educational Recommender Systems and LLM Rankers — ENSAD / Hassan II University of Casablanca, arXiv 2611.33240 [opensource; 0.5B-7B LLM rankers under plausible negatives]
 - Who Chooses How Preferences Are Aggregated? Auditing Aggregation-Rule Authority in LLM-Based Group Recommendation — Independent Researcher, arXiv 2608.23966
+- CHO-Bench: How Do Context Hints Affect Ad Rankings in LLM Advertising? (CHO-Bench) — National University of Singapore / PyroWis AI, arXiv 2611.11955
 
 ### Memory Augmentation
 - HEM-Med: A Hierarchical Agentic Memory Framework for Safe Multi-Center Medication Recommendation (HEM-Med) — Qilu University of Technology / UTS, arXiv 2610.20191
@@ -1754,6 +1771,7 @@
 - RecGroupMemory: Feedback-Aware Cohort Memory for E-Commerce Recommendation (RecGroupMemory) — Taobao & Tmall / Alibaba, arXiv 2611.02453 (cohort-level group profiles stored as memory, revised by prior-day feedback with validation checks)
 - Action-On-Item Preference Flow: A Shared Event Schema for Predictive and Generative Personalization (PerTIDE) — Dhirubhai Ambani University / IIT Delhi, NeurIPS 2026, arXiv 2610.01375 (shared reusable user-memory update mechanism across movie, news and dialogue histories)
 - WASP: Continual Weight Adaptation for Streaming LLM Personalization (WASP) — The University of Texas at Austin / Tsinghua University / National University of Singapore — arXiv 2611.30134
+- MARS-MR: Multi-resolution Adaptive Routing for Sequential Recommendation (MARS-MR) — Duke University / Meta, arXiv 2610.07505
 
 ### Model / Architecture
 - Affective Music Recommendation: A Rollout-Based World Model for Offline Preference Optimization (AMRS)
@@ -1833,6 +1851,10 @@
 - Towards Efficient Whole Page Ranking with One-Pass Inference (MIS) — Meta Platforms, Inc., arXiv 2611.05542
 - GistRank: Gist-Compressed Listwise Ranking with Large Language Models — Southwest University / Tencent Yuanbao Team, arXiv 2610.39610
 - Unified Heterogeneous Feature Interaction via Effective-Rank Scaling for Recommender Systems (HiRank) — Alibaba Group, arXiv 2610.35318
+- TRIP: Rethinking Positional Encoding and Interaction Granularity for CTR Prediction (TRIP) — Wuhan University / Tencent / Peking University, arXiv 2610.37140
+- DuTri: Dual-Branch Modeling with Triadic Factorization for Multimodal Multi-Scenario Recommendation (DuTri) — Shenzhen University, arXiv 2610.36836
+- MARS-MR: Multi-resolution Adaptive Routing for Sequential Recommendation (MARS-MR) — Duke University / Meta, arXiv 2610.07505
+- DSRec: Dual-Interest Sequential Product Recommendation With Multi-Granular SSM (DSRec) — Hong Kong University of Science and Technology, arXiv 2609.21548
 
 ### MoE
 - Generative Large-Scale Pre-trained Models for Automated Ad Bidding Optimization
@@ -1962,6 +1984,7 @@
 - C3H: Compression-to-Consensus Criteria Hijacking in Multimodal LLM Recommender Systems (C3H) — Nanyang Technological University, NeurIPS 2026, arXiv 2611.32780 (cross-modal cue selection and constrained text/image edits)
 - MKGE: Grounding User Preferences in Shared Multimodal Concepts for Recommendation — Fudan University, WSDM 2027, arXiv 2611.34436 [opensource; canonical concepts induced from item images and titles]
 - CAMAR: Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation — Hangzhou Dianzi University / NetEase Cloud Music, arXiv 2611.33628 (text / vision / audio residual-quantized semantic IDs)
+- DuTri: Dual-Branch Modeling with Triadic Factorization for Multimodal Multi-Scenario Recommendation (DuTri) — Shenzhen University, arXiv 2610.36836
 
 ### Optimizer
 - MuonRec
@@ -2579,6 +2602,10 @@
 - CAMAR: Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation — Hangzhou Dianzi University / NetEase Cloud Music, arXiv 2611.33628 (multi-domain sequential rec with invariant / specific preference disentanglement)
 - ECHO: Efficient Cascade with Homogeneous Operators for Distillation-Guided 100K-Sequence Modeling — Kuaishou Technology, arXiv 2610.28569
 - Unified Heterogeneous Feature Interaction via Effective-Rank Scaling for Recommender Systems (HiRank) — Alibaba Group, arXiv 2610.35318
+- TRIP: Rethinking Positional Encoding and Interaction Granularity for CTR Prediction (TRIP) — Wuhan University / Tencent / Peking University, arXiv 2610.37140
+- MARS-MR: Multi-resolution Adaptive Routing for Sequential Recommendation (MARS-MR) — Duke University / Meta, arXiv 2610.07505
+- LapPE: Enriching Sequential Recommendation with Graph Laplacian Positional Embeddings (LapPE) — HSE University, CIKM 2026, arXiv 2609.31253
+- DSRec: Dual-Interest Sequential Product Recommendation With Multi-Granular SSM (DSRec) — Hong Kong University of Science and Technology, arXiv 2609.21548
 
 ### Survey
 - Rethinking Fairness in LLM-Based Recommender Systems: A Survey
@@ -2589,6 +2616,7 @@
 ### Temporal Stability / Feature Pruning
 - Decomposing Staleness in Recommender Systems: A Dual-Filter Framework for Supersession and Decay (SDF)
 - Fortress: A Case Study in Stabilizing Search Recommendations
+- FI-ITEP: Intelligent Embedding Pruning for Large-Scale Recommendation Models (FI-ITEP) — Meta, arXiv 2611.25288
 
 ### Training Systems / NPU Optimization
 - Not Only NTP: Extending Training Signal Coverage for Generative Recommendation (NONTP) — Meituan, arXiv 2607.12277
