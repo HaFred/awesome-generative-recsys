@@ -103,6 +103,7 @@
 - Agentic Waterfall: An Intent-Driven Information Discovery Framework for Reclaiming User Control in the Attention Economy — 2012 Laboratories, Huawei, arXiv 2611.34407 [opensource; LM controller with persistent user state coordinating retrieval, ranking and state updates]
 - REI: Learning Ideation from Repository Evolution (REI) — Alibaba Group / Wuhan University / MBZUAI, arXiv 2611.33183 [partial SPOD release]
 - CC-Gittins: Cost-Efficient Pareto Recommendation for LLM Agentic Workflows (CC-Gittins) — Columbia University / Microsoft, NeurIPS 2026 RAAAI, arXiv 2610.26676 [opensource]
+- OEAR: Experience-Driven Online Learning for Agentic Recommender Systems (OEAR) — Griffith University / Chongqing University / The University of Queensland, arXiv 2611.36008 (on-policy experience distillation from runtime trajectories into the agent backbone)
 
 ### Beam Search / Constrained Decoding
 - ReGen: Controllable Generative Recommendation via Guided Token Refinement (ReGen) — XJTLU / U Liverpool / PolyU, arXiv 2610.28642 [opensource]
@@ -154,6 +155,8 @@
 
 - Speculative Decoding for Semantic-ID-Based Generative Recommendations (SIDECAR) — Etsy Inc., arXiv 2611.32855 (single-pass tree-attention draft scoring with certified exact top-K over constrained SID trie)
 - Towards Efficient Whole Page Ranking with One-Pass Inference (MIS) — Meta Platforms, Inc., arXiv 2611.05542
+- MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan's Local-Life Services (MT-STAR) — Meituan, arXiv 2611.36946 (beam-guided preference optimization with request-dependent spatiotemporal accessibility)
+- HPD: Hierarchy-Preserving Masked Discrete Diffusion for Generative Recommendation (HPD) — Meta / University of Illinois Urbana-Champaign, arXiv 2611.37093 (catalog-constrained coarse-to-fine beam decoding)
 
 ### Cold-Start
 - Beyond Item IDs: Scaling Short-Form-Video Recommendation via Semantic-Native Long Sequence Modeling
@@ -311,6 +314,7 @@
 - More Than a Score: Reinforcement Learning with Verbalized Feedback for Generative Recommendation (VerRec) — Tencent Inc. / NUS / CUHK, arXiv 2611.22410
 - Evidence Before Sampling: Interpretable Implicit Negative Candidate Discovery for Recommendation (Neg-Cand-ID) — Michigan State University / Intuit, WSDM 2027, arXiv 2610.07708 (support/informativeness/product-relevance scored symbolic rules interpreted by an LLM; 42-file official code, 7/10 opensource)
 - From Head to Tail: LLM-Augmented Sequential Recommendation and Trade-off Optimization (From Head to Tail) — Applied AI Research, Comcast / Carnegie Mellon University — GRAIL 2026, arXiv 2611.31052
+- FA-BUHS: Fairness-Aware Biased User History Synthesis (FA-BUHS) — IIT Patna / Sony Research India, arXiv 2611.35573 (fairness-constrained synthetic interaction histories before representation learning)
 
 - RecipeADQA: A User-aware Question-Answering Dataset for Multi-Constraint Recipe Recommendation (RecipeADQA) — Hiroshima University, ADMA 2026, arXiv 2611.31259 (behavior-driven LLM preference extraction into KG-schema multi-constraint QA pairs)
 - OneQuery: Unified Sequence-to-Structure Generation for Multilingual E-commerce Query Understanding — Xiamen University / Alibaba Group / Harbin Institute of Technology, Shenzhen, WSDM 2027 Findings, arXiv 2611.33653 (synthetic-data augmented joint SFT plus RL alignment)
@@ -355,6 +359,7 @@
 - Generative News Recommendation Reproduces Popularity: A Memorization-Based Analysis — Nikkei Inc., ABCSS2026 @ IEEE BigData 2026, arXiv 2611.25606 (string-level memorization as a mechanism behind popularity concentration in text-based gen-rec)
 - Candidate-dependent residual routing trades top-of-list accuracy for recall in sequential recommendation — NDCG@10 flat, Recall@10 +1.81%, MRR -1.09%
 - Beyond Relevance: An Empirical Study of Multimodal LLMs for Diversity-Aware Recommendation Reranking (Beyond Relevance) — Amazon — arXiv 2611.28379
+- GEI-Based: Unpacking Provider Exposure Unfairness via the Generalized Entropy Index (GEI-Based) — Hefei University of Technology, arXiv 2611.36599 (alpha-swept inequality profiling, ranking-reversal and between/within-group attribution)
 
 - Towards Realistic Evaluation of Uncertainty Quantification for LLM-Based Recommender Systems (RecUQ) — University of Wisconsin-Madison / UCLA / Northwestern University, TMLR 2026, arXiv 2611.33036 (fixed-ranking protocol reveals backbone-dependent UQ monitor ordering)
 - Learning the Platform, Not the Learner: Sequencing Shortcuts in the Offline Evaluation of Educational Recommender Systems and LLM Rankers — ENSAD / Hassan II University of Casablanca, arXiv 2611.33240 [opensource; structure-only predictors reach a median 95% of best-model accuracy]
@@ -395,6 +400,7 @@
 - OT-FlowRec: Optimal Transport-Guided Multi-Bridge Flow for Multimodal Sequential Recommendation (OT-FlowRec) — Nanjing University of Science and Technology, arXiv 2610.16038
 - DPE-Rec: Diversity-Preserving and Efficient Diffusion Language Model Recommendation for Bundle Construction (DPE-Rec) — Arizona State University, arXiv 2610.34700
 - When Diffusion Recommenders Stop Sampling: Preserving Generative Diversity (DARTS) — ISIR, Sorbonne Université, arXiv 2610.36954
+- HPD: Hierarchy-Preserving Masked Discrete Diffusion for Generative Recommendation (HPD) — Meta / University of Illinois Urbana-Champaign, arXiv 2611.37093 (prefix-independent masking within each SID and full self-attention across items)
 - BrowseFlow: Sparse Event Flow Matching for Generative User Simulation (BrowseFlow) — Tsinghua University / Taobao & Tmall Group of Alibaba, arXiv 2610.41374 (conditional discrete flow matching over sparse key events)
 - Pathwise Alignment for Collaborative Filtering: Bilateral Conditional Flow Regularization (PACF) — University of Technology Sydney / Hong Kong Polytechnic University, arXiv 2610.15506
 - CONCORD-Rec: Catalog-Conditioned Modality Utility for Semantic-ID Diffusion Recommendation (CONCORD-Rec) — Tencent / UCAS / BUPT, arXiv 2611.23710 (reliability-conditioned discrete diffusion recommender with counterfactual utility supervision)
@@ -494,6 +500,7 @@
 
 - Towards Realistic Evaluation of Uncertainty Quantification for LLM-Based Recommender Systems (RecUQ) — University of Wisconsin-Madison / UCLA / Northwestern University, TMLR 2026, arXiv 2611.33036 (eight UQ signals compared on identical issued rankings)
 - RecipeADQA: A User-aware Question-Answering Dataset for Multi-Constraint Recipe Recommendation (RecipeADQA) — Hiroshima University, ADMA 2026, arXiv 2611.31259 (128,465 natural-language multi-constraint recipe recommendation questions)
+- GEI-Based: Unpacking Provider Exposure Unfairness via the Generalized Entropy Index (GEI-Based) — Hefei University of Technology, arXiv 2611.36599 (configurable exposure-fairness diagnostic on three real-world datasets; MIT repo)
 - Learning the Platform, Not the Learner: Sequencing Shortcuts in the Offline Evaluation of Educational Recommender Systems and LLM Rankers — ENSAD / Hassan II University of Casablanca, arXiv 2611.33240 [opensource; syllabus-aware checklist and lift-over-structure package]
 - Agentic Waterfall: An Intent-Driven Information Discovery Framework for Reclaiming User Control in the Attention Economy — 2012 Laboratories, Huawei, arXiv 2611.34407 [opensource; 50 trajectories, 300 checkpoints, replay + blind evaluation]
 - Finding the Right Balance: Relevance and Diversity in LLM Retrieval — Université du Québec à Trois-Rivières, arXiv 2610.09412 [opensource]
@@ -592,6 +599,8 @@
 - PGPO: Prototype-Guided Progressive Obfuscation for Privacy-Preserving LLM-Enhanced Recommendation (PGPO) — Zhejiang University, EMNLP 2026, arXiv 2611.23236 [opensource; relational fidelity defends sensitive attributes against inversion attacks]
 - Generative News Recommendation Reproduces Popularity: A Memorization-Based Analysis — Nikkei Inc., arXiv 2611.25606 (popularity-bias / information-diversity audit of a text-based generative news recommender on ~20M sessions)
 - Reversing Polarization through Tolerance-Aware Recommendation and Adaptive Diversification — CUHK Shenzhen / Georgia Tech, arXiv 2610.40289 (tolerance-aware exposure + adaptive diversification reverse polarization; LLM-agent replication)
+- FA-BUHS: Fairness-Aware Biased User History Synthesis (FA-BUHS) — IIT Patna / Sony Research India, arXiv 2611.35573 (up to +69.8% tail-item NDCG@10 and over +100% demographic parity)
+- GEI-Based: Unpacking Provider Exposure Unfairness via the Generalized Entropy Index (GEI-Based) — Hefei University of Technology, arXiv 2611.36599 (provider exposure inequality profiles and ranking reversals)
 - Evidence Before Sampling: Interpretable Implicit Negative Candidate Discovery for Recommendation (Neg-Cand-ID) — Michigan State University / Intuit, WSDM 2027, arXiv 2610.07708 (evidence-backed, business-aligned interpretable negative labels; auditability of training signals)
 - Beyond Relevance: An Empirical Study of Multimodal LLMs for Diversity-Aware Recommendation Reranking (Beyond Relevance) — Amazon — arXiv 2611.28379
 - Beyond Knowledge Transfer: How User Overlap Shapes Diversity in Cross-Domain Recommendation (DivCDR) — Hong Kong Baptist University / Shenzhen University — WSDM 2027, arXiv 2611.30156
@@ -826,6 +835,9 @@
 - IntentGR: Enhancing Intent for End-to-End Personalized Generative Retrieval in Search (IntentGR) — Zhejiang University / Alibaba International Digital Commerce Group, WSDM 2027 Findings, arXiv 2611.22788
 - Better Rankers, Worse Retrievers: The Hidden Cost of RL Post-Training in Generative Recommendation — HKUST / Trip.com Group, arXiv 2611.22838
 - CONCORD-Rec: Catalog-Conditioned Modality Utility for Semantic-ID Diffusion Recommendation (CONCORD-Rec) — Tencent / UCAS / BUPT, arXiv 2611.23710
+- MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan's Local-Life Services (MT-STAR) — Meituan, arXiv 2611.36946 (CoGeo-SID, progressive context alignment and BGPO)
+- HPD: Hierarchy-Preserving Masked Discrete Diffusion for Generative Recommendation (HPD) — Meta / University of Illinois Urbana-Champaign, arXiv 2611.37093 (hierarchy-preserving masked discrete diffusion over semantic IDs)
+- R2-SFT: Beyond Post-hoc Rationales for LLM-based Recommendation (R2-SFT) — USTC / Kuaishou, WSDM 2027 (target-blind rationales, SID-PPL filtering and target-aware SFT)
 - Optimize the Cob, Then the Kernel: Optimizing Beam Search for Generative Recommendation Inference (Cob/Kernel) — Huawei Technologies Co., Ltd., arXiv 2611.23339
 - LQ-Rec: Late Quantization for Sequential Recommendation (LQ-Rec) — Toyota Motor North America / UC San Diego, ICDM 2026, arXiv 2611.25256
 - Generative News Recommendation Reproduces Popularity: A Memorization-Based Analysis — Nikkei Inc., arXiv 2611.25606
@@ -1300,6 +1312,8 @@
 - PROSPER: LLMs as Sparse Retrievers for First-Stage Product Search (PROSPER) — Institute of Computing Technology, Chinese Academy of Sciences / University of Amsterdam / Taobao & Tmall Group (Alibaba) — WSDM 2027, arXiv 2611.28645
 
 - LazUnirec: Unifying Retrieval and Ranking in Multi-scenario Industrial Recommendation (LazUnirec) — Alibaba International Digital Commerce Group, arXiv 2611.32590 (deployed unified retrieval-ranking Transformer with shared/private parameters)
+- MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan's Local-Life Services (MT-STAR) — Meituan, arXiv 2611.36946 (fully deployed in Meituan hotel business)
+- DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation (DuoFormer) — Alibaba Group, arXiv 2611.35395 (parallel shared/task channels with role-aware communication)
 - MELODI: Similarity-Identity Decoupling for Lightweight Ranking (MELODI) — Amazon International Machine Learning, arXiv 2611.31940 (pooled target-history similarity for low-latency industrial candidate ranking)
 - CAMAR: Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation — Hangzhou Dianzi University / NetEase Cloud Music, arXiv 2611.33628 (online A/B across songs, playlists and podcasts)
 - OneQuery: Unified Sequence-to-Structure Generation for Multilingual E-commerce Query Understanding — Xiamen University / Alibaba Group, WSDM 2027 Findings, arXiv 2611.33653 (deployed in AliExpress search)
@@ -1729,6 +1743,8 @@
 - RecGroupMemory: Feedback-Aware Cohort Memory for E-Commerce Recommendation (RecGroupMemory) — Taobao & Tmall / Alibaba, arXiv 2611.02453 (cohort memory separated from feedback-based revision with source-value validation, online +1.78% guided transaction users)
 - PEARL: Prediction Error-Adaptive Regularized Learning for Selective Forgetting under Partial Preference Drift (PEARL) — AWS, arXiv 2611.05842 (prediction-error-adaptive neural contextual bandit forgets only drifted feature directions for personalised LLM response selection)
 - Beyond Relevance: An Empirical Study of Multimodal LLMs for Diversity-Aware Recommendation Reranking (Beyond Relevance) — Amazon — arXiv 2611.28379
+- R2-SFT: Beyond Post-hoc Rationales for LLM-based Recommendation (R2-SFT) — USTC / Kuaishou, WSDM 2027 (reasoning-enhanced SFT with SID-perplexity rationale selection)
+- WeightRec: Evolving Sequential Recommenders with LLM-Guided Weight Edits (WeightRec) — USTC, arXiv 2611.36398 (LLM agent writes symbolic weight-edit programs)
 - MADRec: Reliable Multi-Agent Reasoning with Evidence-Grounded Debate for Recommendation (MADRec) — Hefei University of Technology / Tongji University — TOIS, arXiv 2611.28604
 - From Head to Tail: LLM-Augmented Sequential Recommendation and Trade-off Optimization (From Head to Tail) — Applied AI Research, Comcast / Carnegie Mellon University — GRAIL 2026, arXiv 2611.31052
 - Needwise: Generation-Free Conversational Recommendation from Need-Level Typed Decisions (Needwise) — Adobe Research / Adobe Inc. — arXiv 2611.31175
@@ -1840,6 +1856,8 @@
 - Inherit4Rec: Parameter Inheritance for Efficient Scaling of Recommendation Models — hybrid growth + load-balanced SMoE conversion
 - Action-On-Item Preference Flow: A Shared Event Schema for Predictive and Generative Personalization (PerTIDE) — Dhirubhai Ambani University / IIT Delhi, NeurIPS 2026, arXiv 2610.01375 (action-on-item event schema with three state-space traces feeds both next-item prediction and personalised headline generation)
 - MoR4Rec: Mixture-of-Recursion for Sequential Recommendation (MoR4Rec) — University of Delhi / K.R. Mangalam University / NIT Warangal — arXiv 2611.29462
+- DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation (DuoFormer) — Alibaba Group, arXiv 2611.35395 (dual-channel scaling, role-aware communication and consensus-disagreement gradient routing)
+- WeightRec: Evolving Sequential Recommenders with LLM-Guided Weight Edits (WeightRec) — USTC, arXiv 2611.36398 (parameter-level edit programs on trained sequential recommenders)
 - Weight Coding: Evolving Web-Scale Recommenders through Direct Weight Edits with LLM Agents (Weight Coding) — Pinterest, Inc. — arXiv 2611.29613
 - PROSPER: LLMs as Sparse Retrievers for First-Stage Product Search (PROSPER) — Institute of Computing Technology, Chinese Academy of Sciences / University of Amsterdam / Taobao & Tmall Group (Alibaba) — WSDM 2027, arXiv 2611.28645
 - WASP: Continual Weight Adaptation for Streaming LLM Personalization (WASP) — The University of Texas at Austin / Tsinghua University / National University of Singapore — arXiv 2611.30134
@@ -1858,6 +1876,7 @@
 
 ### MoE
 - Generative Large-Scale Pre-trained Models for Automated Ad Bidding Optimization
+- DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation (DuoFormer) — Alibaba Group, arXiv 2611.35395 (fine-grained task-specific modeling over diverse user feedback)
 - L2Rec: Towards Dual-View Understanding of LLMs for Personalized Recommendation
 - MixRAGRec: MoE KG-RAG for Multi-Agent LLM Recommendation
 - OneMall
@@ -1973,6 +1992,7 @@
 - LightCRS: Lightweight Multi-Domain Conversational Recommendation System (LightCRS) — University of Sydney / Nankai University, arXiv 2610.26948
 - Multi-Modal Semantic Expansion with Constrained LLM Reranking for Conversational Music Recommendation — NIT Kurukshetra / Queen Mary University of London, arXiv 2608.23484
 - Two Views, One Voice: Evidence-Grounded Conversational Music Recommendation — Naver / Samsung, arXiv 2607.24846
+- WeightRec: Evolving Sequential Recommenders with LLM-Guided Weight Edits (WeightRec) — USTC, arXiv 2611.36398 (symbolic weight edits validated on chronologically subsequent interactions)
 - NEXT: Reasoning-Driven Video Recommendation via a Vision-Language Model (NEXT) — Meta Platforms, arXiv 2607.24789
 - IntentLens: Grounding Underspecified Multimodal Queries for Recommendation via Tool-Augmented Reasoning (IntentLens) — The Hong Kong Polytechnic University / LightSpeed, arXiv 2611.11346
 - SituRecBench: Evaluating Frontier Models as Situated Recommendation Assistants in 3D Environments (SituRecBench) — The Hong Kong Polytechnic University, arXiv 2611.10349
@@ -2039,6 +2059,7 @@
 - Decision-Oriented Recommendation Reranking: An Empirical Study of Jev (Jev) — University of Rochester / Meta AI, arXiv 2609.40241
 - OneTrans-GSR: A Generative Slate Ranking Paradigm Unifying Reranking and Mix-Ranking with One Autoregressive Transformer (OneTrans-GSR) — ByteDance, arXiv 2611.04720
 - Beyond Independent Predictions: Learning the Browsing Journey for Sequence-Level Re-ranking (ICE) — Alibaba (Taobao), arXiv 2611.07591
+- MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan's Local-Life Services (MT-STAR) — Meituan, arXiv 2611.36946 (beam-guided preference optimization adjusts candidate relative ranking)
 - Memory-Aware Multi-Agent Architecture with LLM-based Orchestration for Conversational Recommendation — Instituto de Ciência e Tecnologia Itaú, arXiv 2611.08718
 - IntentLens: Grounding Underspecified Multimodal Queries for Recommendation via Tool-Augmented Reasoning (IntentLens) — The Hong Kong Polytechnic University / LightSpeed, arXiv 2611.11346
 - CascadeRec: Deployed Adaptive LLM Compute Allocation for Multi-Tenant Content Recommendation (CascadeRec) — Workday AI Research, IAAI-27, arXiv 2611.08566 [opensource]
@@ -2108,6 +2129,7 @@
 - Think Thrice Before Reranking: Multi-perspective Evidence and Reasoning Integration for Text Reranking (MERIT-Rank) — Honor Device Co., Ltd, arXiv 2609.20131
 - Re2A: Situated Conversational Recommendation via Rubric-based Preference Reasoning and Alignment (Re2A) — HK PolyU / CUHK / Sichuan University, EMNLP 2026
 - Enhancing Group Recommendation with Memory-Augmented Reasoning in LLM Agent (AGR)
+- R2-SFT: Beyond Post-hoc Rationales for LLM-based Recommendation (R2-SFT) — USTC / Kuaishou, WSDM 2027 (target-blind CoT synthesis and SID-perplexity rationale filtering)
 - Iterative Semantic Reasoning from Individual to Group Interests for Generative Recommendation with LLMs (ISRF)
 - ReMem: Multi-memory GRPO for Long-Context Recommendation Agents (ReMem) - Hong Kong Polytechnic University / NTU, arXiv 2609.37311
 - KUAISHOU Explorer LLM-Rec Challenge 2026: Reasoning Generative Recommendation (OneReason / OneRec-V2) — Kuaishou; SIGIR 2026 challenge; arXiv 2609.39828
@@ -2181,6 +2203,8 @@
 - RedMall: Generative Recommendation for Large-Scale E-commerce (RedMall) — Xiaohongshu / Tongji University, arXiv 2611.08519 (GRPO + auxiliary LambdaRank loss)
 - Learning to Adjudicate: Verifier-Guided Multi-Agent Reasoning for E-Commerce Relevance (CADRE) — Tsinghua University / Alibaba International, arXiv 2611.02758 (multi-turn GRPO + successful-experience replay)
 - MILES-Rec: Uncovering Implicit Intents from Mobility Behaviors for Cross-Domain POI Recommendation (MILES-Rec) — AMAP / Alibaba Group, arXiv 2610.41319 (intent-aligned GRPO + two-level credit assignment)
+- OEAR: Experience-Driven Online Learning for Agentic Recommender Systems (OEAR) — Griffith University / Chongqing University / The University of Queensland, arXiv 2611.36008 (on-policy experience distillation and closed interaction-learning loop)
+- MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan's Local-Life Services (MT-STAR) — Meituan, arXiv 2611.36946 (BGPO tunes candidate ranking under behavioral preferences and accessibility)
 - SimRec: Learning to Search, Ask, and Recommend from Simulated Interaction (SimRec) — Zhejiang University / Tsinghua University / Hikvision, arXiv 2611.15426 [opensource]
 - ReAlign: Reward-Guided Preference Alignment for Generative Re-Ranking (ReAlign) — Intuit Credit Karma, arXiv 2611.15445
 - KuaiRecV2: Benchmarking Large-Scale Continual Learning for Diversified and Multi-task Recommendation (KuaiRecV2) — USTC / Kuaishou, NeurIPS 2026, arXiv 2611.16795
@@ -2583,6 +2607,7 @@
 - RecMem: Recurrent Memory Compression for Long-Sequence Generative Recommendation (RecMem) — Shanghai Jiao Tong University / Taobao & Tmall Group of Alibaba, arXiv 2611.17921
 - RACE: Ranking-Uncertainty Aware Capacity-Adaptive Customization for Efficient Sequential Recommendation (RACE) — Zhejiang University / Huawei Technologies, WSDM 2027, arXiv 2611.18244
 - INTENT: Out-of-Sample, Out-of-Time, and Cold-Start Evaluation on User Event Sequences (INTENT) — KTH AI Society, arXiv 2611.13069 [opensource; 7-cell novelty benchmark]
+- WeightRec: Evolving Sequential Recommenders with LLM-Guided Weight Edits (WeightRec) — USTC, arXiv 2611.36398 (LLM-guided weight editing for evolving sequential recommenders)
 - UNIQUE: A Unified Retrieval and Ranking System for Large-Scale Feed Recommendation (UNIQUE) — Beihang University / Baidu Inc., arXiv 2609.23718
 - X-split Argus: Learning Reusable History Tokens for Efficient CTR Prediction (X-split Argus) — Yandex, arXiv 2611.24283 (autoregressive feedback prediction over compressed long-history tokens)
 - LQ-Rec: Late Quantization for Sequential Recommendation (LQ-Rec) — Toyota Motor North America / UC San Diego, ICDM 2026, arXiv 2611.25256
