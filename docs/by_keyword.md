@@ -104,6 +104,10 @@
 - REI: Learning Ideation from Repository Evolution (REI) — Alibaba Group / Wuhan University / MBZUAI, arXiv 2611.33183 [partial SPOD release]
 - CC-Gittins: Cost-Efficient Pareto Recommendation for LLM Agentic Workflows (CC-Gittins) — Columbia University / Microsoft, NeurIPS 2026 RAAAI, arXiv 2610.26676 [opensource]
 - OEAR: Experience-Driven Online Learning for Agentic Recommender Systems (OEAR) — Griffith University / Chongqing University / The University of Queensland, arXiv 2611.36008 (on-policy experience distillation from runtime trajectories into the agent backbone)
+- CRAFTS: Candidate-Ranking Agent with Feedback-Refined Transferable Skills (CRAFTS) — Chongqing University / Griffith University, WSDM 2027 Findings, arXiv 2611.39730
+- ANTIDOTE: A Defense Harness for Retrieval Diversification and Evidence Consolidation in Agentic Recommender Systems (ANTIDOTE) — Fudan University, arXiv 2611.40294
+- Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation (Jev-GR) — Tianjin University / Hohai University, arXiv 2611.41084
+- LAMP: Language-Aligned Multi-Intent Parallel Decoding of Semantic IDs for Generative Recommendation (LAMP) — HKUST / Trip.com, arXiv 2611.41409
 
 ### Beam Search / Constrained Decoding
 - ReGen: Controllable Generative Recommendation via Guided Token Refinement (ReGen) — XJTLU / U Liverpool / PolyU, arXiv 2610.28642 [opensource]
@@ -327,6 +331,9 @@
 - When Recommendation Denoising Meets Popularity Bias: Understanding and Mitigating Their Interaction (PAD)
 - GroundedGEO: Auditing the Evidence Gap in Generative Search Rankings (GroundedGEO) — Shenzhen University, arXiv 2609.25189
 - NDL: Proactive Dimension-Adaptive Denoising for Graph Collaborative Filtering via Representation Coherence (NDL) — Netease Media Group, arXiv 2611.11801
+- Does Positional Encoding Matter for Semantic ID-based Generative Recommendation? (SimPos) — University of Illinois Chicago / Amazon / Stanford University, arXiv 2611.40349
+- Codebook-Based Semantic IDs in Generative Recommendation: Enabling Interface, Emerging Bottleneck (Codebook-SID Survey) — AI Center / HSE University, RecSys 2026 PPF Track, arXiv 2611.40864
+- Explainability-Guided History Distillation for Efficient Sequential Recommendation (EGHD) — Capital One, LIGHT Workshop @ NeurIPS 2026, arXiv 2611.40045
 
 ### Diagnostics / Analysis
 - LIME-Rec: Auditing Semantic Gains in Sequential Recommendation (LIME-Rec)
@@ -418,6 +425,7 @@
 - GroundedGEO: Auditing the Evidence Gap in Generative Search Rankings (GroundedGEO) — Shenzhen University, arXiv 2609.25189
 - RecoGEM: A Serving System for Production-Scale Generative Recommendation (RecoGEM) — The University of Hong Kong / Kuaishou, arXiv 2611.12296
 - FI-ITEP: Intelligent Embedding Pruning for Large-Scale Recommendation Models (FI-ITEP) — Meta, arXiv 2611.25288
+- ANTIDOTE: A Defense Harness for Retrieval Diversification and Evidence Consolidation in Agentic Recommender Systems (ANTIDOTE) — ARSBench, Fudan University, arXiv 2611.40294
 
 ### Evaluation / Benchmark
 - The Recall Ceiling of LLM Recommendation Reranking (RecallCeiling) — University of Southern California, arXiv 2609.27953
@@ -506,6 +514,8 @@
 - Finding the Right Balance: Relevance and Diversity in LLM Retrieval — Université du Québec à Trois-Rivières, arXiv 2610.09412 [opensource]
 - CHO-Bench: How Do Context Hints Affect Ad Rankings in LLM Advertising? (CHO-Bench) — National University of Singapore / PyroWis AI, arXiv 2611.11955
 - LapPE: Enriching Sequential Recommendation with Graph Laplacian Positional Embeddings (LapPE) — HSE University, CIKM 2026, arXiv 2609.31253
+- Codebook-Based Semantic IDs in Generative Recommendation: Enabling Interface, Emerging Bottleneck (Codebook-SID Survey) — AI Center / HSE University, RecSys 2026 PPF Track, arXiv 2611.40864 (head-tail identity skew)
+- ANTIDOTE: A Defense Harness for Retrieval Diversification and Evidence Consolidation in Agentic Recommender Systems (ANTIDOTE) — Fudan University, arXiv 2611.40294 (brand/feature coverage and review-injection defense)
 
 ### Fairness
 - What Gets Hacked in a Collaborative Reward for LLM Recommenders: The Part That Does Not Depend on the User (LLM4Rec-CF-Bias) — University of California, San Diego, arXiv 2611.07588 [opensource]
@@ -638,6 +648,11 @@
 - INTENT: Out-of-Sample, Out-of-Time, and Cold-Start Evaluation on User Event Sequences (INTENT) — KTH AI Society, arXiv 2611.13069 [opensource; 7-cell novelty benchmark]
 
 - User-Adaptive Fusion of Multiple Foundation Models for Recommender Systems (UF2O) — KAIST, WSDM 2027, arXiv 2611.31951 (user-specific score-level fusion across heterogeneous foundation models)
+- SimPos: Does Positional Encoding Matter for Semantic ID-based Generative Recommendation? — University of Illinois Chicago / Amazon / Stanford University, arXiv 2611.40349
+- Codebook-Based Semantic IDs in Generative Recommendation: Enabling Interface, Emerging Bottleneck (Codebook-SID Survey) — AI Center / HSE University, RecSys 2026 PPF Track, arXiv 2611.40864
+- Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation — Tianjin University / Hohai University, arXiv 2611.41084
+- LAMP: Language-Aligned Multi-Intent Parallel Decoding of Semantic IDs for Generative Recommendation — HKUST / Trip.com, arXiv 2611.41409
+- AlignGPR: Progressive Category-Collaborative Semantics Aligned Generative POI Recommendation — UESTC, KDD 2027, arXiv 2611.41578
 
 ### Generative Recommendation / VAE
 - Decision-Native Recommendation with Large Language Models (DICE) — USTC / Independent Researcher, arXiv 2610.34124
@@ -1001,6 +1016,7 @@
 - Weight Coding: Evolving Web-Scale Recommenders through Direct Weight Edits with LLM Agents (Weight Coding) — Pinterest, Inc. — arXiv 2611.29613
 - PROSPER: LLMs as Sparse Retrievers for First-Stage Product Search (PROSPER) — Institute of Computing Technology, Chinese Academy of Sciences / University of Amsterdam / Taobao & Tmall Group (Alibaba) — WSDM 2027, arXiv 2611.28645
 - OneQuery: Unified Sequence-to-Structure Generation for Multilingual E-commerce Query Understanding — Xiamen University / Alibaba Group, WSDM 2027 Findings, arXiv 2611.33653 (schema-constrained generation for language recognition / spelling correction / translation / tagging)
+- GTRec: Beyond Single View: Cross-Modal Graph Transformation for LLM-based Recommendation — UESTC / SWUFE / Tongji University, IEEE TMM, arXiv 2611.39580
 
 ### Graph-based Recommendation
 - Adapting Knowledge Graphs for Behavior Denoising in Sequential Recommendation (AdaptedKG)
@@ -1359,6 +1375,8 @@
 - MELODI: Similarity-Identity Decoupling for Lightweight Ranking (MELODI) — Amazon International Machine Learning, arXiv 2611.31940 (linearity proof enables cheaper pooled similarity at large candidate counts)
 - Towards Efficient Whole Page Ranking with One-Pass Inference (MIS) — Meta Platforms, Inc., arXiv 2611.05542
 - ECHO: Efficient Cascade with Homogeneous Operators for Distillation-Guided 100K-Sequence Modeling — Kuaishou Technology, arXiv 2610.28569
+- LAMP: Language-Aligned Multi-Intent Parallel Decoding of Semantic IDs for Generative Recommendation — HKUST / Trip.com, arXiv 2611.41409
+- EGHD: Explainability-Guided History Distillation for Efficient Sequential Recommendation — Capital One, LIGHT Workshop @ NeurIPS 2026, arXiv 2611.40045
 
 ### Inference Acceleration / Distillation
 - BAHSD: Bridging the Long-tail Gap via Adaptive Distillation in Black-box Sequential Recommendation (BAHSD)
@@ -1448,6 +1466,10 @@
 - X-split Argus: Learning Reusable History Tokens for Efficient CTR Prediction (X-split Argus) — Yandex, arXiv 2611.24283 (teacher click logits from uncompressed history supervise the compressor)
 
 - LazUnirec: Unifying Retrieval and Ranking in Multi-scenario Industrial Recommendation (LazUnirec) — Alibaba International Digital Commerce Group, arXiv 2611.32590 (ranking-to-retrieval knowledge distillation)
+- GTRec: Beyond Single View: Cross-Modal Graph Transformation for LLM-based Recommendation — UESTC / SWUFE / Tongji University, IEEE TMM, arXiv 2611.39580
+- CRAFTS: Candidate-Ranking Agent with Feedback-Refined Transferable Skills — Chongqing University / Griffith University, WSDM 2027 Findings, arXiv 2611.39730
+- ANTIDOTE: A Defense Harness for Retrieval Diversification and Evidence Consolidation in Agentic Recommender Systems — Fudan University, arXiv 2611.40294
+- AlignGPR: Progressive Category-Collaborative Semantics Aligned Generative POI Recommendation — UESTC, KDD 2027, arXiv 2611.41578
 
 ### LLM-as-Judge
 - Statistically Reliable LLM-Based Ranking Evaluation via Prediction-Powered Inference (PRECISE)
@@ -1874,6 +1896,7 @@
 - MARS-MR: Multi-resolution Adaptive Routing for Sequential Recommendation (MARS-MR) — Duke University / Meta, arXiv 2610.07505
 - DSRec: Dual-Interest Sequential Product Recommendation With Multi-Granular SSM (DSRec) — Hong Kong University of Science and Technology, arXiv 2609.21548
 
+- GTRec: Beyond Single View: Cross-Modal Graph Transformation for LLM-based Recommendation — UESTC / SWUFE / Tongji University, IEEE TMM, arXiv 2611.39580
 ### MoE
 - Generative Large-Scale Pre-trained Models for Automated Ad Bidding Optimization
 - DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation (DuoFormer) — Alibaba Group, arXiv 2611.35395 (fine-grained task-specific modeling over diverse user feedback)
@@ -2005,6 +2028,7 @@
 - MKGE: Grounding User Preferences in Shared Multimodal Concepts for Recommendation — Fudan University, WSDM 2027, arXiv 2611.34436 [opensource; canonical concepts induced from item images and titles]
 - CAMAR: Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation — Hangzhou Dianzi University / NetEase Cloud Music, arXiv 2611.33628 (text / vision / audio residual-quantized semantic IDs)
 - DuTri: Dual-Branch Modeling with Triadic Factorization for Multimodal Multi-Scenario Recommendation (DuTri) — Shenzhen University, arXiv 2610.36836
+- ANTIDOTE: A Defense Harness for Retrieval Diversification and Evidence Consolidation in Agentic Recommender Systems — Fudan University, arXiv 2611.40294
 
 ### Optimizer
 - MuonRec
@@ -2079,6 +2103,7 @@
 - C3H: Compression-to-Consensus Criteria Hijacking in Multimodal LLM Recommender Systems (C3H) — Nanyang Technological University, NeurIPS 2026, arXiv 2611.32780 (compression-to-consensus ranking bias exploited by content edits)
 - RecipeADQA: A User-aware Question-Answering Dataset for Multi-Constraint Recipe Recommendation (RecipeADQA) — Hiroshima University, ADMA 2026, arXiv 2611.31259 (tag-based reranking for QA data quality and retrieve-and-rerank baseline)
 - Agentic Waterfall: An Intent-Driven Information Discovery Framework for Reclaiming User Control in the Attention Economy — 2012 Laboratories, Huawei, arXiv 2611.34407 [opensource; controller coordinates retrieval and ranking with evolving user state]
+- CRAFTS: Candidate-Ranking Agent with Feedback-Refined Transferable Skills — Chongqing University / Griffith University, WSDM 2027 Findings, arXiv 2611.39730
 
 ### Reasoning
 - Deliberate Latent Reasoning for Sequential Recommendation (DESRec) — Renmin University of China, arXiv 2611.06521
@@ -2292,6 +2317,7 @@
 - PROSPER: LLMs as Sparse Retrievers for First-Stage Product Search (PROSPER) — Institute of Computing Technology, Chinese Academy of Sciences / University of Amsterdam / Taobao & Tmall Group (Alibaba) — WSDM 2027, arXiv 2611.28645
 - Finding the Right Balance: Relevance and Diversity in LLM Retrieval — Université du Québec à Trois-Rivières, arXiv 2610.09412 [opensource]
 - GistRank: Gist-Compressed Listwise Ranking with Large Language Models — Southwest University / Tencent Yuanbao Team, arXiv 2610.39610
+- ANTIDOTE: A Defense Harness for Retrieval Diversification and Evidence Consolidation in Agentic Recommender Systems — Fudan University, arXiv 2611.40294
 
 ### Scaling Laws
 - Farewell to Item IDs: Unlocking the Scaling Potential of Large Ranking Models via Semantic Tokens (TRM)
@@ -2314,6 +2340,11 @@
 - DNA: Unlocking Depth Scaling in CTR Models (DNA) — Alibaba Group / Taobao Search, arXiv 2611.25659 (depth keeps improving where cross-attention stacks saturate: 16 -> 28 layers adds only 0.02 pt AUC)
 - Axia: Data-Efficient Scaling-Law Discovery for Recommendation Systems via Coupled Hyperparameter Scaling — Meta, arXiv 2611.05643 (posterior-based acquisition on a coupled scaling layer; Pareto frontier of operating points)
 - Inherit4Rec: Parameter Inheritance for Efficient Scaling of Recommendation Models — forward-preserving growth to 1B parameters
+- SimPos: Does Positional Encoding Matter for Semantic ID-based Generative Recommendation? — University of Illinois Chicago / Amazon / Stanford University, arXiv 2611.40349
+- Codebook-Based Semantic IDs in Generative Recommendation: Enabling Interface, Emerging Bottleneck (Codebook-SID Survey) — AI Center / HSE University, RecSys 2026 PPF Track, arXiv 2611.40864
+- Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation — Tianjin University / Hohai University, arXiv 2611.41084
+- LAMP: Language-Aligned Multi-Intent Parallel Decoding of Semantic IDs for Generative Recommendation — HKUST / Trip.com, arXiv 2611.41409
+- AlignGPR: Progressive Category-Collaborative Semantics Aligned Generative POI Recommendation — UESTC, KDD 2027, arXiv 2611.41578
 
 ### Security / Adversarial
 - Algorithmic Harms Associated with Generative Model-Augmented Recommendation Systems — Pinterest, arXiv 2609.33073
@@ -2508,6 +2539,8 @@
 
 - Speculative Decoding for Semantic-ID-Based Generative Recommendations (SIDECAR) — Etsy Inc., arXiv 2611.32855 (prefix probability bounds over the semantic-ID trie)
 - CAMAR: Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation — Hangzhou Dianzi University / NetEase Cloud Music, arXiv 2611.33628 (trainable semantic IDs via multimodal residual quantization)
+- SimPos: Does Positional Encoding Matter for Semantic ID-based Generative Recommendation? — University of Illinois Chicago / Amazon / Stanford University, arXiv 2611.40349
+- EGHD: Explainability-Guided History Distillation for Efficient Sequential Recommendation — Capital One, LIGHT Workshop @ NeurIPS 2026, arXiv 2611.40045
 
 ### Sequential Modeling / RoPE
 - Compote: Collapse-Resistant Multiple Hypothesis Learning for Sequential Recommendation (Compote) — Criteo AI Lab / Sorbonne Université CNRS ISIR, arXiv 2610.37005
@@ -2631,6 +2664,7 @@
 - MARS-MR: Multi-resolution Adaptive Routing for Sequential Recommendation (MARS-MR) — Duke University / Meta, arXiv 2610.07505
 - LapPE: Enriching Sequential Recommendation with Graph Laplacian Positional Embeddings (LapPE) — HSE University, CIKM 2026, arXiv 2609.31253
 - DSRec: Dual-Interest Sequential Product Recommendation With Multi-Granular SSM (DSRec) — Hong Kong University of Science and Technology, arXiv 2609.21548
+- Codebook-Based Semantic IDs in Generative Recommendation: Enabling Interface, Emerging Bottleneck (Codebook-SID Survey) — AI Center / HSE University, RecSys 2026 PPF Track, arXiv 2611.40864
 
 ### Survey
 - Rethinking Fairness in LLM-Based Recommender Systems: A Survey
