@@ -108,6 +108,8 @@
 - ANTIDOTE: A Defense Harness for Retrieval Diversification and Evidence Consolidation in Agentic Recommender Systems (ANTIDOTE) — Fudan University, arXiv 2611.40294
 - Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation (Jev-GR) — Tianjin University / Hohai University, arXiv 2611.41084
 - LAMP: Language-Aligned Multi-Intent Parallel Decoding of Semantic IDs for Generative Recommendation (LAMP) — HKUST / Trip.com, arXiv 2611.41409
+- Agent-R: Making More Evidence Matter in Agentic Multi-Path Recommendation (Agent-R) — Xiaohongshu / Renmin University of China, arXiv 2612.01134
+- KuaFu-Credit: Reward-Penalty Decoupling and Turn-Level Differencing for Credit Assignment in Long-Horizon RL with Lifelong User Memory (KuaFu-Credit) — Tencent, arXiv 2612.01942
 
 ### Beam Search / Constrained Decoding
 - ReGen: Controllable Generative Recommendation via Guided Token Refinement (ReGen) — XJTLU / U Liverpool / PolyU, arXiv 2610.28642 [opensource]
@@ -305,6 +307,7 @@
 - X-split Argus: Learning Reusable History Tokens for Efficient CTR Prediction (X-split Argus) — Yandex, arXiv 2611.24283 (candidate-independent reusable history tokens, +4.65% ACV online)
 - DNA: Unlocking Depth Scaling in CTR Models (DNA) — Alibaba Group / Taobao Search, arXiv 2611.25659 (Dual-stream Nexus Attention lets long behaviour sequences evolve with depth; deployed, +0.8% CTR / +0.5% GMV online)
 - TRIP: Rethinking Positional Encoding and Interaction Granularity for CTR Prediction (TRIP) — Wuhan University / Tencent / Peking University, arXiv 2610.37140
+- Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic (Moira) — Tencent Inc., arXiv 2612.00834
 
 ### Data Generation / Synthetic Data
 - From Clicks to Intent: Cross-Platform Session Embeddings with LLM-Distilled Taxonomy for Financial Services Recommendations
@@ -412,6 +415,7 @@
 - Pathwise Alignment for Collaborative Filtering: Bilateral Conditional Flow Regularization (PACF) — University of Technology Sydney / Hong Kong Polytechnic University, arXiv 2610.15506
 - CONCORD-Rec: Catalog-Conditioned Modality Utility for Semantic-ID Diffusion Recommendation (CONCORD-Rec) — Tencent / UCAS / BUPT, arXiv 2611.23710 (reliability-conditioned discrete diffusion recommender with counterfactual utility supervision)
 - CACO: Coverage-Aware Coordinated Optimization for Continuous Generative Retrieval (CACO) — Hunan University, arXiv 2611.25738 (coverage-aware post-training over frozen flow-matching / diffusion query generators, up to +23.7% Recall@100)
+- Structure Diffusion Quantization: Learning Stable Coarse-to-Fine Semantic IDs for Generative Recommendation (SDQ) — East China Normal University / Ant Group, KDD 2027, arXiv 2612.01219
 
 ### Distributed Training / Systems
 - Efficient and Robust Online Learning to Rank in Decentralized Systems (RankGuard)
@@ -859,6 +863,9 @@
 - Learning Generative Ranking Policies for Whole-Page Optimization — Meta Platforms, Inc., arXiv 2611.25527
 - From Sessions to Serving: Integrating LLM-Based Embeddings into Retrieval for Production Content Recommendation (LSER) — Autodesk, arXiv 2611.26096
 - Generative Learning on Dynamic Text-Attributed Graphs — text-derived SIDs + time-conditioned autoregressive target-SID decoding
+- Structure Diffusion Quantization: Learning Stable Coarse-to-Fine Semantic IDs for Generative Recommendation (SDQ) — East China Normal University / Ant Group, KDD 2027, arXiv 2612.01219
+- Semantic IDs Are Interfaces: Stability-Constrained Evolution for Continual Generative Recommendation (SCOPE) — UBC / HK PolyU / HKUST / HKU, KDD 2027, arXiv 2612.01572
+- Aligning Where It Matters: Critical-Branch Preference Optimization for LLM-based Generative Recommendation (CB-DPO) — Renmin University of China / Tencent PCG, arXiv 2612.01649
 
 - Speculative Decoding for Semantic-ID-Based Generative Recommendations (SIDECAR) — Etsy Inc., arXiv 2611.32855 (certified speculative decoding for semantic-ID generative recommendation)
 
@@ -1017,6 +1024,8 @@
 - PROSPER: LLMs as Sparse Retrievers for First-Stage Product Search (PROSPER) — Institute of Computing Technology, Chinese Academy of Sciences / University of Amsterdam / Taobao & Tmall Group (Alibaba) — WSDM 2027, arXiv 2611.28645
 - OneQuery: Unified Sequence-to-Structure Generation for Multilingual E-commerce Query Understanding — Xiamen University / Alibaba Group, WSDM 2027 Findings, arXiv 2611.33653 (schema-constrained generation for language recognition / spelling correction / translation / tagging)
 - GTRec: Beyond Single View: Cross-Modal Graph Transformation for LLM-based Recommendation — UESTC / SWUFE / Tongji University, IEEE TMM, arXiv 2611.39580
+- BASIS: Bridging Hard and Soft Semantic IDs for Graph-based Recommendation (BASIS) — East China Normal University / Shanghai Innovation Institute, arXiv 2612.01761
+- Personalized Query Suggestion via Reinforcement Learning with a Production Search Engine in the Loop (QuerySuggestion-RL) — Emory University / Roblox Corporation, arXiv 2612.02013
 
 ### Graph-based Recommendation
 - Adapting Knowledge Graphs for Behavior Denoising in Sequential Recommendation (AdaptedKG)
@@ -1053,6 +1062,7 @@
 - MKGE: Grounding User Preferences in Shared Multimodal Concepts for Recommendation — Fudan University, WSDM 2027, arXiv 2611.34436 [opensource; multimodal KG with canonical concept vocabulary and dual-path preference modelling]
 - NDL: Proactive Dimension-Adaptive Denoising for Graph Collaborative Filtering via Representation Coherence (NDL) — Netease Media Group, arXiv 2611.11801
 - LapPE: Enriching Sequential Recommendation with Graph Laplacian Positional Embeddings (LapPE) — HSE University, CIKM 2026, arXiv 2609.31253
+- BASIS: Bridging Hard and Soft Semantic IDs for Graph-based Recommendation (BASIS) — East China Normal University / Shanghai Innovation Institute, arXiv 2612.01761
 
 ### Group Recommendation
 - AgentGR: Semantic-aware Agentic Group Decision-Making Simulator for Group Recommendation
@@ -1326,6 +1336,12 @@
 - Yuanbao-Reranker: Document-Grounded Synthesis and Preference Distillation for Text Reranking (Yuanbao-Reranker) — Yuanbao Search / Tencent, arXiv 2611.10405 (deployed reranker family, +8.52% end-to-end answer quality in Yuanbao Search)
 - Weight Coding: Evolving Web-Scale Recommenders through Direct Weight Edits with LLM Agents (Weight Coding) — Pinterest, Inc. — arXiv 2611.29613
 - PROSPER: LLMs as Sparse Retrievers for First-Stage Product Search (PROSPER) — Institute of Computing Technology, Chinese Academy of Sciences / University of Amsterdam / Taobao & Tmall Group (Alibaba) — WSDM 2027, arXiv 2611.28645
+- Semantic IDs Are Interfaces: Stability-Constrained Evolution for Continual Generative Recommendation (SCOPE) — UBC / HK PolyU / HKUST / HKU, KDD 2027, arXiv 2612.01572
+- Agent-R: Making More Evidence Matter in Agentic Multi-Path Recommendation (Agent-R) — Xiaohongshu / Renmin University of China, arXiv 2612.01134
+- Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic (Moira) — Tencent Inc., arXiv 2612.00834
+- Yuanbao-Reranker v1.5: Joint Pruning of FFN Width, Attention Heads, and Layer (Yuanbao-Reranker v1.5) — Yuanbao Search / Tencent, arXiv 2612.01429
+- KuaFu-Credit: Reward-Penalty Decoupling and Turn-Level Differencing for Credit Assignment in Long-Horizon RL with Lifelong User Memory (KuaFu-Credit) — Tencent, arXiv 2612.01942
+- Personalized Query Suggestion via Reinforcement Learning with a Production Search Engine in the Loop (QuerySuggestion-RL) — Emory University / Roblox Corporation, arXiv 2612.02013
 
 - LazUnirec: Unifying Retrieval and Ranking in Multi-scenario Industrial Recommendation (LazUnirec) — Alibaba International Digital Commerce Group, arXiv 2611.32590 (deployed unified retrieval-ranking Transformer with shared/private parameters)
 - MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan's Local-Life Services (MT-STAR) — Meituan, arXiv 2611.36946 (fully deployed in Meituan hotel business)
@@ -1407,6 +1423,8 @@
 - Optimize the Cob, Then the Kernel: Optimizing Beam Search for Generative Recommendation Inference (Cob/Kernel) — Huawei Technologies Co., Ltd., arXiv 2611.23339
 - X-split Argus: Learning Reusable History Tokens for Efficient CTR Prediction (X-split Argus) — Yandex, arXiv 2611.24283 (offline history compression + teacher logit distillation)
 - Weight Coding: Evolving Web-Scale Recommenders through Direct Weight Edits with LLM Agents (Weight Coding) — Pinterest, Inc. — arXiv 2611.29613
+- Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic (Moira) — Tencent Inc., arXiv 2612.00834
+- Yuanbao-Reranker v1.5: Joint Pruning of FFN Width, Attention Heads, and Layer (Yuanbao-Reranker v1.5) — Yuanbao Search / Tencent, arXiv 2612.01429
 
 - Speculative Decoding for Semantic-ID-Based Generative Recommendations (SIDECAR) — Etsy Inc., arXiv 2611.32855 (tree-attention draft verification replaces L sequential beam-search calls)
 - GistRank: Gist-Compressed Listwise Ranking with Large Language Models — Southwest University / Tencent Yuanbao Team, arXiv 2610.39610
@@ -1436,6 +1454,7 @@
 - URED: Recycling High-Scored Unexposed Candidates for Efficient Discovery in Taobao Feed Recommendation — Taobao & Tmall Group (Alibaba), arXiv 2611.05997 (O(1) recall-time lookup, <1% added latency, no retraining)
 - USDB: Scaling Storage for Next-Generation Recommender Systems at ByteDance — unified streaming/batch sequence storage at ByteDance
 - Weight Coding: Evolving Web-Scale Recommenders through Direct Weight Edits with LLM Agents (Weight Coding) — Pinterest, Inc. — arXiv 2611.29613
+- Yuanbao-Reranker v1.5: Joint Pruning of FFN Width, Attention Heads, and Layer (Yuanbao-Reranker v1.5) — Yuanbao Search / Tencent, arXiv 2612.01429
 
 - Speculative Decoding for Semantic-ID-Based Generative Recommendations (SIDECAR) — Etsy Inc., arXiv 2611.32855 (per-request approximation factor for quality-aware serving and early stopping)
 - FI-ITEP: Intelligent Embedding Pruning for Large-Scale Recommendation Models (FI-ITEP) — Meta, arXiv 2611.25288
@@ -1772,6 +1791,9 @@
 - Needwise: Generation-Free Conversational Recommendation from Need-Level Typed Decisions (Needwise) — Adobe Research / Adobe Inc. — arXiv 2611.31175
 - PROSPER: LLMs as Sparse Retrievers for First-Stage Product Search (PROSPER) — Institute of Computing Technology, Chinese Academy of Sciences / University of Amsterdam / Taobao & Tmall Group (Alibaba) — WSDM 2027, arXiv 2611.28645
 - WASP: Continual Weight Adaptation for Streaming LLM Personalization (WASP) — The University of Texas at Austin / Tsinghua University / National University of Singapore — arXiv 2611.30134
+- Aligning Where It Matters: Critical-Branch Preference Optimization for LLM-based Generative Recommendation (CB-DPO) — Renmin University of China / Tencent PCG, arXiv 2612.01649
+- Agent-R: Making More Evidence Matter in Agentic Multi-Path Recommendation (Agent-R) — Xiaohongshu / Renmin University of China, arXiv 2612.01134
+- Personalized Query Suggestion via Reinforcement Learning with a Production Search Engine in the Loop (QuerySuggestion-RL) — Emory University / Roblox Corporation, arXiv 2612.02013
 
 - Towards Realistic Evaluation of Uncertainty Quantification for LLM-Based Recommender Systems (RecUQ) — University of Wisconsin-Madison / UCLA / Northwestern University, TMLR 2026, arXiv 2611.33036 (record-level uncertainty monitors on frozen LLM rankings)
 - C3H: Compression-to-Consensus Criteria Hijacking in Multimodal LLM Recommender Systems (C3H) — Nanyang Technological University, NeurIPS 2026, arXiv 2611.32780 (zero-query inference-time item promotion attack)
@@ -1810,6 +1832,7 @@
 - Action-On-Item Preference Flow: A Shared Event Schema for Predictive and Generative Personalization (PerTIDE) — Dhirubhai Ambani University / IIT Delhi, NeurIPS 2026, arXiv 2610.01375 (shared reusable user-memory update mechanism across movie, news and dialogue histories)
 - WASP: Continual Weight Adaptation for Streaming LLM Personalization (WASP) — The University of Texas at Austin / Tsinghua University / National University of Singapore — arXiv 2611.30134
 - MARS-MR: Multi-resolution Adaptive Routing for Sequential Recommendation (MARS-MR) — Duke University / Meta, arXiv 2610.07505
+- KuaFu-Credit: Reward-Penalty Decoupling and Turn-Level Differencing for Credit Assignment in Long-Horizon RL with Lifelong User Memory (KuaFu-Credit) — Tencent, arXiv 2612.01942
 
 ### Model / Architecture
 - Affective Music Recommendation: A Rollout-Based World Model for Offline Preference Optimization (AMRS)
@@ -1883,6 +1906,8 @@
 - Weight Coding: Evolving Web-Scale Recommenders through Direct Weight Edits with LLM Agents (Weight Coding) — Pinterest, Inc. — arXiv 2611.29613
 - PROSPER: LLMs as Sparse Retrievers for First-Stage Product Search (PROSPER) — Institute of Computing Technology, Chinese Academy of Sciences / University of Amsterdam / Taobao & Tmall Group (Alibaba) — WSDM 2027, arXiv 2611.28645
 - WASP: Continual Weight Adaptation for Streaming LLM Personalization (WASP) — The University of Texas at Austin / Tsinghua University / National University of Singapore — arXiv 2611.30134
+- Structure Diffusion Quantization: Learning Stable Coarse-to-Fine Semantic IDs for Generative Recommendation (SDQ) — East China Normal University / Ant Group, KDD 2027, arXiv 2612.01219
+- Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic (Moira) — Tencent Inc., arXiv 2612.00834
 
 - LazUnirec: Unifying Retrieval and Ranking in Multi-scenario Industrial Recommendation (LazUnirec) — Alibaba International Digital Commerce Group, arXiv 2611.32590 (LoRA-modulated shared attention and task-adaptive sparse MoE)
 - User-Adaptive Fusion of Multiple Foundation Models for Recommender Systems (UF2O) — KAIST, WSDM 2027, arXiv 2611.31951 (separate recommendation views with user-specific fusion weights)
@@ -2098,6 +2123,8 @@
 - Beyond Relevance: An Empirical Study of Multimodal LLMs for Diversity-Aware Recommendation Reranking (Beyond Relevance) — Amazon — arXiv 2611.28379
 - MADRec: Reliable Multi-Agent Reasoning with Evidence-Grounded Debate for Recommendation (MADRec) — Hefei University of Technology / Tongji University — TOIS, arXiv 2611.28604
 - Needwise: Generation-Free Conversational Recommendation from Need-Level Typed Decisions (Needwise) — Adobe Research / Adobe Inc. — arXiv 2611.31175
+- Agent-R: Making More Evidence Matter in Agentic Multi-Path Recommendation (Agent-R) — Xiaohongshu / Renmin University of China, arXiv 2612.01134
+- Yuanbao-Reranker v1.5: Joint Pruning of FFN Width, Attention Heads, and Layer (Yuanbao-Reranker v1.5) — Yuanbao Search / Tencent, arXiv 2612.01429
 
 - MELODI: Similarity-Identity Decoupling for Lightweight Ranking (MELODI) — Amazon International Machine Learning, arXiv 2611.31940 (low-latency decoupled candidate ranking)
 - C3H: Compression-to-Consensus Criteria Hijacking in Multimodal LLM Recommender Systems (C3H) — Nanyang Technological University, NeurIPS 2026, arXiv 2611.32780 (compression-to-consensus ranking bias exploited by content edits)
@@ -2251,6 +2278,9 @@
 - OneQuery: Unified Sequence-to-Structure Generation for Multilingual E-commerce Query Understanding — Xiamen University / Alibaba Group, WSDM 2027 Findings, arXiv 2611.33653 (multi-task RL alignment after joint single-task and synthetic-data SFT)
 - REI: Learning Ideation from Repository Evolution (REI) — Alibaba Group, arXiv 2611.33183 (SPOD debiasing for RLVR ideation)
 - CC-Gittins: Cost-Efficient Pareto Recommendation for LLM Agentic Workflows — Columbia University / Microsoft, arXiv 2610.26676 (multi-objective cost-coupled bandit)
+- Aligning Where It Matters: Critical-Branch Preference Optimization for LLM-based Generative Recommendation (CB-DPO) — Renmin University of China / Tencent PCG, arXiv 2612.01649
+- KuaFu-Credit: Reward-Penalty Decoupling and Turn-Level Differencing for Credit Assignment in Long-Horizon RL with Lifelong User Memory (KuaFu-Credit) — Tencent, arXiv 2612.01942
+- Personalized Query Suggestion via Reinforcement Learning with a Production Search Engine in the Loop (QuerySuggestion-RL) — Emory University / Roblox Corporation, arXiv 2612.02013
 
 ### Retrieval / Representation
 - ARMED: Adaptive Retrieval-Augmented Medication Recommendation (ARMED) — UX Factory / KAIST, ICTAI 2026, arXiv 2610.16440
@@ -2536,6 +2566,10 @@
 - CONCORD-Rec: Catalog-Conditioned Modality Utility for Semantic-ID Diffusion Recommendation (CONCORD-Rec) — Tencent / UCAS / BUPT, arXiv 2611.23710 (tokenwise allocation over partially masked SID states)
 - LQ-Rec: Late Quantization for Sequential Recommendation (LQ-Rec) — Toyota Motor North America / UC San Diego, ICDM 2026, arXiv 2611.25256 (item-side residual quantizer; additive error decomposition + pairwise ordering theorem)
 - Generative Learning on Dynamic Text-Attributed Graphs — text-derived SIDs with uniqueness/capacity/temporal-stability audit
+- Structure Diffusion Quantization: Learning Stable Coarse-to-Fine Semantic IDs for Generative Recommendation (SDQ) — East China Normal University / Ant Group, KDD 2027, arXiv 2612.01219
+- Semantic IDs Are Interfaces: Stability-Constrained Evolution for Continual Generative Recommendation (SCOPE) — UBC / HK PolyU / HKUST / HKU, KDD 2027, arXiv 2612.01572
+- Aligning Where It Matters: Critical-Branch Preference Optimization for LLM-based Generative Recommendation (CB-DPO) — Renmin University of China / Tencent PCG, arXiv 2612.01649
+- BASIS: Bridging Hard and Soft Semantic IDs for Graph-based Recommendation (BASIS) — East China Normal University / Shanghai Innovation Institute, arXiv 2612.01761
 
 - Speculative Decoding for Semantic-ID-Based Generative Recommendations (SIDECAR) — Etsy Inc., arXiv 2611.32855 (prefix probability bounds over the semantic-ID trie)
 - CAMAR: Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation — Hangzhou Dianzi University / NetEase Cloud Music, arXiv 2611.33628 (trainable semantic IDs via multimodal residual quantization)
@@ -2676,6 +2710,7 @@
 - Decomposing Staleness in Recommender Systems: A Dual-Filter Framework for Supersession and Decay (SDF)
 - Fortress: A Case Study in Stabilizing Search Recommendations
 - FI-ITEP: Intelligent Embedding Pruning for Large-Scale Recommendation Models (FI-ITEP) — Meta, arXiv 2611.25288
+- Semantic IDs Are Interfaces: Stability-Constrained Evolution for Continual Generative Recommendation (SCOPE) — UBC / HK PolyU / HKUST / HKU, KDD 2027, arXiv 2612.01572
 
 ### Training Systems / NPU Optimization
 - Not Only NTP: Extending Training Signal Coverage for Generative Recommendation (NONTP) — Meituan, arXiv 2607.12277
