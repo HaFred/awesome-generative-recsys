@@ -112,6 +112,7 @@
 - KuaFu-Credit: Reward-Penalty Decoupling and Turn-Level Differencing for Credit Assignment in Long-Horizon RL with Lifelong User Memory (KuaFu-Credit) — Tencent, arXiv 2612.01942
 
 ### Beam Search / Constrained Decoding
+- Beyond Late Fusion: Reciprocal Critique and Revocable Decoding for Multimodal Generative Recommendation (RECAP) — Kuaishou / BUPT, WSDM 2027, arXiv 2612.04884 (reciprocal-critique localization with revocable prefix repair back into the fixed-width beam)
 - ReGen: Controllable Generative Recommendation via Guided Token Refinement (ReGen) — XJTLU / U Liverpool / PolyU, arXiv 2610.28642 [opensource]
 - Generative Recommenders Forget the Long Tail: Restoring Memorization in Retrieval and Ranking (CAPE) — USTC & Ant Group, arXiv 2610.29298
 - FedCGR: Federated Cross-Domain Generative Recommendation (FedCGR) — CIKM 2026
@@ -253,6 +254,7 @@
 - Needwise: Generation-Free Conversational Recommendation from Need-Level Typed Decisions (Needwise) — Adobe Research / Adobe Inc. — arXiv 2611.31175
 
 ### Cross-Domain
+- CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users (CURE) — SK Telecom / KAIST, NeurIPS 2026, arXiv 2612.04785 (agentic LLM pseudo-supervision + user-level coupled GRPO)
 - ATLAS: Learning to Recommend Across Unseen Domains (ATLAS) — Sony Research India, arXiv 2608.03899
 - Cross-Country Code-Mixing for Generative Recommendation (CMRec)
 - Breaking the Information Silo: Semantic Personas for Cross-Domain Recommendation (SPHERE)
@@ -310,6 +312,7 @@
 - Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic (Moira) — Tencent Inc., arXiv 2612.00834
 
 ### Data Generation / Synthetic Data
+- HAFAR: Hallucination-Aware Filtering and Augmentation Refinement for LLM-Augmented Recommender Systems (HAFAR) — HSE University, arXiv 2612.05834 (three-gate filter on user reliability, claim support and cross-seed stability for synthetic profiles)
 - From Clicks to Intent: Cross-Platform Session Embeddings with LLM-Distilled Taxonomy for Financial Services Recommendations
 - One Sequential Recommendation Model Pretrained from Synthetic Priors Predicts Multiple Datasets (SRPFN)
 - Principled Synthetic Data Enables the First Scaling Laws for LLMs in Recommendation (Scaling Laws)
@@ -522,6 +525,7 @@
 - ANTIDOTE: A Defense Harness for Retrieval Diversification and Evidence Consolidation in Agentic Recommender Systems (ANTIDOTE) — Fudan University, arXiv 2611.40294 (brand/feature coverage and review-injection defense)
 
 ### Fairness
+- HAFAR: Hallucination-Aware Filtering and Augmentation Refinement for LLM-Augmented Recommender Systems (HAFAR) — HSE University, arXiv 2612.05834 (removes 91.3% of LLM-augmentation popularity inflation and restores long-tail coverage)
 - What Gets Hacked in a Collaborative Reward for LLM Recommenders: The Part That Does Not Depend on the User (LLM4Rec-CF-Bias) — University of California, San Diego, arXiv 2611.07588 [opensource]
 - Algorithmic Harms Associated with Generative Model-Augmented Recommendation Systems — Pinterest, arXiv 2609.33073
 - FARE: Deep Reinforcement Learning for Fair Exposure Constrained Uncertainty-Aware Financial Content Personalization (FARE) — JPMorganChase, arXiv 2609.31890
@@ -659,6 +663,7 @@
 - AlignGPR: Progressive Category-Collaborative Semantics Aligned Generative POI Recommendation — UESTC, KDD 2027, arXiv 2611.41578
 
 ### Generative Recommendation / VAE
+- Hierarchical Conditional Transition Memory for Generative Recommendation (HCTM) — USTC / BUPT / Shanxi University, arXiv 2612.03251 (retrieval-augmented transition lookup decoupled from context-dependent preference inference)
 - Decision-Native Recommendation with Large Language Models (DICE) — USTC / Independent Researcher, arXiv 2610.34124
 - TransX Technical Report: Scaling Sequence Transduction for Recommendation (TransX) — LinkedIn, arXiv 2610.20913
 - Multi-Decoder OneRec: Controllable Generative Retrieval for Multi-Objective Industrial Recommendation (Multi-Decoder OneRec)
@@ -1074,6 +1079,7 @@
 - Who Chooses How Preferences Are Aggregated? Auditing Aggregation-Rule Authority in LLM-Based Group Recommendation — Independent Researcher, arXiv 2608.23966
 
 ### Industrial
+- Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation (Shopee AR Re-ranking) — Shopee Pte. Ltd., arXiv 2612.04447 (Orders +2.58-4.66%, GMV +2.38-5.80% across 6-region A/B, 100% PDP deployment)
 - RecSys Factory: Bounding LLM Agent Autonomy to Decision Points in the Industrial Recommender Lifecycle (RecSys Factory) — Tencent, arXiv 2608.11241
 - EASformer: Environment-Action-State Alignment for Industrial Generative Ranking (EASformer) — Beihang University, arXiv 2610.27691
 - TransX Technical Report: Scaling Sequence Transduction for Recommendation (TransX) — LinkedIn, arXiv 2610.20913
@@ -1502,6 +1508,8 @@
 - WAR-CRAFT: Refining Web API Recommendations through Requirement Auditing (WAR-CRAFT) — UIUC / HUST / MBZUAI, arXiv 2611.00564 (LLM jointly judges candidate APIs for support / subsumption)
 
 ### LLM-based Recommendation
+- Intent-guided Semantic Regularization for LLM-enhanced Sequential Recommendation (IntReg) — Sungkyunkwan University / HUFS, WSDM 2027 Findings, arXiv 2612.03208 (frozen LLM intent-mixture as adaptive KL regularization)
+- HAFAR: Hallucination-Aware Filtering and Augmentation Refinement for LLM-Augmented Recommender Systems (HAFAR) — HSE University, arXiv 2612.05834 (audits LLM-generated synthetic preference claims against real interaction history before they enter the training graph)
 - Learning to Rank Explanations for Recommendation with Language Models (LMStaR) — Sorbonne University, arXiv 2611.04775 [opensource]
 - LCM-Promo: An LLM-Based Uplift Model for Promotion Allocation (LCM-Promo) — Prosus / iFood, arXiv 2610.37570
 - RecSys Factory: Bounding LLM Agent Autonomy to Decision Points in the Industrial Recommender Lifecycle (RecSys Factory) — Tencent, arXiv 2608.11241
@@ -1804,6 +1812,7 @@
 - CHO-Bench: How Do Context Hints Affect Ad Rankings in LLM Advertising? (CHO-Bench) — National University of Singapore / PyroWis AI, arXiv 2611.11955
 
 ### Memory Augmentation
+- Hierarchical Conditional Transition Memory for Generative Recommendation (HCTM) — USTC / BUPT / Shanxi University, arXiv 2612.03251 (item-internal bigram memory + prefix-conditioned successor memory with gated residual fusion)
 - HEM-Med: A Hierarchical Agentic Memory Framework for Safe Multi-Center Medication Recommendation (HEM-Med) — Qilu University of Technology / UTS, arXiv 2610.20191
 - OMEGA: Collaborative Memory Augmentation for Generative Recommendation (OMEGA)
 - rEDMRec: Distilling Large Language Model Reasoning into an Editable Experience Memory for Recommendation (rEDMRec)
@@ -1944,6 +1953,7 @@
 - FatsMB: From Agnostic to Specific: Latent Preference Diffusion for Multi-Behavior Sequential Recommendation (FatsMB) — CAS / Kuaishou, arXiv 2602.23132
 
 ### Multimodal
+- Beyond Late Fusion: Reciprocal Critique and Revocable Decoding for Multimodal Generative Recommendation (RECAP) — Kuaishou / BUPT, WSDM 2027, arXiv 2612.04884 (frozen-backbone reciprocal critique plug-in for textual/visual SID beams)
 - Anatomy of a Decision: Uncertainty-aware Hierarchical Intent Learning via Flow Matching for Multimodal Recommendation (UHIFlow) — Northeastern University, China, arXiv 2609.29609
 - MM-VeriRec: Failure-Guided Fusion for Verifiable Agentic Multimodal Recommendation — Independent Researcher, arXiv 2609.31718
 - NarraLite: Efficient Multimodal Generative Recommendation with Latent Narrative Reasoning (NarraLite) — Tencent / HK PolyU
@@ -2062,6 +2072,7 @@
 - CC-Gittins: Cost-Efficient Pareto Recommendation for LLM Agentic Workflows — Columbia University / Microsoft, arXiv 2610.26676 [opensource]
 
 ### Re-ranking
+- Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation (Shopee AR Re-ranking) — Shopee Pte. Ltd., arXiv 2612.04447 (mask-driven AR re-ranking preserving explicit scores with Off-Diagonal Transformer, fully deployed)
 - FARE: Deep Reinforcement Learning for Fair Exposure Constrained Uncertainty-Aware Financial Content Personalization (FARE) — JPMorganChase, arXiv 2609.31890
 - The Recall Ceiling of LLM Recommendation Reranking (RecallCeiling) — University of Southern California, arXiv 2609.27953
 - Bradley-Terry Rankings for Recommender Systems Across Dataset Taxonomies
@@ -2203,6 +2214,8 @@
 - MADRec: Reliable Multi-Agent Reasoning with Evidence-Grounded Debate for Recommendation (MADRec) — Hefei University of Technology / Tongji University — TOIS, arXiv 2611.28604
 
 ### Reinforcement Learning
+- CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users (CURE) — SK Telecom / KAIST, NeurIPS 2026, arXiv 2612.04785 [opensource]
+- Improving Sequential Recommendation through Reinforced Serendipitous Guidance from LLMs (RESELL) — Shandong University / Kuaishou, WSDM 2027, arXiv 2612.03849 (GRPO aligns distilled serendipitous intents with retrieval utility) [opensource]
 - FARE: Deep Reinforcement Learning for Fair Exposure Constrained Uncertainty-Aware Financial Content Personalization (FARE) — JPMorganChase, arXiv 2609.31890
 - Learning Better Reasoning for Generative Recommendation with Semantic IDs (Evo-Rec)
 - Personalized and Trust-Aware Health Recommendation Policies for a Construction Workplace (Trust-Aware Health Rec) — University of Illinois Urbana-Champaign
@@ -2577,6 +2590,8 @@
 - EGHD: Explainability-Guided History Distillation for Efficient Sequential Recommendation — Capital One, LIGHT Workshop @ NeurIPS 2026, arXiv 2611.40045
 
 ### Sequential Modeling / RoPE
+- Intent-guided Semantic Regularization for LLM-enhanced Sequential Recommendation (IntReg) — Sungkyunkwan University / HUFS, WSDM 2027 Findings, arXiv 2612.03208
+- Improving Sequential Recommendation through Reinforced Serendipitous Guidance from LLMs (RESELL) — Shandong University / Kuaishou, WSDM 2027, arXiv 2612.03849 [opensource]
 - Compote: Collapse-Resistant Multiple Hypothesis Learning for Sequential Recommendation (Compote) — Criteo AI Lab / Sorbonne Université CNRS ISIR, arXiv 2610.37005
 - LSF-SR: Latent Semantic Fusion for Sequential Recommendation via Flow-based Conditional Variational Autoencoders (LSF-SR) — National Yang Ming Chiao Tung University, arXiv 2609.29815
 - Learning from the Future: Privileged Self-Distillation for Sequential Recommendation (PSD)
