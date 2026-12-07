@@ -44,7 +44,7 @@ mindmap
         Yuanbao-Reranker -- Yuanbao Search, Tencent
         Agentic Waterfall -- 2012 Laboratories, Huawei
         LLM-as-Judge -- CityU HK
-        H-CLARE -- VNU UET / TU Delft
+        Familiarity-Aware -- Tsinghua University
     Representation Layer: Model Training & Optimization
       Frameworks & Benchmarks
         MiniOneRec -- USTC
@@ -59,16 +59,16 @@ mindmap
         Finding the Right Balance -- UQTR
       Efficient Decoding
         STATIC -- Google
-        ReSID -- Alibaba International / Nankai U
       Optimization & Scaling
         Tencent Advertising -- Tencent
-        RoBlock -- Hong Kong University of Science and Technology Guangzhou / Tencent
     Feature Layer: Item Representation & Tokenization
       Semantic ID & Tokenization
         Latte -- UCSD
         FORGE SID -- Zhejiang U / Alibaba
         Codebook-SID Survey -- AI Center / HSE University
         SDQ -- East China Normal University / Ant Group
+        TrieRec -- Zhejiang University / Ant Group
+        LeadRec -- Ocean University of China
       Feature Quality & Safety
 
 ```
@@ -88,6 +88,114 @@ We manage to achieve 22% and 32% boosting for the end-to-end training efficienci
 ## By Date
 
 We only keep the last 10 days summary below, for the past records before these, please see [the archive](docs/archive_by_month).
+
+---
+
+### Papers December 7
+
+*Monday, December 7, 2026. All five `/list/<cat>/new` pages read "Showing new listings for Monday, 7 December 2026" (cs.IR 7 new / 8 cross / 7 replacement; 658 unique IDs across cs.IR/AI/LG/CL/MM), so the strict 24-hour window is live and on-topic. Six strictly on-topic, genuinely new papers were found — above the 5-paper floor, so no fallback / `date_list` was needed. All six were verified absent from the 1,261-ID master dedup set (README + docs indexes + monthly archives); no re-hits occurred. WebSearch corroborated the day's set; generic RAG, dense-retrieval, diffusion fundamentals and agent-memory work were excluded. **3 are open-source**: Familiarity-Aware Score Adjustment (9/10, 78-file release with SHA-256-verified SafeTensors checkpoints and Hugging Face weights), TrieRec (8/10, 64-file benchmark with `src/grb/models/trierec.py`, configs and Beauty SIDs, no LICENSE) and LeadRec (8/10, 31-file AAAI 2027 implementation with bundled ProgrammableWeb data, no LICENSE), so By Opensource goes 291 -> 294; the 30-leaf mindmap adds all three and drops ReSID (6/10), H-CLARE (7/10) and RoBlock (7/10), with all three layers surviving (Decision 12 / Representation 12 / Feature 6). Housekeeping archives `### Papers November 26`, leaving Nov 27 - Dec 7 date sections in reverse chronological order.*
+
+1. **BAD: Backtracking Autoregressive Decoding in Generative Recommendation (BAD)**
+   * Affiliation: Zhejiang University / Alibaba Group / Hangzhou City University — *(Zhe Li, Weiqin Yang, Bohao Wang, Haibo Xing, Tongya Zheng, Zulong Chen, Can Wang, Jiawei Chen)*
+   * Link: [arxiv.org/abs/2612.07775](https://arxiv.org/abs/2612.07775)
+   * Venue: arXiv preprint, cs.IR (submitted 4 Dec 2026; announced 7 Dec 2026)
+   * TL;DR: A frozen-backbone backtracking head lets semantic-ID generation step back from a wrong token without trial-and-error decoding, while remaining compatible with beam search.
+   * Key techniques:
+     - Lightweight backtracking head attached to a frozen GR backbone, with p-aware reweighting for high-forward-probability erroneous tokens
+     - Implicit backtracking as a Markov chain whose closed-form stationary distribution gives a backtracking-aware forward probability
+     - No sequential trial-and-error simulation; plug-and-play with standard decoding strategies including beam search
+     - 4.44% average gain over state-of-the-art baselines on four datasets and three GR backbones, with online A/B validation
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available (GitHub search, abstract, PDF and repository listing contain no implementation)
+     - **Novelty: 8/10** — turning backtracking into a closed-form stationary-distribution correction is a genuine step beyond forward-only semantic-ID decoding
+     - **Fairness: 1/10** — no exposure, popularity or group-bias analysis is reported
+     - **Robustness: 8/10** — four datasets, three GR backbones, marginal decoding overhead and a large-scale online A/B test
+     - **Impact: 9/10** — directly targets the >80% first-token derailment problem in generative recommendation and stays beam-search compatible
+
+2. **Trie-Aware Transformers for Generative Recommendation (TrieRec)**
+   * Affiliation: Zhejiang University / Ant Group — *(Zhenxiang Xu, Sirui Chen, Yong He, Jieyu Yang, Chuan Yuan, Ke Ding, Jing Cao, Can Wang, Jiawei Chen)*
+   * Link: [arxiv.org/abs/2602.21677](https://arxiv.org/abs/2602.21677)
+   * Venue: NeurIPS 2026; arXiv cs.IR (v1 Feb 2026, v2 4 Dec 2026)
+   * TL;DR: Hierarchical semantic-ID tokens are modeled on their prefix trie instead of a flat stream, giving Transformers structural inductive biases for generative recommendation.
+   * Key techniques:
+     - Trie-aware absolute positional encoding aggregating depth, ancestors and descendants into each token representation
+     - Topology-aware relative positional encoding injecting pairwise trie relations into self-attention
+     - Model-agnostic, hyperparameter-free insertion into three GR backbones
+     - 8.83% average improvement across four real-world datasets
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 8/10** — [github.com/cynthia-shengjia/Generative-Recommendation-Benchmark](https://github.com/cynthia-shengjia/Generative-Recommendation-Benchmark), 64 files including `src/grb/models/trierec.py`, `configs/trierec.yaml`, bundled Beauty SIDs, requirements and runnable CLI; pushed 3 Dec 2026, but no LICENSE and only one dataset fully bundled
+     - **Novelty: 7/10** — explicit prefix-trie structural biases for GR token sequences are a clear extension of flat autoregressive modeling
+     - **Fairness: 1/10** — no bias, exposure or long-tail fairness audit is included
+     - **Robustness: 7/10** — three backbones and four datasets with a hyperparameter-free design, but no deployment evidence
+     - **Impact: 7/10** — NeurIPS 2026 acceptance and a reusable GR benchmark release from a Zhejiang University / Ant Group team
+
+3. **Familiarity-Aware Score Adjustment for Recommendation: An Empirical Study Across Five Tasks (Familiarity-Aware)**
+   * Affiliation: Tsinghua University — *(Liang Chen)*
+   * Link: [arxiv.org/abs/2612.07549](https://arxiv.org/abs/2612.07549)
+   * Venue: arXiv preprint, cs.IR (submitted 4 Dec 2026)
+   * TL;DR: Explicitly adjusting scores for candidates a user has already seen versus new ones gives 0.9-30.7% NDCG gains across five sequential-recommendation tasks, with a fully auditable release.
+   * Key techniques:
+     - Validation-selected familiar/new score offset applied on top of the same baseline architecture
+     - Separate scorers per group compared with a shared encoder plus history-aware output layer
+     - Evaluation on KuaiLive, Twitch-100K, Yambda-50M, VTuber and KuaiRec across three seeds
+     - Per-task replay code, hash-validated tensor-only checkpoints and published test metrics
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 9/10** — [github.com/LiangChen-SJTU/familiarity-aware-recommendation](https://github.com/LiangChen-SJTU/familiarity-aware-recommendation) plus [HF weights](https://huggingface.co/LiangChen121212/familiarity-aware-recommendation): 78 files / 49 Python modules, per-task train/eval/replay code, requirements and a README with SHA-256-verified SafeTensors checkpoints and CPU reproduction numbers; no LICENSE and raw datasets must be sourced externally
+     - **Novelty: 6/10** — a simple, well-isolated score-adjustment baseline rather than a new architecture
+     - **Fairness: 4/10** — explicitly separates familiar and new candidates, which speaks to exposure of new items, but no demographic or provider-fairness analysis
+     - **Robustness: 9/10** — gains at all three seeds on every task, cross-task ablations and independently replayed test metrics
+     - **Impact: 6/10** — a low-cost baseline that can change how sequential recommenders are tuned, but an unrefereed preprint without online deployment
+
+4. **LLM-Enhanced Multi-Hypergraph Diffusion Network for API Recommendation (LeadRec)**
+   * Affiliation: Ocean University of China / Shanghai Jiao Tong University — *(Haobing Liu, Haishuo Han, Yanmin Zhu, Yanwei Yu, Ruobing Jiang, Nannan Xu)*
+   * Link: [arxiv.org/abs/2612.07840](https://arxiv.org/abs/2612.07840)
+   * Venue: AAAI 2027; arXiv cs.IR (submitted 4 Dec 2026)
+   * TL;DR: LLM descriptions are vector-quantized into recommendation-oriented codes, then refined by contrastive multi-view hypergraphs and a diffusion module for robust Web API recommendation.
+   * Key techniques:
+     - LLM-enhanced vector-quantized representation generation bridging semantic and recommendation spaces
+     - Multi-view contrastive hypergraph convolution jointly modeling substitutable and complementary API relations
+     - Diffusion refinement that hardens API representations against noisy descriptions and terminology
+     - Evaluated on the real-world ProgrammableWeb mashup-API dataset
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 8/10** — [github.com/HaobingLiu/LeadRec](https://github.com/HaobingLiu/LeadRec), 31 files / 20 Python modules with `run.py`, model implementations, configs, requirements and bundled ProgrammableWeb CSVs; pushed 7 Dec 2026 and matching the paper, but no LICENSE and a local DeepSeek-7B-Base checkpoint is required for embeddings
+     - **Novelty: 7/10** — combining VQ, dual-relation hypergraphs and diffusion refinement in one API-recommendation pipeline is a distinctive recipe
+     - **Fairness: 2/10** — robustness to noisy descriptions is studied, but no provider-exposure or demographic bias audit
+     - **Robustness: 7/10** — explicit noise-perturbation study and full pipeline release, though evidence is limited to a single dataset
+     - **Impact: 6/10** — AAAI 2027 acceptance and a practical service-discovery task with reproducible artifacts
+
+5. **Ranking Beyond Retrieval: Bounded Personalization, LLM Reranking and Exact-Name Resolution for Enterprise MCP Tool Discovery (Ranking Beyond Retrieval)**
+   * Affiliation: PayPal, Inc. — *(Olympia Saha, Suraj Arulmozhi, Srinivasan Manoharan)*
+   * Link: [arxiv.org/abs/2612.06553](https://arxiv.org/abs/2612.06553)
+   * Venue: arXiv preprint, cs.IR (submitted 4 Dec 2026)
+   * TL;DR: A production MCP tool-discovery gateway lifts Hit@1 from 36% to 86% by capping personalization, fusing an LLM predicate reranker with retrieval, and resolving exact names directly.
+   * Key techniques:
+     - Bounded personalization restricted to the retrieval top 20 and capped at 6% of the best fused score (Hit@1 36% -> 74%)
+     - LLM predicate reranker issuing one yes/no relevance judgment per candidate, fused with retrieval order by reciprocal rank fusion (74% -> 86%, median 324 ms)
+     - Exact-name resolution that skips search for agents already knowing the tool
+     - Production constraints: byte-identical tool descriptions for permission grants and prompt caches, plus user-scoped sign-in links for execution
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available (proprietary PayPal gateway; no repository in abstract or PDF)
+     - **Novelty: 6/10** — practical fusion of bounded personalization, predicate reranking and exact-name routing rather than a new ranking model
+     - **Fairness: 2/10** — capping the usage boost limits habitual-tool dominance, but no explicit bias or fairness evaluation
+     - **Robustness: 7/10** — McNemar-tested gains, prompt-wording stability via fusion and ~29,000 execution logs, though the benchmark has only 50 queries
+     - **Impact: 6/10** — a live gateway fronting 255 MCP servers and 3,021 tools, with concrete latency and token-cost measurements
+
+6. **Interpretable Exercise Recommendation through Stochastic Control (Exercise Recommendation)**
+   * Affiliation: ETH Zurich — *(Liam Cregg, John Lygeros)*
+   * Link: [arxiv.org/abs/2612.07250](https://arxiv.org/abs/2612.07250)
+   * Venue: arXiv preprint, cs.CY (submitted 4 Dec 2026)
+   * TL;DR: A POMDP plus item-response-theory model gives interpretable exercise recommendations and doubles as a diagnostic tool for flawed questions.
+   * Key techniques:
+     - Partially observed Markov decision process combined with item response theory for student knowledge tracing
+     - Monte Carlo tree search recommender over the interpretable belief state
+     - Competitive accuracy on knowledge-tracing benchmarks with readable model parameters
+     - Identifying problematic questions in the item bank for instructors
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available (no repository in abstract or PDF)
+     - **Novelty: 6/10** — interpretable control-theoretic recommendation is established ground, but the instructor-facing diagnostic use is a useful angle
+     - **Fairness: 2/10** — no student-group fairness or bias analysis is reported
+     - **Robustness: 6/10** — competitive knowledge-tracing results, but no online student study or cross-platform replication
+     - **Impact: 5/10** — a narrow educational setting with a readable model and practical instructor utility, published as an unrefereed preprint
 
 ---
 
@@ -1284,99 +1392,6 @@ We only keep the last 10 days summary below, for the past records before these, 
 
 ---
 
-### Papers November 26
-
-*Thursday, November 26, 2026. The live 24-hour window is Thursday's cs.IR announcement (9 new, 5 cross and 6 replacement cs.IR entries; 767 unique IDs across all five categories). Five strictly on-topic, genuinely new multi-domain sequential-recommendation / multimodal-recommendation / LLM-driven personalized-discovery / generative-query-understanding / offline-evaluation papers surfaced — at the 5-paper floor, so no fallback chain and no `date_list` were needed. All five were verified absent from the 1,179-ID master dedup set (README + both docs indexes + all monthly archives). **3 are open-source**: Agentic Waterfall / 2611.34407 ships an MIT-licensed 965-file controller plus a 160-file versioned dataset with checksums (9/10); MKGE / 2611.34436 and beat-the-syllabus / 2611.33240 have compact but complete MIT releases with KGs / configs / prompts and a PyPI package plus Zenodo DOI (both 8/10). By Opensource goes 268 -> 271, and the 30-leaf mindmap drops SimRec, MuonRec and PGPO (all 8/10, tied-lowest leaves) to make room; all three layers survive (Decision 11 / Representation 12 / Feature 7). One re-hit: C3H / 2611.32780 resurfaced as a replacement submission, so its existing Nov 25 entry got a `[Also published on 2026-11-26] — re-hit: 1` side note instead of a duplicate. Excluded as off-topic: RecField / 2611.34330 (HCI study of spatial movie organization), ConTra / 2611.34366 and when-rerankers-work-together / 2611.33844 (RAG / contextual-retrieval pipelines), Figure retrieval / 2611.33649, candidate-selection scoring / 2611.33161, and the broader RAG / dense-retrieval cluster.*
-
-1. **MKGE: Grounding User Preferences in Shared Multimodal Concepts for Recommendation**
-   * Affiliation: School of Data Science, Fudan University, Shanghai, China — *(Ao Xu, Jinhui Huang, Wenqiang Tang, Tiehua Mei, Hongru Hou, Hengrui Chen, Jiaqing Liang, Deqing Yang)*
-   * Link: [arxiv.org/abs/2611.34436](https://arxiv.org/abs/2611.34436)
-   * Venue: WSDM 2027 (Main Conference); arXiv preprint, cs.IR (submitted 25 Nov 2026)
-   * TL;DR: MKGE turns recurring visual-textual semantics into canonical, addressable concepts so preference evidence from different items accumulates on shared coordinates instead of staying tied to individual items.
-   * Key techniques:
-     - Domain-adaptive multimodal concept vocabulary induced from item images and titles
-     - Temporal preference grounding that links each user interaction history to supported concepts
-     - Dual-path recommendation jointly modelling direct user-item evidence and concept-mediated preference signals
-     - Preference sharing through the grounded user-concept graph, with pronounced low-activity-user gains
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 8/10** — [github.com/Garden1a-X/MKGE](https://github.com/Garden1a-X/MKGE): 38 files / 13 Python files, MIT licensed, packaged `src/model` + `scripts/train_model.py`, per-dataset YAML configs and released interactions / constructed KGs / prompts; small but complete and reproducible, pushed 24 Nov 2026
-     - **Novelty: 7/10** — treating concepts as first-class shared addresses rather than latent item-side factors is a clean reframing of multimodal preference modelling
-     - **Fairness: 4/10** — no demographic or exposure bias audit, though low-activity users gain most from concept-mediated sharing
-     - **Robustness: 7/10** — three public benchmarks across six metrics, controlled rewiring / ablation studies and an explicit robustness-efficiency section
-     - **Impact: 8/10** — WSDM 2027 main-conference paper with a released knowledge graph and an immediately runnable training stack
-
-2. **Agentic Waterfall: An Intent-Driven Information Discovery Framework for Reclaiming User Control in the Attention Economy**
-   * Affiliation: 2012 Laboratories, Huawei — *(Yige Luo, Shining Zhang, Jikun Liu, Hongjiao Qiang, Ran Guan)*
-   * Link: [arxiv.org/abs/2611.34407](https://arxiv.org/abs/2611.34407)
-   * Venue: arXiv preprint, cs.IR (submitted 25 Nov 2026)
-   * TL;DR: Agentic Waterfall formalizes a feed in which users actively steer recommendations and an LLM controller keeps persistent user state while coordinating retrieval, ranking and state updates as the browsing context evolves.
-   * Key techniques:
-     - Language-model controller with persistent user state updated from explicit requests and browsing behaviour
-     - Joint action selection / execution across content retrieval, ranking and feed-state rewrites
-     - Agentic Waterfall Dataset: 50 simulated trajectories, 300 evaluation checkpoints, 60,674 content cards and 80 user instructions built on real content metadata
-     - Shared-history replay protocol with relevance scoring plus blind human judgments of goal/constraint satisfaction
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 9/10** — [github.com/XiaoLuoLYG/Agentic-Waterfall](https://github.com/XiaoLuoLYG/Agentic-Waterfall) (965 files, 249 Python files, MIT, runnable feed demo, pushed 26 Nov 2026) plus [agentic-waterfall-dataset](https://github.com/XiaoLuoLYG/agentic-waterfall-dataset) (160 files, versioned v1 ZIP with checksums, leaderboard and data card); the third linked `waterfall-anything` URL is a 404, but the two live artifacts cover code and data
-     - **Novelty: 8/10** — a new problem formulation that makes user intent and state updates first-class rather than optimizing a fixed feed objective
-     - **Fairness: 3/10** — user agency and control are central, but no exposure, demographic or provider-side bias analysis is provided
-     - **Robustness: 7/10** — competitive on five public benchmarks and evaluated two ways on the new dataset with ablations; the new dataset itself relies on simulated interaction histories
-     - **Impact: 8/10** — Huawei work with a reusable dataset and replay evaluation protocol for an underexplored, production-relevant feed setting
-
-3. **OneQuery: Unified Sequence-to-Structure Generation for Multilingual E-commerce Query Understanding**
-   * Affiliation: Xiamen University / Alibaba Group / Harbin Institute of Technology, Shenzhen — *(Mingyu Zhang, Jiejie Qin, Jianhui Ji, Rong Xiao, Meishan Zhang, Xiaoyi Zeng)*
-   * Link: [arxiv.org/abs/2611.33653](https://arxiv.org/abs/2611.33653)
-   * Venue: WSDM 2027 (Findings); arXiv preprint, cs.IR (submitted 25 Nov 2026)
-   * TL;DR: OneQuery collapses four separately trained query-understanding subtasks into one schema-constrained autoregressive sequence-to-structure generator, aligned with multi-task RL and deployed in AliExpress search.
-   * Key techniques:
-     - Schema-constrained generative reformulation of language recognition, spelling correction, translation and query tagging
-     - Three-stage progressive training: joint single-task SFT, synthetic-data augmented joint OneQuery SFT, then RL alignment
-     - Inter-task synergy that removes cascade error accumulation and cuts maintenance cost of four independent models
-     - Online A/B validation in the AliExpress multilingual e-commerce search scenario
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code available; neither the paper, PDF first page nor HTML links a repository
-     - **Novelty: 7/10** — unifying heterogeneous QU subtasks under one schema-constrained generative process is a practical step beyond pipeline stacking
-     - **Fairness: 3/10** — multilingual scope is broad, but no language-group or region-level quality-parity audit is reported
-     - **Robustness: 7/10** — gains hold across backbone sizes with synthesis and RL ablations, a case study on error tolerance and an online experiment
-     - **Impact: 8/10** — WSDM 2027 Findings plus live deployment in AliExpress search, a high-traffic industrial retrieval/ranking front end
-
-4. **CAMAR: Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation**
-   * Affiliation: Hangzhou Dianzi University / NetEase Cloud Music, Hangzhou, China — *(Yu Ren, Pengcheng Li, Weijun Xu, Hengzhong Zhou, Shufeng Ye, Qiang Xiao, Dongjing Wang, Chuanjiang Luo, Yong Li)*
-   * Link: [arxiv.org/abs/2611.33628](https://arxiv.org/abs/2611.33628)
-   * Venue: arXiv preprint, cs.IR (submitted 25 Nov 2026)
-   * TL;DR: CAMAR models multi-domain audio preferences as domain-invariant plus domain-specific causes, confines cross-domain transfer to the invariant subspace and bridges weakly overlapping domains with residual-quantized multimodal semantic IDs.
-   * Key techniques:
-     - Causal factorisation of user behaviour into domain-invariant and domain-specific preference components
-     - Domain-adversarial invariance plus orthogonality constraints that suppress negative transfer from high-traffic domains
-     - Trainable semantic-ID embeddings residual-quantized from pretrained text, vision and audio features
-     - Transfer network imputing user representations for inactive domains to mitigate cross-domain cold start
-     - Online A/B tests on NetEase Cloud Music across songs, playlists and podcasts
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code available; the PDF and HTML contain no repository link
-     - **Novelty: 8/10** — coupling causal disentanglement with multimodal residual-quantized semantic IDs for multi-domain sequential rec is a fresh combination
-     - **Fairness: 2/10** — no demographic bias or exposure-fairness analysis; cold-start handling is the only equity-adjacent component
-     - **Robustness: 8/10** — public and industrial datasets, ablations, a dedicated cold-start study and three-domain online A/B tests
-     - **Impact: 8/10** — validated at scale on one of China's largest music streaming platforms with gains in all three domains' main traffic scenarios
-
-5. **Learning the Platform, Not the Learner: Sequencing Shortcuts in the Offline Evaluation of Educational Recommender Systems and LLM Rankers**
-   * Affiliation: Ecole Nationale Superieure d'Art et de Design (ENSAD) / Hassan II University of Casablanca, Morocco — *(Youssef Jdidou)*
-   * Link: [arxiv.org/abs/2611.33240](https://arxiv.org/abs/2611.33240)
-   * Venue: arXiv preprint, cs.IR (submitted 24 Nov 2026; 27 pages, 6 figures, 17 tables)
-   * TL;DR: On eight educational datasets, structure-only predictors recover a median 95% of the best recommender's accuracy and LLM rankers barely beat word matching under plausible negatives, so the paper proposes a syllabus-aware evaluation protocol and a lift-over-structure package.
-   * Key techniques:
-     - Four structure-only predictors (POP, ORDER, CONT, MC) that use nothing beyond the last activity
-     - Comparison of ten personalised recommenders and 0.5B-7B open-weight LLM rankers under random versus structure-plausible negatives
-     - Simulation with known learner needs showing offline accuracy can rank an oracle of learner needs below platform imitators
-     - Structure-unlikelihood reweighting of test steps that restores the personalisation signal on seven of eight datasets
-     - Released Python package reporting any recommender's lift over the structural baseline
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 8/10** — [github.com/jdidou/beat-the-syllabus](https://github.com/jdidou/beat-the-syllabus) (33 files / 24 Python files, MIT, PyPI package v1.0.0, `reproduce/` scripts, Zenodo DOI 10.5281/zenodo.24443552 resolving HTTP 200); the audit package is complete, though the full LLM-ranker experiment suite is not packaged
-     - **Novelty: 8/10** — reframes offline recommender accuracy as imitation of a platform sequencing policy and quantifies how misleading it can be
-     - **Fairness: 5/10** — no demographic fairness audit, but it directly diagnoses evaluation bias against personalisation and gives a corrective weighting scheme
-     - **Robustness: 9/10** — eight datasets from five platforms, two protocols, multiple training runs, a controlled simulation and per-case result artifacts
-     - **Impact: 8/10** — a 27-page evaluation study with a concrete checklist and installable package that can change how educational recommenders are benchmarked
-
----
-
 ## Papers Classic Must Read
 
 The list's in no particular order.
@@ -1628,6 +1643,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 10/10 | Expressiveness Limits of Autoregressive Semantic ID Generation in Generative Recommendation (Latte) |
 | 10/10 | MiniOneRec: An Open-Source Framework for Scaling Generative Recommendation |
 | 10/10 | RecRM-Bench: Benchmarking Multidimensional Reward Modeling for Agentic Recommender Systems |
+| 9/10 | Familiarity-Aware Score Adjustment for Recommendation: An Empirical Study Across Five Tasks (Familiarity-Aware) — Tsinghua University, arXiv 2612.07549 — [github.com/LiangChen-SJTU/familiarity-aware-recommendation](https://github.com/LiangChen-SJTU/familiarity-aware-recommendation) |
 | 9/10 | SimTrace: Semantically Faithful Multimodal Clickstream Generation from Real User Trajectories (SimTrace) — Shopify / Columbia University, arXiv 2609.38397 — [github.com/agentic-foundation-modeling-research/SimTrace](https://github.com/agentic-foundation-modeling-research/SimTrace)
 | 9/10 | Beyond Post-hoc Rationales: Improving Reasoning SFT for LLM-based Recommendation (R2-SFT) — University of Science and Technology of China / Kuaishou Technology, WSDM 2027, arXiv 2611.36031 — [github.com/aboluo2003/R-2-SFT](https://github.com/aboluo2003/R-2-SFT)
 | 9/10 | Finding the Right Balance: Relevance and Diversity in LLM Retrieval — Université du Québec à Trois-Rivières, arXiv 2610.09412 — [github.com/GuillaumeBrouillette/finding-the-right-balance](https://github.com/GuillaumeBrouillette/finding-the-right-balance)
@@ -1652,6 +1668,8 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 9/10 | From Category to Venue: Progressive Category-Collaborative Semantics Aligned Generative POI Recommendation (AlignGPR) — University of Electronic Science and Technology of China, KDD 2027, arXiv 2611.41578 — [github.com/yxhuang-Jade/AlignGPR](https://github.com/yxhuang-Jade/AlignGPR)
 | 9/10 | Yuanbao-Reranker v1.5: Joint Pruning of FFN Width, Attention Heads, and Layer (Yuanbao-Reranker v1.5) — Yuanbao Search / Tencent, arXiv 2612.01429 — [github.com/Tencent/Tencent-Yuanbao-Reranker-v1.5](https://github.com/Tencent/Tencent-Yuanbao-Reranker-v1.5) |
 | 8.5/10 | Factorized Latent Reasoning for LLM-based Recommendation (FLR) |
+| 8/10 | Trie-Aware Transformers for Generative Recommendation (TrieRec) — Zhejiang University / Ant Group, arXiv 2602.21677 — [github.com/cynthia-shengjia/Generative-Recommendation-Benchmark](https://github.com/cynthia-shengjia/Generative-Recommendation-Benchmark) |
+| 8/10 | LLM-Enhanced Multi-Hypergraph Diffusion Network for API Recommendation (LeadRec) — Ocean University of China / Shanghai Jiao Tong University, arXiv 2612.07840 — [github.com/HaobingLiu/LeadRec](https://github.com/HaobingLiu/LeadRec) |
 | 8/10 | CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users (CURE) — SK Telecom / KAIST, NeurIPS 2026, arXiv 2612.04785 — [github.com/cpark88/CURE](https://github.com/cpark88/CURE)
 | 8/10 | Unpacking Provider Exposure Unfairness: A Diagnostic Framework Based on the Generalized Entropy Index (GEI-Based) — Hefei University of Technology, arXiv 2611.36599 — [github.com/Tam-JQK/GEI-Based](https://github.com/Tam-JQK/GEI-Based)
 | 8/10 | Enriching Sequential Recommendation with Graph Laplacian Positional Embeddings (LapPE) — HSE University, CIKM 2026, arXiv 2609.31253 — [github.com/trsh2310/lap_pe](https://github.com/trsh2310/lap_pe) |
@@ -1917,13 +1935,14 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 2/10 | Verifiable Reasoning for LLM-based Generative Recommendation (VRec) |
 | 1/10 | TSPORec: Token Selection via Preference Optimization for LLM-Based Sequential Recommendation (TSPORec) |
 
-**Count:** 290 papers as of December 5.
+**Count:** 294 papers as of December 7.
 
 ---
 
 ## By Keyword
 
 ### Beam Search Decoding
+- BAD: Backtracking Autoregressive Decoding in Generative Recommendation (BAD) — Zhejiang University / Alibaba Group, arXiv 2612.07775 (frozen backtracking head with Markov-chain implicit backtracking, beam-search compatible)
 - Beyond Late Fusion: Reciprocal Critique and Revocable Decoding for Multimodal Generative Recommendation (RECAP) — Kuaishou / BUPT, WSDM 2027, arXiv 2612.04884 (reciprocal-critique localization with revocable prefix repair back into the fixed-width beam)
 - Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation (Jev-GR) — Tianjin University / Hohai University, arXiv 2611.41084 (branching-prefix scoring with catalog-constrained beam search)
 - LAMP: Language-Aligned Multi-Intent Parallel Decoding of Semantic IDs for Generative Recommendation (LAMP) — HKUST / Trip.com, arXiv 2611.41409 (single-pass full-code scoring that avoids autoregressive beam pruning)
