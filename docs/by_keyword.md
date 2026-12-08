@@ -110,6 +110,7 @@
 - LAMP: Language-Aligned Multi-Intent Parallel Decoding of Semantic IDs for Generative Recommendation (LAMP) — HKUST / Trip.com, arXiv 2611.41409
 - Agent-R: Making More Evidence Matter in Agentic Multi-Path Recommendation (Agent-R) — Xiaohongshu / Renmin University of China, arXiv 2612.01134
 - KuaFu-Credit: Reward-Penalty Decoupling and Turn-Level Differencing for Credit Assignment in Long-Horizon RL with Lifelong User Memory (KuaFu-Credit) — Tencent, arXiv 2612.01942
+- AgentCR: Self-Improving Agentic Recommendation by Evolving Decision Competence (AgentCR) — Xiaohongshu Inc. / Renmin University of China, arXiv 2612.11277
 
 ### Beam Search / Constrained Decoding
 - Beyond Late Fusion: Reciprocal Critique and Revocable Decoding for Multimodal Generative Recommendation (RECAP) — Kuaishou / BUPT, WSDM 2027, arXiv 2612.04884 (reciprocal-critique localization with revocable prefix repair back into the fixed-width beam)
@@ -165,6 +166,7 @@
 - MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan's Local-Life Services (MT-STAR) — Meituan, arXiv 2611.36946 (beam-guided preference optimization with request-dependent spatiotemporal accessibility)
 - HPD: Hierarchy-Preserving Masked Discrete Diffusion for Generative Recommendation (HPD) — Meta / University of Illinois Urbana-Champaign, arXiv 2611.37093 (catalog-constrained coarse-to-fine beam decoding)
 - BAD: Backtracking Autoregressive Decoding in Generative Recommendation (BAD) — Zhejiang University / Alibaba Group, arXiv 2612.07775 (closed-form backtracking-aware forward probability, beam-search compatible)
+- Lorentz Prefix Entailment Cones for Hyperbolic Generative Product Retrieval (LoreGR) — USTC / Meituan, AAAI 2027, arXiv 2612.09884 (geodesic prefix calibration before beam expansion)
 
 ### Cold-Start
 - Beyond Item IDs: Scaling Short-Form-Video Recommendation via Semantic-Native Long Sequence Modeling
@@ -214,6 +216,8 @@
 - LUMIR: Decoupled Multimodal Representation Learning from Heterogeneous Data for Next-POI Recommendation (LUMIR) — University of Klagenfurt, arXiv 2611.14004 [opensource]
 - NDL: Proactive Dimension-Adaptive Denoising for Graph Collaborative Filtering via Representation Coherence (NDL) — Netease Media Group, arXiv 2611.11801
 - DuTri: Dual-Branch Modeling with Triadic Factorization for Multimodal Multi-Scenario Recommendation (DuTri) — Shenzhen University, arXiv 2610.36836
+- ADEPT: Adaptive Dual-Path Evolution with Per-User Tuning for Graph-Based Recommendation (ADEPT) — City University of Hong Kong et al., AAAI 2027, arXiv 2612.09496
+- TG-CLEA: A Triplet Graph Attention Network with Contrastive Learning for Next Basket Recommendation (TG-CLEA) — University of Siegen / Amirkabir University of Technology / University of Amsterdam, arXiv 2612.08772
 
 ### Conversational
 - Dialogue Generation for Conversational Recommendation Using User Search Interactions and Knowledge Graphs (SearCl) — KAIST & LG Electronics, arXiv 2610.25182
@@ -278,6 +282,7 @@
 - Cross-Domain Sequential Recommendation with Representation-Level User Transfer (FLADRec) — CIKM 2026
 - Beyond Knowledge Transfer: How User Overlap Shapes Diversity in Cross-Domain Recommendation (DivCDR) — Hong Kong Baptist University / Shenzhen University — WSDM 2027, arXiv 2611.30156
 - CAMAR: Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation — Hangzhou Dianzi University / NetEase Cloud Music, arXiv 2611.33628 (domain-invariant / domain-specific preference disentanglement with adversarial invariance and orthogonality)
+- Diagnosing Cross-Domain Gains in LLM-Enhanced Sequential Recommendation — Xiamen University, arXiv 2612.09812
 
 ### CTR Prediction
 - FineSID: Progressive Learning from Content to Relevance to Personalization for CTR Prediction (FineSID) — Alibaba, arXiv 2610.29138
@@ -332,6 +337,7 @@
 - RecipeADQA: A User-aware Question-Answering Dataset for Multi-Constraint Recipe Recommendation (RecipeADQA) — Hiroshima University, ADMA 2026, arXiv 2611.31259 (behavior-driven LLM preference extraction into KG-schema multi-constraint QA pairs)
 - OneQuery: Unified Sequence-to-Structure Generation for Multilingual E-commerce Query Understanding — Xiamen University / Alibaba Group / Harbin Institute of Technology, Shenzhen, WSDM 2027 Findings, arXiv 2611.33653 (synthetic-data augmented joint SFT plus RL alignment)
 - SimTrace: Semantically Faithful Multimodal Clickstream Generation from Real User Trajectories (SimTrace) — Shopify / Columbia University, arXiv 2609.38397
+- DRAFT: Recursive Self-Improvement in Sequential Recommendation via Distribution-Aware Score Adjustment and Rademacher-Sampled Fidelity Testing (DRAFT) — Kumoh National Institute of Technology / University of Minnesota / Kongju National University, arXiv 2612.11029
 
 ### Denoising
 - Adapting Knowledge Graphs for Behavior Denoising in Sequential Recommendation (AdaptedKG)
@@ -344,6 +350,7 @@
 - Does Positional Encoding Matter for Semantic ID-based Generative Recommendation? (SimPos) — University of Illinois Chicago / Amazon / Stanford University, arXiv 2611.40349
 - Codebook-Based Semantic IDs in Generative Recommendation: Enabling Interface, Emerging Bottleneck (Codebook-SID Survey) — AI Center / HSE University, RecSys 2026 PPF Track, arXiv 2611.40864
 - Explainability-Guided History Distillation for Efficient Sequential Recommendation (EGHD) — Capital One, LIGHT Workshop @ NeurIPS 2026, arXiv 2611.40045
+- TG-CLEA: A Triplet Graph Attention Network with Contrastive Learning for Next Basket Recommendation (TG-CLEA) — University of Siegen et al., arXiv 2612.08772 (Gumbel-Softmax CLEA basket denoising)
 
 ### Diagnostics / Analysis
 - LIME-Rec: Auditing Semantic Gains in Sequential Recommendation (LIME-Rec)
@@ -380,6 +387,7 @@
 
 - Towards Realistic Evaluation of Uncertainty Quantification for LLM-Based Recommender Systems (RecUQ) — University of Wisconsin-Madison / UCLA / Northwestern University, TMLR 2026, arXiv 2611.33036 (fixed-ranking protocol reveals backbone-dependent UQ monitor ordering)
 - Learning the Platform, Not the Learner: Sequencing Shortcuts in the Offline Evaluation of Educational Recommender Systems and LLM Rankers — ENSAD / Hassan II University of Casablanca, arXiv 2611.33240 [opensource; structure-only predictors reach a median 95% of best-model accuracy]
+- Diagnosing Cross-Domain Gains in LLM-Enhanced Sequential Recommendation — Xiamen University, arXiv 2612.09812
 
 ### Diffusion
 - Anatomy of a Decision: Uncertainty-aware Hierarchical Intent Learning via Flow Matching for Multimodal Recommendation (UHIFlow) — Northeastern University, China, arXiv 2609.29609
@@ -424,6 +432,7 @@
 - CACO: Coverage-Aware Coordinated Optimization for Continuous Generative Retrieval (CACO) — Hunan University, arXiv 2611.25738 (coverage-aware post-training over frozen flow-matching / diffusion query generators, up to +23.7% Recall@100)
 - Structure Diffusion Quantization: Learning Stable Coarse-to-Fine Semantic IDs for Generative Recommendation (SDQ) — East China Normal University / Ant Group, KDD 2027, arXiv 2612.01219
 - LLM-Enhanced Multi-Hypergraph Diffusion Network for API Recommendation (LeadRec) — Ocean University of China / Shanghai Jiao Tong University, AAAI 2027, arXiv 2612.07840 (diffusion refinement of VQ API representations against noisy descriptions)
+- Learning Path Recommendation via Self-Corrective Discrete Diffusion with Pedagogically Aware Guidance (LPR-Diff) — KAIST / MongooseAI / Omelet, AAAI 2027, arXiv 2612.10336
 
 ### Distributed Training / Systems
 - Efficient and Robust Online Learning to Rank in Decentralized Systems (RankGuard)
@@ -633,6 +642,8 @@
 - From Head to Tail: LLM-Augmented Sequential Recommendation and Trade-off Optimization (From Head to Tail) — Applied AI Research, Comcast / Carnegie Mellon University — GRAIL 2026, arXiv 2611.31052
 - Who Chooses How Preferences Are Aggregated? Auditing Aggregation-Rule Authority in LLM-Based Group Recommendation — Independent Researcher, arXiv 2608.23966
 - Finding the Right Balance: Relevance and Diversity in LLM Retrieval — Université du Québec à Trois-Rivières, arXiv 2610.09412 [opensource]
+- PAT: Popularity-Aware Tokenization for Generative Recommendation (PAT) — Zhejiang University, arXiv 2612.08742 (popularity-weighted token entropy reduces head dominance)
+- DRAFT: Recursive Self-Improvement in Sequential Recommendation via Distribution-Aware Score Adjustment and Rademacher-Sampled Fidelity Testing (DRAFT) — Kumoh National Institute of Technology et al., arXiv 2612.11029 (penalizes synthetic popularity concentration)
 
 ### Feature Selection
 - LeAP: Learnable Adaptive Permutation for Feature Selection in Heterogeneous and Sparse Recommender Systems (LeAP)
@@ -890,6 +901,8 @@
 - BAD: Backtracking Autoregressive Decoding in Generative Recommendation (BAD) — Zhejiang University / Alibaba Group, arXiv 2612.07775 (backtracking head for semantic-ID generation)
 - Trie-Aware Transformers for Generative Recommendation (TrieRec) — Zhejiang University / Ant Group, NeurIPS 2026, arXiv 2602.21677 [opensource]
 - LLM-Enhanced Multi-Hypergraph Diffusion Network for API Recommendation (LeadRec) — Ocean University of China / Shanghai Jiao Tong University, AAAI 2027, arXiv 2612.07840 [opensource]
+- PAT: Popularity-Aware Tokenization for Generative Recommendation (PAT) — Zhejiang University, arXiv 2612.08742
+- Learning Path Recommendation via Self-Corrective Discrete Diffusion with Pedagogically Aware Guidance (LPR-Diff) — KAIST et al., AAAI 2027, arXiv 2612.10336
 
 ### Generative Retrieval / Ranking
 - Generative Retrieval under Real-Time Supply Constraints in Local Commerce (RTP-LLM) — Tsinghua University, arXiv 2611.06323
@@ -1053,6 +1066,7 @@
 - BAD: Backtracking Autoregressive Decoding in Generative Recommendation (BAD) — Zhejiang University / Alibaba Group, arXiv 2612.07775 (backtracking-aware token generation)
 - Trie-Aware Transformers for Generative Recommendation (TrieRec) — Zhejiang University / Ant Group, NeurIPS 2026, arXiv 2602.21677
 - Ranking Beyond Retrieval: Bounded Personalization, LLM Reranking and Exact-Name Resolution for Enterprise MCP Tool Discovery (Ranking Beyond Retrieval) — PayPal, Inc., arXiv 2612.06553
+- Lorentz Prefix Entailment Cones for Hyperbolic Generative Product Retrieval (LoreGR) — USTC / Meituan, AAAI 2027, arXiv 2612.09884
 
 ### Graph-based Recommendation
 - Adapting Knowledge Graphs for Behavior Denoising in Sequential Recommendation (AdaptedKG)
@@ -1092,6 +1106,8 @@
 - BASIS: Bridging Hard and Soft Semantic IDs for Graph-based Recommendation (BASIS) — East China Normal University / Shanghai Innovation Institute, arXiv 2612.01761
 - H-CLARE: Hypergraph Reasoning and Clustering-based Aspect Enhancement for Explainable Recommendation (H-CLARE) — VNU UET / TU Delft, arXiv 2612.03416
 - LLM-Enhanced Multi-Hypergraph Diffusion Network for API Recommendation (LeadRec) — Ocean University of China / Shanghai Jiao Tong University, AAAI 2027, arXiv 2612.07840 (contrastive substitutable/complementary hypergraphs)
+- ADEPT: Adaptive Dual-Path Evolution with Per-User Tuning for Graph-Based Recommendation (ADEPT) — City University of Hong Kong et al., AAAI 2027, arXiv 2612.09496
+- TG-CLEA: A Triplet Graph Attention Network with Contrastive Learning for Next Basket Recommendation (TG-CLEA) — University of Siegen et al., arXiv 2612.08772
 
 ### Group Recommendation
 - AgentGR: Semantic-aware Agentic Group Decision-Making Simulator for Group Recommendation
@@ -1861,6 +1877,9 @@
 - SimTrace: Semantically Faithful Multimodal Clickstream Generation from Real User Trajectories (SimTrace) — Shopify / Columbia University, arXiv 2609.38397
 - LLM-Enhanced Multi-Hypergraph Diffusion Network for API Recommendation (LeadRec) — Ocean University of China / Shanghai Jiao Tong University, AAAI 2027, arXiv 2612.07840
 - Ranking Beyond Retrieval: Bounded Personalization, LLM Reranking and Exact-Name Resolution for Enterprise MCP Tool Discovery (Ranking Beyond Retrieval) — PayPal, Inc., arXiv 2612.06553 (LLM predicate reranker)
+- Base-Preserving Boundary Calibration for LLM-Enhanced Sequential Recommendation (BPBC) — The University of British Columbia et al., AAAI 2027, arXiv 2612.08653
+- Diagnosing Cross-Domain Gains in LLM-Enhanced Sequential Recommendation — Xiamen University, arXiv 2612.09812
+- ADEPT: Adaptive Dual-Path Evolution with Per-User Tuning for Graph-Based Recommendation (ADEPT) — City University of Hong Kong et al., AAAI 2027, arXiv 2612.09496
 
 ### Memory Augmentation
 - Hierarchical Conditional Transition Memory for Generative Recommendation (HCTM) — USTC / BUPT / Shanxi University, arXiv 2612.03251 (item-internal bigram memory + prefix-conditioned successor memory with gated residual fusion)
@@ -1996,6 +2015,8 @@
 - Familiarity-Aware Score Adjustment for Recommendation (Familiarity-Aware) — Tsinghua University, arXiv 2612.07549
 - LLM-Enhanced Multi-Hypergraph Diffusion Network for API Recommendation (LeadRec) — Ocean University of China / Shanghai Jiao Tong University, AAAI 2027, arXiv 2612.07840
 - Interpretable Exercise Recommendation through Stochastic Control (Exercise Recommendation) — ETH Zurich, arXiv 2612.07250
+- BPBC: Base-Preserving Boundary Calibration for LLM-Enhanced Sequential Recommendation — The University of British Columbia et al., AAAI 2027, arXiv 2612.08653
+- LTV-GPT: A Generative Framework for Any-Horizon Customer Lifetime Value Prediction (LTV-GPT) — MBZUAI / Taobao & Tmall Group, WSDM 2027, arXiv 2612.11153
 
 ### MoE
 - Generative Large-Scale Pre-trained Models for Automated Ad Bidding Optimization
@@ -2286,6 +2307,7 @@
 - ReflectRec: Cycle-Consistency Preference Verification for LLM-based Recommendation (ReflectRec) — Sungkyunkwan University / NAVER Corp., EMNLP 2026, arXiv 2611.23969 (verifier-guided conditional regeneration of CoT preference notes)
 - Recall Begets Recall: Recurrent Memory Ranking for Personalized LLMs (ReMind) — self-terminating recall loop
 - MADRec: Reliable Multi-Agent Reasoning with Evidence-Grounded Debate for Recommendation (MADRec) — Hefei University of Technology / Tongji University — TOIS, arXiv 2611.28604
+- AgentCR: Self-Improving Agentic Recommendation by Evolving Decision Competence (AgentCR) — Xiaohongshu Inc. / Renmin University of China, arXiv 2612.11277
 
 ### Reinforcement Learning
 - CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users (CURE) — SK Telecom / KAIST, NeurIPS 2026, arXiv 2612.04785 [opensource]
@@ -2371,6 +2393,7 @@
 - RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval (RLEF) — Meta / University of Virginia, WSDM 2027 Findings, arXiv 2612.03359
 - Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching (Job-Person SLM) — 51job, Inc., arXiv 2612.04106 (SFT cold start then GSPO RL)
 - DecisionRank: On-Policy Distillation for Decision-Model Rerankers (DecisionRank) — Meta / Purdue University, arXiv 2610.42128 (item-space on-policy distillation)
+- LTV-GPT: A Generative Framework for Any-Horizon Customer Lifetime Value Prediction (LTV-GPT) — MBZUAI / Taobao & Tmall Group, WSDM 2027, arXiv 2612.11153 (distribution-aware RL with zero/amount decoupled reward)
 
 ### Retrieval / Representation
 - ARMED: Adaptive Retrieval-Augmented Medication Recommendation (ARMED) — UX Factory / KAIST, ICTAI 2026, arXiv 2610.16440
@@ -2443,6 +2466,7 @@
 - Unified Slate and Top-k User Modeling Under the Mixed Multinomial Logit Model (MXL) — Radboud University / University of Amsterdam, SIGIR-AP 2026, arXiv 2611.39930
 - Embedding Subspace Partitioning for Dynamic Multi-Objective Retrieval (ESP) — LinkedIn, RecSys 2026, arXiv 2609.30601 (task-aware subspaces with serving-time objective weights)
 - Ranking Beyond Retrieval: Bounded Personalization, LLM Reranking and Exact-Name Resolution for Enterprise MCP Tool Discovery (Ranking Beyond Retrieval) — PayPal, Inc., arXiv 2612.06553 (bounded personalization after hybrid retrieval)
+- Lorentz Prefix Entailment Cones for Hyperbolic Generative Product Retrieval (LoreGR) — USTC / Meituan, AAAI 2027, arXiv 2612.09884
 
 ### Scaling Laws
 - Farewell to Item IDs: Unlocking the Scaling Potential of Large Ranking Models via Semantic Tokens (TRM)
@@ -2676,6 +2700,8 @@
 - Omni-SID: Preserving Cross-Modal Retrieval Through Semantic Tokenization for Generative Recommendation (Omni-SID) — ByteDance / Tencent / UCAS / BUPT, arXiv 2611.40810
 - Trie-Aware Transformers for Generative Recommendation (TrieRec) — Zhejiang University / Ant Group, NeurIPS 2026, arXiv 2602.21677 (trie-aware absolute and topology-aware relative positional encodings)
 - LLM-Enhanced Multi-Hypergraph Diffusion Network for API Recommendation (LeadRec) — Ocean University of China / Shanghai Jiao Tong University, AAAI 2027, arXiv 2612.07840 (LLM vector-quantized codes)
+- PAT: Popularity-Aware Tokenization for Generative Recommendation (PAT) — Zhejiang University, arXiv 2612.08742
+- Lorentz Prefix Entailment Cones for Hyperbolic Generative Product Retrieval (LoreGR) — USTC / Meituan, AAAI 2027, arXiv 2612.09884
 
 ### Sequential Modeling / RoPE
 - Intent-guided Semantic Regularization for LLM-enhanced Sequential Recommendation (IntReg) — Sungkyunkwan University / HUFS, WSDM 2027 Findings, arXiv 2612.03208
@@ -2806,6 +2832,10 @@
 - SAGE-PAIR: Source-Pretrained Routed Residual Adaptation for Sparse-Feedback Recommendation (SAGE-PAIR) — Southwest Jiaotong University / Peking University / Guangzhou University, arXiv 2611.09728
 - Trie-Aware Transformers for Generative Recommendation (TrieRec) — Zhejiang University / Ant Group, NeurIPS 2026, arXiv 2602.21677 (trie positional encodings)
 - Familiarity-Aware Score Adjustment for Recommendation (Familiarity-Aware) — Tsinghua University, arXiv 2612.07549 (familiar/new offsets over sequential recommenders)
+- BPBC: Base-Preserving Boundary Calibration for LLM-Enhanced Sequential Recommendation — The University of British Columbia et al., AAAI 2027, arXiv 2612.08653
+- Diagnosing Cross-Domain Gains in LLM-Enhanced Sequential Recommendation — Xiamen University, arXiv 2612.09812
+- DRAFT: Recursive Self-Improvement in Sequential Recommendation (DRAFT) — Kumoh National Institute of Technology et al., arXiv 2612.11029
+- TG-CLEA: A Triplet Graph Attention Network with Contrastive Learning for Next Basket Recommendation (TG-CLEA) — University of Siegen et al., arXiv 2612.08772
 
 ### Survey
 - Rethinking Fairness in LLM-Based Recommender Systems: A Survey
