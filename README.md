@@ -45,8 +45,8 @@ mindmap
         Agentic Waterfall -- 2012 Laboratories, Huawei
         LLM-as-Judge -- CityU HK
         Familiarity-Aware -- Tsinghua University
-        BPBC -- The University of British Columbia
         AgentCR -- Xiaohongshu Inc.
+        EvoUSR -- HiThink Research
     Representation Layer: Model Training & Optimization
       Frameworks & Benchmarks
         MiniOneRec -- USTC
@@ -62,9 +62,9 @@ mindmap
       Efficient Decoding
         STATIC -- Google
       Diffusion Generation
-        LPR-Diff -- KAIST
       Optimization & Scaling
         Tencent Advertising -- Tencent
+        RecScale -- University of Illinois Chicago / Amazon
     Feature Layer: Item Representation & Tokenization
       Semantic ID & Tokenization
         Latte -- UCSD
@@ -89,6 +89,97 @@ We manage to achieve 22% and 32% boosting for the end-to-end training efficienci
 ## By Date
 
 We only keep the last 10 days summary below, for the past records before these, please see [the archive](docs/archive_by_month).
+
+---
+
+### Papers December 9
+
+*Wednesday, December 9, 2026. At 23:05 HKT all five `/list/<cat>/new` pages read “Showing new listings for Wednesday, 9 December 2026” (cs.IR 9 new / 10 cross / 11 replacement; 1,167 unique IDs across cs.IR/AI/LG/CL/MM), so the strict 24-hour window was live and on-topic. Five strictly on-topic, genuinely new recommendation papers surfaced — exactly at the 5-paper floor, so no fallback / `date_list` was needed — all verified absent from the 1,264-ID master dedup set (README + docs indexes + monthly archives). WebSearch corroborated the day's set; generic RAG, dense retrieval, agent-memory and non-recommendation ranking work were excluded. **2 are open-source**: RecScale / 2612.12107 (9/10, Apache-2.0 348-file HSTU/Mamba-2 scaling release) and EvoUSR / 2612.13269 (8/10, MIT 50-file evolution-plus-distillation package), so By Opensource goes 298 -> 300; the 30-leaf mindmap adds both and drops BPBC and LPR-Diff (both 7/10), with all three layers surviving (Decision 12 / Representation 12 / Feature 6). GRAM-RR / 2612.12974 (WSDM 2027, JD.COM) is the strongest industrial result with a live 5%-traffic A/B test. Shopee AR Re-ranking / 2612.04447 resurfaced as a replacement submission and its existing entry was bumped to `re-hit: 2` with a second `[Also published on 2026-12-09]` side note. No archive move was needed: the oldest README section is Nov 29, exactly 10 days before today.*
+
+1. **GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search (GRAM-RR)**
+   * Affiliation: JD.COM — *(Chunyuan Yuan, Chong Zhang, Wei Pan, Xiaoyu He, Ming Pang, Changping Peng, Law Ching)*
+   * Link: [arxiv.org/abs/2612.12974](https://arxiv.org/abs/2612.12974)
+   * Venue: WSDM 2027; arXiv preprint, cs.IR / cs.AI / cs.CL (submitted 8 Dec 2026; announced 9 Dec 2026)
+   * TL;DR: Reward-aligned reasoning is distilled into continuous latent intents that replace semantic-ID beam decoding and drive parallel retrieval plus ranking in one student objective.
+   * Key techniques:
+     - Continuous latent intent generation replaces discrete Semantic ID decoding, retaining fine-grained item semantics lost to finite codebooks
+     - Reward-aligned Chain-of-Thought supervision distills behavior-grounded rationale signals into intent states during training
+     - Fast-Thinking Inference skips explicit CoT and ID generation, emitting multiple category-anchored intent embeddings for parallel retrieval and downstream ranking
+     - Coverage-redundancy analysis selects N=4 serving branches; nine-day 5%-traffic A/B gives +0.32% impressions, +0.30% CTR, +0.51% CPC and +1.15% ad revenue, all p<0.05
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available; proprietary JD.COM search-advertising system, no repo in abstract, PDF or GitHub search
+     - **Novelty: 8/10** — swaps discrete SID autoregression for continuous multi-intent states while unifying rationale learning, retrieval and ranking in a single student
+     - **Fairness: 4/10** — ethical section acknowledges exposure, position, popularity and commercial bias in logged behavior, but no debiasing or group-level audit is reported
+     - **Robustness: 8/10** — offline benchmarks plus a live randomized nine-day A/B test, but a single search-advertising domain and one marketplace
+     - **Impact: 9/10** — WSDM 2027 acceptance and statistically significant deployed revenue gains make it a strong industrial generative-retrieval reference
+
+2. **RecScale: Stack Less, Loop More for Parameter-Efficient Scaling in Sequential Recommendation (RecScale)**
+   * Affiliation: University of Illinois Chicago / Amazon / Stanford University — *(Yuqing Liu, Huiyuan Chen, Jingru Cheng, Geo Zhang, Philip S. Yu)*
+   * Link: [arxiv.org/abs/2612.12107](https://arxiv.org/abs/2612.12107)
+   * Venue: arXiv preprint, cs.IR; cross-listed cs.LG (submitted 7 Dec 2026; announced 9 Dec 2026)
+   * TL;DR: Recursive parameter sharing with depth-specific low-rank adapters cuts sequential-recommender encoder parameters by up to 87.5% at matched effective depth while keeping NDCG@10 nearly flat.
+   * Key techniques:
+     - A small bank of K shared encoder blocks loops R times to reach effective depth 16 without 16 independent block parameter sets
+     - Depth-specific low-rank adapters restore depth-dependent transformations that strict weight sharing cannot express
+     - Instantiated on both attention-based HSTU and state-space Mamba-2 encoders; model-loop versus layer-loop ordering is analyzed
+     - Four Amazon benchmarks: at depth 16, two shared blocks plus adapters give -0.94% average NDCG@10 for HSTU and +1.50% for Mamba-2 with at least 57.7% / 59.0% encoder parameter reductions
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 9/10** — [github.com/KevinC2015/RecScale](https://github.com/KevinC2015/RecScale): Apache-2.0, 348 files / 127 Python modules with gin configs for all four Amazon datasets, README, assets and tests; pushed 26 Oct 2026 before the paper, raw datasets prepared externally
+     - **Novelty: 8/10** — cleanly separates computational depth from independent parameterization for sequential recommenders and quantifies the sharing-versus-specialization frontier
+     - **Fairness: 3/10** — no exposure, popularity or demographic fairness audit; the objective is parameter efficiency
+     - **Robustness: 8/10** — four public datasets, two architecturally distinct backbones, multiple depths, adapter ranks and loop strategies; no online industrial deployment
+     - **Impact: 8/10** — directly actionable scaling recipe for HSTU/Mamba-2 industrial rankers with 57-88% encoder parameter savings
+
+3. **FUSE: From Discrete to Continuous Attribute Unlearning in Recommender Systems (FUSE)**
+   * Affiliation: Hangzhou Dianzi University / Zhejiang University — *(Yuyuan Li, Kaixiang Li, Xiaohua Feng, Junjie Fang, Jiaming Zhang, Bowen Li, Tianyu Du, Qiang Zhao)*
+   * Link: [arxiv.org/abs/2612.12929](https://arxiv.org/abs/2612.12929)
+   * Venue: AAAI 2027 (extended version); arXiv preprint, cs.IR (submitted 8 Dec 2026)
+   * TL;DR: A geometric unlearning framework removes both discrete and continuous sensitive attributes from user representations without destroying the embedding geometry that supports ranking.
+   * Key techniques:
+     - Unifies attribute unlearning for categorical and continuous sensitive attributes under one geometric formulation
+     - Suppresses attribute-induced local geometry to break implicit functional mappings that recover continuous attributes from embeddings
+     - Preserves the geometry underlying original recommendation ranking to limit representation distortion and utility loss
+     - Four real-world datasets; AAAI 2027 extension with appendices A-D, 15 pages, 5 figures and 12 tables
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available (abstract, PDF, GitHub repository and author-page search contain no implementation)
+     - **Novelty: 8/10** — first unified treatment of continuous and discrete attribute unlearning that targets functional recoverability rather than class separability
+     - **Fairness: 9/10** — privacy and attribute-inference fairness are the central objectives, with an explicit unlearning-effectiveness versus recommendation-utility trade-off
+     - **Robustness: 7/10** — four real-world datasets and compatibility with discrete unlearning, but no cross-domain transfer or adversarial adaptive attack study
+     - **Impact: 7/10** — AAAI 2027 acceptance and a practical route to GDPR-style attribute removal outside the discrete-attribute case
+
+4. **EvoUSR: Self-Evolving Expert Teachers for Low-Resource User Simulation in Recommender Systems (EvoUSR)**
+   * Affiliation: HiThink Research / Beijing Jiaotong University — *(Chenghao Yang, Junyi Bian, Haipang Wu, Qiang Wang, Jitao Sang)*
+   * Link: [arxiv.org/abs/2612.13269](https://arxiv.org/abs/2612.13269)
+   * Venue: arXiv preprint, cs.IR (submitted 8 Dec 2026)
+   * TL;DR: Scarce real feedback is spent on self-rewriting executable decision rules for a frozen LLM teacher, whose distilled labels then train a lightweight user simulator.
+   * Key techniques:
+     - Rewrites whole rule sets from the full prediction context instead of filtering individual LLM labels one real label at a time
+     - Screens each rewrite by executing it and counting repaired versus newly introduced errors on limited validation feedback
+     - Frozen expert teacher labels 10,000 unlabeled scenarios; a Qwen3.5-2B student is distilled on those labels without seeing target choices
+     - UserMirrorer-eval: 6,400 scenarios across 11 domains; teacher 49.41% macro accuracy (+1.87 points) and student 42.13% (+0.77 points over matched-teacher distillation)
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 8/10** — [github.com/chenghaoYang/evousr](https://github.com/chenghaoYang/evousr): MIT, 50 files / 23 Python modules with pyproject, docs, tests and separate evolution and distillation packages; pushed 26 Oct 2026 before submission, benchmark data external
+     - **Novelty: 8/10** — reusable executable decision rules replace per-example label filtering as the scarce-feedback allocation mechanism for LLM teachers
+     - **Fairness: 4/10** — reduces generic-LLM behavioral bias through behavior-grounded rules, but reports no demographic or item-group fairness audit
+     - **Robustness: 7/10** — 11 domains on one public benchmark and one 2B student; no cross-benchmark or online recommendation-policy validation
+     - **Impact: 7/10** — cheap user simulation enables pre-deployment testing of recommender changes with a documented distillation pipeline
+
+5. **When the Best Items Disappear First: Availability Bias in Recommender Systems (Availability Bias)**
+   * Affiliation: University of Tennessee, Knoxville / Georgia Institute of Technology — *(Wenjun Zhou, Pan Li, D.J. Wu)*
+   * Link: [arxiv.org/abs/2612.13427](https://arxiv.org/abs/2612.13427)
+   * Venue: arXiv preprint, cs.IR / cs.LG / econ.EM (submitted 8 Dec 2026)
+   * TL;DR: Demand-driven item disappearance turns full-catalog negative sampling into a systematic penalty on the best items; an active-set estimator provably recovers true utilities.
+   * Key techniques:
+     - Proves the naive full-catalog estimator converges to item-specific shifted utilities determined by open duration and competition, even with unlimited data
+     - Active-set estimator contrasts each chosen item only with items still open at interaction time and is proved consistent for true utilities
+     - Full log of an education-crowdfunding platform plus two further demand-depleted marketplaces
+     - Whole-catalog evaluation would drop the funding-progress feature from the most accurate model, deploying a model 14% less accurate that captures 9% fewer donation dollars
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available (no repository in abstract, PDF, GitHub search or author pages)
+     - **Novelty: 8/10** — identifies endogenous availability as a distinct identification failure in recommender evaluation and gives a proved consistent estimator
+     - **Fairness: 8/10** — exposes systematic discrimination against high-demand items caused by negative sampling and model-selection pipelines
+     - **Robustness: 8/10** — formal theory backed by three platform logs and directional matches to the predicted availability mechanism
+     - **Impact: 8/10** — changes negative sampling, offline evaluation and model selection practice for crowdfunding, job and housing marketplaces
 
 ---
 
@@ -628,7 +719,7 @@ We only keep the last 10 days summary below, for the past records before these, 
 
 5. **Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation (Shopee AR Re-ranking)**
    * Affiliation: Shopee Pte. Ltd. — *(Lele Chang, Chongwu Ruan, Kailun Zheng, Weiwei Zhang, Mingchen Cai, Jian Dong, Guanxing Zhang)*
-   * [Also published on 2026-12-08] — re-hit: 1
+   * [Also published on 2026-12-08] [Also published on 2026-12-09] — re-hit: 2
    * Link: [arxiv.org/abs/2612.04447](https://arxiv.org/abs/2612.04447)
    * Venue: arXiv preprint, cs.IR (submitted 2 Dec 2026)
    * TL;DR: A mask-driven discriminative autoregressive re-ranker keeps explicit candidate scores for ads/rules compatibility, fuses business controls into a static GPU serving graph, and cuts per-round cost with cross-round caching and an Off-Diagonal Transformer.
@@ -1698,6 +1789,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 9/10 | One Pass, Any Order: Position-Invariant Listwise Reranking for LLM-Based Recommendation (InvariRank) |
 | 9/10 | OpenOneRec Technical Report |
 | 9/10 | Rank-GRPO: Training LLM-based Conversational Recommender Systems with Reinforcement Learning (ConvRec-R1) |
+| 9/10 | RecScale: Stack Less, Loop More for Parameter-Efficient Scaling in Sequential Recommendation (RecScale) — University of Illinois Chicago / Amazon / Stanford University, arXiv 2612.12107 — [github.com/KevinC2015/RecScale](https://github.com/KevinC2015/RecScale) |
 | 9/10 | RPCBench: A Benchmark for Proactive Premise Critique in LLM-based Recommendation (RPCBench) |
 | 9/10 | Tencent Advertising Algorithm Challenge 2025: All-Modality Generative Recommendation |
 | 9/10 | The Pitfall of Scaling Up: Uncovering and Mitigating Popularity Bias Amplification in Scaling Transformer-based Recommenders (SPRINT) |
@@ -1733,6 +1825,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 8/10 | Do Search-Augmented Recommenders Use the Latest Search Episode? (FocalSwap) — Huawei Technologies Co., Ltd., arXiv 2611.06044 — [github.com/jdding/focalswap](https://github.com/jdding/focalswap) |
 | 8/10 | Drift-Aware Continual Tokenization for Generative Recommendation (DACT) |
 | 8/10 | Dynamic Spectral Denoising with Global-Context Attention for Multi-Behavior Recommendation (SpectraMB) |
+| 8/10 | EvoUSR: Self-Evolving Expert Teachers for Low-Resource User Simulation in Recommender Systems (EvoUSR) — HiThink Research / Beijing Jiaotong University, arXiv 2612.13269 — [github.com/chenghaoYang/evousr](https://github.com/chenghaoYang/evousr) |
 | 8/10 | Expand More, Shrink Less: Shaping Effective-Rank Dynamics for Dense Scaling in Recommendation (RankElastor) |
 | 8/10 | From Noise to Order: Learning to Rank via Denoising Diffusion (DiffusionRank) |
 | 8/10 | GCIB: Graph Contrastive Information Bottleneck for Multi-Behavior Recommendation |
@@ -1977,7 +2070,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 2/10 | Verifiable Reasoning for LLM-based Generative Recommendation (VRec) |
 | 1/10 | TSPORec: Token Selection via Preference Optimization for LLM-Based Sequential Recommendation (TSPORec) |
 
-**Count:** 298 papers as of December 8.
+**Count:** 300 papers as of December 9.
 
 ---
 
