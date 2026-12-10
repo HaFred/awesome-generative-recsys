@@ -92,6 +92,114 @@ We only keep the last 10 days summary below, for the past records before these, 
 
 ---
 
+### Papers December 10
+
+*Thursday, December 10, 2026. At 23:05 HKT all five `/list/<cat>/new` pages read “Showing new listings for Thursday, 10 December 2026” (cs.IR 11 new / 11 cross / 7 replacement; 761 unique IDs across cs.IR/AI/LG/CL/MM), so the strict 24-hour window was live and on-topic. Six strictly on-topic, genuinely new recommendation papers surfaced — above the 5-paper floor, so no fallback / `date_list` was needed — all verified absent from the 1,269-ID master dedup set (README + docs indexes + monthly archives). WebSearch corroborated the day’s set; generic RAG, dense retrieval, patent-search agents and non-recommendation ranking work were excluded. **0 are open-source**: Title-Style Exposure advertises `github.com/devinfenn/AAAI2027`, but the repo holds an empty README and no code, so By Opensource stays at 300 and the 30-leaf mindmap is unchanged (Decision 12 / Representation 12 / Feature 6). LTV-GPT / 2612.11153 resurfaced as a replacement submission and got an `[Also published on 2026-12-10]` side note with `re-hit: 1`. Housekeeping archives `### Papers November 29`, leaving Nov 30 - Dec 10 date sections in reverse chronological order.*
+
+1. **Do Re-ranking Weights Selected on Interaction Logs Respect an Accuracy Budget? Evidence from KuaiRec (KuaiRec Re-ranking Audit)**
+   * Affiliation: University of Maine at Presque Isle — *(Zhe Dong)*
+   * Link: [arxiv.org/abs/2612.13864](https://arxiv.org/abs/2612.13864)
+   * Venue: arXiv preprint, cs.IR / cs.LG (submitted 8 Dec 2026; announced 10 Dec 2026)
+   * TL;DR: On KuaiRec\u2019s nearly fully observed matrix, diversity/calibration weights tuned on logged feedback break a 2% NDCG@10 accuracy budget far more often than weights tuned on full feedback.
+   * Key techniques:
+     - Uses the near-complete 1,411-user \u00d7 3,327-video KuaiRec matrix as a ground-truth check on offline re-ranker tuning
+     - Picks the \u03bb maximising diversity among liked items subject to a 2% NDCG@10 loss for 14 recommenders with MMR or calibrated re-ranking, checked over 100 held-out user splits
+     - Log-tuned weights exceed the budget in 38% of checks and double it in 23%, versus 20% and 5% with full feedback; positive-play models reach 56% twofold excess
+     - Uniform 1% subsamples rank base models well (Kendall\u2019s \u03c4 = 0.79 for NDCG) yet misjudge the sign of a re-ranker\u2019s NDCG effect in 28% of comparisons
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available (no repository in abstract, PDF or GitHub search)
+     - **Novelty: 7/10** — reframes an ordinary \u03bb-tuning step as an identification problem with a measurable, hidden accuracy cost
+     - **Fairness: 7/10** — exposes systematic mis-specification for users absent from logs and for longer-video items, but is not a group-fairness audit
+     - **Robustness: 8/10** — 14 recommenders, two re-rankers, 100 splits, duration-adjusted labels and subsample diagnostics on one near-complete platform matrix
+     - **Impact: 7/10** — directly useful offline-evaluation guidance, though an unrefereed single-platform preprint
+
+2. **A Text-Attentive GCN for Scholarly Paper Recommendation on the AMiner Citation Network (Text-Attentive GCN)**
+   * Affiliation: BPIT, GGSIPU — *(Naman Chawla, Rachna Jain)*
+   * Link: [arxiv.org/abs/2612.13931](https://arxiv.org/abs/2612.13931)
+   * Venue: arXiv preprint, cs.IR (submitted 8 Dec 2026; announced 10 Dec 2026)
+   * TL;DR: A citation/co-author GCN fused with a TF-IDF text-attention branch ranks papers by cosine similarity in a cluster-supervised embedding space.
+   * Key techniques:
+     - Builds a paper graph from shared authors and citations, with TF-IDF abstract features and bibliographic metadata per node
+     - GCN encodes relational structure while a text-attention branch reweights abstract terms; outputs are fused into one paper embedding
+     - Trains on k-means pseudo-labels because the AMiner subset has no human relevance judgements; ranks by embedding cosine similarity
+     - Reports 92.2% pseudo-label validation accuracy, MRR 0.902, NDCG 0.927 and AUC-ROC 0.882 on a ~10k-paper random subset
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available (no repository in abstract, PDF or GitHub search)
+     - **Novelty: 5/10** — conventional GCN-plus-attention fusion with cluster pseudo-labels; the main contribution is pipeline integration
+     - **Fairness: 2/10** — no exposure, popularity or demographic fairness analysis
+     - **Robustness: 5/10** — proxy relevance definition, random subset instead of the full 629k-paper network, and no human judgement or user study
+     - **Impact: 4/10** — incremental scholarly-recommendation baseline without a venue acceptance or deployment evidence
+
+3. **Objective vs. Subjective Content Understanding: Quantifying the Gap Between World Knowledge in Foundation Models And User Behavior For Short-Video Engagement Forecast (Objective vs. Subjective)**
+   * Affiliation: Meta — *(Hao Yu, Yuanfeng Li, Zhenheng Yang, Yang Gao, Chenghui Yu, Robert Jing, Matt Neal, Jianyu Wang, Rui Luo, Jagadish Ramamurthy, Hongyu Xiong, Max (Xiangjun) Fan, Adam (Yang) Song, Lars Backstrom, Fei Sha)*
+   * Link: [arxiv.org/abs/2612.14174](https://arxiv.org/abs/2612.14174)
+   * Venue: WSDM 2027; arXiv preprint, cs.IR (submitted 9 Dec 2026; announced 10 Dec 2026)
+   * TL;DR: Frozen foundation-model content embeddings systematically under-read subjective user behaviour, with end-to-end behavioural tuning winning until roughly one hour of early engagement arrives.
+   * Key techniques:
+     - Makes the cold-start/generative-retrieval assumption explicit: multimodal semantic IDs from frozen encoders are treated as a proxy for interaction-derived knowledge
+     - Task 1 predicts lifetime engagement rates on a graded ladder of subjective signal, comparing a learned head over frozen embeddings with end-to-end fine-tuning
+     - End-to-end adaptation wins consistently; the gap is largest for the smallest backbone and narrows only partially as encoders scale from 2B to 8B
+     - Task 2 autoregressively forecasts first-24-hour engagement-intensity trajectories and locates the crossover: objective knowledge is worth at most about one hour of early traffic
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available (no repository in abstract, PDF or GitHub search)
+     - **Novelty: 8/10** — converts a widely assumed semantic/behavioural equivalence into two quantified tasks with an explicit time crossover
+     - **Fairness: 5/10** — discusses distribution policy and whose behaviour defines relevance, but reports no group-level exposure or demographic audit
+     - **Robustness: 8/10** — large-scale short-video data, multiple backbone sizes and both lifetime and trajectory forecasting, though from a single platform
+     - **Impact: 8/10** — WSDM 2027 result from Meta that directly challenges frozen-encoder semantic IDs and cold-start retrieval design
+
+4. **Auditing Title-Style Exposure Shifts in LLM Recommenders with Item Title Generation (Title-Style Exposure)**
+   * Affiliation: Chang\u2019an University / Xidian University — *(Jie Zhao, Dengwei Feng, Ziyu Guan, Cai Xu)*
+   * Link: [arxiv.org/abs/2612.14249](https://arxiv.org/abs/2612.14249)
+   * Venue: AAAI 2027; arXiv preprint, cs.IR (submitted 9 Dec 2026; announced 10 Dec 2026)
+   * TL;DR: Title-generating LLM recommenders systematically amplify or suppress title-style groups, and popularity cannot explain most of the shift.
+   * Key techniques:
+     - Builds style groups from POS patterns, syntactic structures and learned style embeddings
+     - Measures divergence of generated item distributions from convex mixtures of user-history and item-pool references
+     - Quantifies group-level amplification/suppression across grouping granularities and rank bands
+     - Three Amazon domains show persistent shifts under all three style representations, strongest at rank 1 but not monotonically decaying; ground-truth style composition is no closer to outputs than the references
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — [github.com/devinfenn/AAAI2027](https://github.com/devinfenn/AAAI2027) is advertised in the paper but contains only an empty README (zero files of code), so there is nothing reproducible to score
+     - **Novelty: 8/10** — first systematic audit of surface-form title style as an exposure channel in title-generating recommenders
+     - **Fairness: 9/10** — exposure disparity is the central object of study, with reference-distribution controls and a popularity explanation test
+     - **Robustness: 7/10** — three style representations, three domains, multiple granularities and rank bands, but audit-only with no mitigation
+     - **Impact: 8/10** — AAAI 2027 acceptance and a concrete auditing protocol for generative recommenders that use item titles as identifiers
+
+5. **Geometric Signatures of Compounding Error in Sequential Recommendation (Geometric Compounding Error)**
+   * Affiliation: Independent Researcher — *(Pervez Shaik)*
+   * Link: [arxiv.org/abs/2612.14596](https://arxiv.org/abs/2612.14596)
+   * Venue: arXiv preprint, cs.IR / cs.LG (submitted 9 Dec 2026; announced 10 Dec 2026)
+   * TL;DR: Autoregressive feedback loops push sequential-recommender hidden states off the clean activation manifold, and trajectory-level Ollivier\u2013Ricci curvature makes the divergence measurable.
+   * Key techniques:
+     - Replaces observed items with counterfactual alternatives to compare clean continuations with autoregressively generated ones
+     - Tracks bending energy, straightness, distance from clean states and manifold detour ratios across three Amazon Reviews categories
+     - Extends Ollivier\u2013Ricci curvature from static item neighbourhoods to distributions of counterfactual rollout endpoints via Wasserstein-1 transport
+     - Trajectory curvature is negative on average in all three domains; recent-history static curvature predicts less expansive dynamics in two of them
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available (no repository in abstract, PDF or GitHub search)
+     - **Novelty: 8/10** — transports a geometric curvature tool from static graphs to autoregressive recommendation rollouts
+     - **Fairness: 2/10** — no bias, exposure or demographic analysis
+     - **Robustness: 6/10** — three domains with explicit limitations, but the paper states the geometry is not causally isolated as the cause of retrieval failure
+     - **Impact: 6/10** — useful stability diagnostic for sequential recommenders, without a mitigation or deployed validation
+
+6. **Learning-Free Attribute Hypergraphs for Relational Retrieval (Attribute Hypergraphs)**
+   * Affiliation: Keio University / Dai Nippon Printing Co., Ltd. — *(Tsuyoshi Yamashita, Andrew Shin, Kunitake Kaneko)*
+   * Link: [arxiv.org/abs/2612.15128](https://arxiv.org/abs/2612.15128)
+   * Venue: arXiv preprint, cs.IR; submitted to IEEE Access (submitted 9 Dec 2026; announced 10 Dec 2026)
+   * TL;DR: Shared-attribute hypergraphs with weighted random walk, one-step transition or BM25 match or beat trained GNNs in patent, book and location retrieval without any training.
+   * Key techniques:
+     - Models items as hypergraph vertices joined by shared terms, classification codes, applicants, citations, readers, tags or visitors
+     - Ranks candidates by weighted random walk with restart, its exact one-step transition, or BM25; nothing is trained and only a few settings are tuned
+     - Matches supervised-GNN recall on 164,075 Japanese patents, beats LightGCN by 4.5 Recall@20 points on Goodbooks and reaches 18.5% on Gowalla versus LightGCN\u2019s 18.3%
+     - PubMed citation recommendation gives the boundary: GraphSAGE leads by 7.2 points for new papers with only vocabulary links, still by 4.7 with half their citations
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available (only a third-party Goodbooks dataset link; no implementation repo in abstract, PDF or GitHub search)
+     - **Novelty: 7/10** — systematic head-to-head case for untrained hypergraph scoring as a GNN replacement across relational retrieval tasks
+     - **Fairness: 3/10** — no demographic or exposure fairness audit; the work is about train-free ranking quality
+     - **Robustness: 8/10** — four domains including an explicit negative result and confidence intervals, with only a few tuned hyperparameters
+     - **Impact: 7/10** — practical zero-training option for dynamic catalogues, but still an unrefereed submission
+
+---
+
 ### Papers December 9
 
 *Wednesday, December 9, 2026. At 23:05 HKT all five `/list/<cat>/new` pages read “Showing new listings for Wednesday, 9 December 2026” (cs.IR 9 new / 10 cross / 11 replacement; 1,167 unique IDs across cs.IR/AI/LG/CL/MM), so the strict 24-hour window was live and on-topic. Five strictly on-topic, genuinely new recommendation papers surfaced — exactly at the 5-paper floor, so no fallback / `date_list` was needed — all verified absent from the 1,264-ID master dedup set (README + docs indexes + monthly archives). WebSearch corroborated the day's set; generic RAG, dense retrieval, agent-memory and non-recommendation ranking work were excluded. **2 are open-source**: RecScale / 2612.12107 (9/10, Apache-2.0 348-file HSTU/Mamba-2 scaling release) and EvoUSR / 2612.13269 (8/10, MIT 50-file evolution-plus-distillation package), so By Opensource goes 298 -> 300; the 30-leaf mindmap adds both and drops BPBC and LPR-Diff (both 7/10), with all three layers surviving (Decision 12 / Representation 12 / Feature 6). GRAM-RR / 2612.12974 (WSDM 2027, JD.COM) is the strongest industrial result with a live 5%-traffic A/B test. Shopee AR Re-ranking / 2612.04447 resurfaced as a replacement submission and its existing entry was bumped to `re-hit: 2` with a second `[Also published on 2026-12-09]` side note. No archive move was needed: the oldest README section is Nov 29, exactly 10 days before today.*
@@ -322,6 +430,7 @@ We only keep the last 10 days summary below, for the past records before these, 
      - **Fairness: 3/10** — no fairness analysis; long-tail spenders are mentioned only as a distribution challenge
      - **Robustness: 8/10** — best overall accuracy/ranking balance on a public benchmark and two industrial datasets
      - **Impact: 7/10** — WSDM 2027 with Alibaba industrial validation and direct relevance to value-based recommendation
+   * [Also published on 2026-12-10] — re-hit: 1
 
 9. **TG-CLEA: A Triplet Graph Attention Network with Contrastive Learning for Next Basket Recommendation (TG-CLEA)**
    * Affiliation: University of Siegen / Amirkabir University of Technology / University of Amsterdam — *(Somayeh Zamani, Hamed Talebi, Mohammad Aliannejadi, Roman Obermaisser)*
@@ -1376,151 +1485,6 @@ We only keep the last 10 days summary below, for the past records before these, 
 
 ---
 
-### Papers November 29
-
-*Sunday, November 29, 2026. At 23:05 HKT all five `/list/<cat>/new` pages still read Thursday, 26 November 2026 (cs.IR 20 entries, cs.AI 398, cs.LG 419, cs.CL 177, cs.MM 12) — the US-Thanksgiving announcement pause; that window was already indexed by the Nov 26 and Nov 27 runs, so the strict 24-hour window yielded zero genuinely new on-topic papers. The authoritative fallback chain was applied and is disclosed here: (1) `date_list = [2026-11-19, 2026-11-28]` (the two missing date sections inside the current README window; Nov 19 yielded only off-topic retrieval work and Nov 28 is a Saturday with no announcement), (2) papers published from the second date-section title (Nov 26) through today (nothing new beyond the already-indexed batch), and (3) the last-3-month arXiv Atom / UI pool plus WebSearch and the curated CTR-scaling GitHub lists. Eight strictly on-topic, genuinely new recommendation-systems papers were found, all verified absent from the 1,192-ID master dedup set (README + both docs indexes + all monthly archives). **2 are open-source**: NDL / 2611.11801 (7/10, code plus all three benchmark datasets, no LICENSE) and LapPE / 2609.31253 (8/10, 371-file CIKM reproduction with configs and scripts), so By Opensource goes 274 -> 276; the 30-leaf mindmap drops REI (6/10) and Mult-DPO (8/10), with all three layers surviving (Decision 10 / Representation 12 / Feature 8). Excluded as off-topic: RAG / dense-retrieval / GEO pipelines, protein and clinical retrieval, generic LLM-agent memory, causal-recourse theory, and the holiday backlog of non-CS high-ID submissions.*
-
-1. **Intelligent Embedding Pruning for Large-Scale Recommendation Models (FI-ITEP)**
-   * Affiliation: Meta — *(Anish Khazane, Alex Saad-Falcon, Guanchu Wu, Marcio Porto, Jasper Shan, Fei Yu, Eugene Shulga, Intaik Park, Yongzhe Zhang, Xiaoyu Deng, Sheng Luo, Xiaoya Wang)*
-   * Link: [arxiv.org/abs/2611.25288](https://arxiv.org/abs/2611.25288)
-   * Venue: arXiv preprint, cs.LG / cs.AI (submitted 18 Nov 2026)
-   * TL;DR: Feature-importance-guided per-table pruning ratios remove 20–40% of embedding memory at equal or better accuracy, cutting 1,000+ GPU-hours per model launch.
-   * Key techniques:
-     - Feature importance (FI) replaces size-based heuristics for allocating in-training embedding-pruning (ITEP) ratios across sparse tables
-     - Cheap FI signal computed once, with higher pruning assigned to tables tied to less important features
-     - End-to-end systems accounting on three large-scale Meta models: 112 -> 80 GPU trainers with higher per-GPU throughput
-     - Reproduction on open-source DLRM / Criteo 1TB quantifying training-time and GPU-cost tradeoffs
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code available; the open-source DLRM and Criteo 1TB are third-party baselines
-     - **Novelty: 7/10** — turning a cheap feature-importance statistic into a per-table pruning budget is a practical reframing of ITEP
-     - **Fairness: 1/10** — no user-group or provider-side fairness audit
-     - **Robustness: 8/10** — three production-scale models plus an open-source reproduction, with explicit FI-overhead accounting
-     - **Impact: 8/10** — four-figure GPU-hour savings and fewer trainers per launch at Meta scale
-
-2. **CHO-Bench: How Do Context Hints Affect Ad Rankings in LLM Advertising? (CHO-Bench)**
-   * Affiliation: National University of Singapore / PyroWis AI — *(Shiqi Zhang, Yang Fei, Xiaokui Xiao)*
-   * Link: [arxiv.org/abs/2611.11955](https://arxiv.org/abs/2611.11955)
-   * Venue: arXiv preprint, cs.IR / cs.CL (submitted 9 Nov 2026)
-   * TL;DR: A 1.19M-evaluation benchmark formalizes how advertiser-supplied natural-language context hints move ad rankings inside conversational LLM assistants.
-   * Key techniques:
-     - Formalizes Context Hint Optimization (CHO): construct hints that improve an ad's rank under a fixed budget
-     - Seven hint strategies from marketing frameworks covering What / Who / When, plus a Unified combination
-     - Five datasets, both embedding-based and LLM-based rankers; 1.19M paired evaluations
-     - Budget-scaling study showing diminishing marginal gains and ranker-specific preference for different hint dimensions
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code or benchmark release linked
-     - **Novelty: 8/10** — first offline benchmark for ad-side prompt/hint optimization in LLM advertising
-     - **Fairness: 6/10** — ranks advertiser-side manipulation surface and ranker-dependent hint sensitivity, though no explicit equity metric
-     - **Robustness: 7/10** — five datasets, two ranker families and >1M paired comparisons
-     - **Impact: 7/10** — directly relevant to ChatGPT Ads-style conversational ad ranking
-
-3. **Proactive Dimension-Adaptive Denoising for Graph Collaborative Filtering via Representation Coherence (NDL)**
-   * Affiliation: Netease Media Group, Beijing, China — *(Wenjun Li, Dong Zhao, Jiaying Shi, Juan Zhang, Zhaoming Pan, Zhimin Zhang)*
-   * Link: [arxiv.org/abs/2611.11801](https://arxiv.org/abs/2611.11801)
-   * Venue: arXiv preprint, cs.IR (submitted 9 Nov 2026)
-   * TL;DR: NDL detects noisy implicit interactions from embedding-space coherence instead of training loss, then masks unreliable interactions per dimension with no inference-time cost.
-   * Key techniques:
-     - Representation Coherence Detection (RCD): coherence between an interaction representation and the user's historical preference centroid
-     - Activity-aware fusion of RCD with the loss signal: active users lean on coherence, cold-start users fall back to loss
-     - Interaction-level dimension-adaptive mask limiting effective capacity of unreliable interactions
-     - Lightweight contrastive regularizer for embedding uniformity; training-loop only, serving-compatible with LightGCN
-     - +17.95% / +12.33% / +5.63% Recall@5 over DAR on Amazon-book / Yelp / MovieLens-1M
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 7/10** — [github.com/GordonDongZHAO/NDL](https://github.com/GordonDongZHAO/NDL): 30 files with main_ndl.py, NDL_LightGCN module, run.sh, logs and all three benchmark datasets; reproducible but no LICENSE, no tests and only 1 star
-     - **Novelty: 7/10** — a loss-independent, proactive noise signal with per-dimension masking is a clear step beyond loss-based denoising
-     - **Fairness: 2/10** — activity-aware fallback helps cold-start users, but no group fairness analysis
-     - **Robustness: 8/10** — three public benchmarks, ablations isolating RCD from contrastive learning, zero online parameters
-     - **Impact: 6/10** — clean gains on standard graph-CF benchmarks and a production-compatible training loop
-
-4. **Rethinking Positional Encoding and Interaction Granularity for CTR Prediction (TRIP)**
-   * Affiliation: Wuhan University / Tencent Inc. / Peking University — *(Xinxun Zhang, Yuxiang Wang, Xiaokai Zhou, Jiayue Li, Yi Li, Yue Liu, Jun Zhang, Xiaoling Zhou, Tieyun Qian, Xiao Yan, Jiawei Jiang)*
-   * Link: [arxiv.org/abs/2610.37140](https://arxiv.org/abs/2610.37140)
-   * Venue: arXiv preprint, cs.IR (submitted 27 Oct 2026)
-   * TL;DR: TRIP shows most CTR positional encodings do not beat NoPE, then pairs target-aware rank–time encoding with group-causal interaction for up to +4.45% AUC.
-   * Key techniques:
-     - Factorized Rank Encoding: low-rank factorization of a behavior's ordinal position in the history
-     - Target-Relative Time Encoding on a coarse-to-fine scale from each behavior to the target item
-     - Temporal Group-Causal Interaction: bidirectional interaction and masked reconstruction inside groups, causal order across groups
-     - Compact group summaries for downstream layers; four public benchmarks with up to 4.45% relative AUC gain
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code available
-     - **Novelty: 7/10** — systematic NoPE baseline plus a target-relative rank–time design challenges default Transformer CTR assumptions
-     - **Fairness: 2/10** — no bias or fairness evaluation
-     - **Robustness: 8/10** — four public benchmarks, controlled ablations of each positional/interaction component
-     - **Impact: 7/10** — directly informs industrial CTR stack design where positional encoding is often taken for granted
-
-5. **DuTri: Dual-Branch Modeling with Triadic Factorization for Multimodal Multi-Scenario Recommendation (DuTri)**
-   * Affiliation: Shenzhen University — *(Jintao Huang, Chaohua Yang, Kailiang Hao, Dugang Liu, Xing Tang, Zhong Ming)*
-   * Link: [arxiv.org/abs/2610.36836](https://arxiv.org/abs/2610.36836)
-   * Venue: arXiv preprint, cs.IR (submitted 27 Oct 2026)
-   * TL;DR: DuTri separates collaborative and multimodal modelling into two branches, using CP factorization plus residual quantization for scenario-aware preferences and preference-guided modality fusion.
-   * Key techniques:
-     - Controlled evidence that naively adding multimodal features to parameter-sharing MSR architectures is suboptimal
-     - Collaborative branch: CANDECOMP/PARAFAC decomposition of user–scenario–item interactions with residual quantization
-     - Multimodal branch: learned user and scenario preferences guide adaptive text/image fusion
-     - Item-level contrastive alignment between collaborative and multimodal item representations
-     - Evaluated on AntM2C and Amazon real-world datasets
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code available
-     - **Novelty: 7/10** — triadic factorization inside a dual-branch multimodal MSR design is a distinct paradigm from feature concatenation
-     - **Fairness: 2/10** — no fairness or scenario-equity audit
-     - **Robustness: 7/10** — two real-world datasets with multimodal and multi-scenario baselines
-     - **Impact: 6/10** — relevant to large multi-scenario feeds but limited to academic-scale evidence
-
-6. **MARS: Multi-resolution Adaptive Routing for Sequential Recommendation (MARS-MR)**
-   * Affiliation: Duke University / Meta / Independent — *(Ming Yin, Sixun Dong, Yudong Liu, Wen-Yun Yang, Yunjiang Jiang, Yiran Chen)*
-   * Link: [arxiv.org/abs/2610.07505](https://arxiv.org/abs/2610.07505)
-   * Venue: arXiv preprint, cs.AI (submitted 5 Oct 2026)
-   * TL;DR: MARS-MR writes long histories into recurrent tracks with different half-lives and sparsely routes a reader per seed, fixing temporal aliasing in cached user memory at ~1.02x baseline serving latency.
-   * Key techniques:
-     - Identifies temporal aliasing: monolithic caches recover long-range content far better than recent and mid-range content
-     - Multi-resolution recurrent state tracks anchored to different half-lives
-     - Sparse routing reader materializing compact seed memories from the relevant temporal resolutions
-     - Component-matched ablations with paired tests; gains grow with history length and after within-user behavioral shifts
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code; the linked GitHub dataset repo is a third-party benchmark
-     - **Novelty: 8/10** — framing cached-memory failure as temporal aliasing and routing across half-lives is a fresh take on long-history rec
-     - **Fairness: 2/10** — no user-group fairness analysis
-     - **Robustness: 8/10** — three datasets, paired tests, interface-matched latency control at 1,000 candidates per user
-     - **Impact: 7/10** — fixed-size candidate scoring keeps it deployable in cached-serving pipelines
-   * Note: labelled MARS-MR to disambiguate from the already-indexed MARS (multi-rate recency signals) and MARS Technical Report (Taobao).
-
-7. **Enriching Sequential Recommendation with Graph Laplacian Positional Embeddings (LapPE)**
-   * Affiliation: HSE University, Moscow, Russian Federation — *(Ekaterina Trushkova, Artur Gimranov, Anton Lysenko)*
-   * Link: [arxiv.org/abs/2609.31253](https://arxiv.org/abs/2609.31253)
-   * Venue: CIKM 2026; arXiv preprint, cs.IR (submitted 25 Sep 2026)
-   * TL;DR: LapPE replaces SASRec's learned ordinal positions with frozen Laplacian eigenvectors of the item co-occurrence graph, improving most ranking metrics without touching the backbone.
-   * Key techniques:
-     - Builds an item co-occurrence graph from training interactions and takes eigenvectors of the symmetric normalized Laplacian
-     - Frozen graph-derived positional embeddings: no extra learned parameters and no change to training objective
-     - Compared against learnable absolute positions, RoPE and TiSASRec on four public benchmarks
-     - Reports NDCG, Recall and Coverage at 10 and 100
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 8/10** — [github.com/trsh2310/lap_pe](https://github.com/trsh2310/lap_pe): 371 files, 36 Python modules, dataset configs, Optuna scripts and a clear reproduction README; no LICENSE and no public activity since Aug 2026
-     - **Novelty: 7/10** — substituting structural graph position for ordinal position is simple but non-obvious, with a clean controlled test
-     - **Fairness: 4/10** — coverage@10/@100 is reported, but no explicit group fairness analysis
-     - **Robustness: 8/10** — four benchmarks, several positional-encoding baselines, frozen embeddings that cannot overfit positions
-     - **Impact: 7/10** — CIKM 2026 paper with a drop-in change relevant to every SASRec-style stack
-
-8. **Dual-Interest Sequential Product Recommendation With Multi-Granular SSM (DSRec)**
-   * Affiliation: The Hong Kong University of Science and Technology, Clear Water Bay, Hong Kong, China — *(Shuiying Liao, P. Y. Mok)*
-   * Link: [arxiv.org/abs/2609.21548](https://arxiv.org/abs/2609.21548)
-   * Venue: arXiv preprint, cs.AI / cs.LG (submitted 18 Sep 2026)
-   * TL;DR: DSRec disentangles long-term stable preferences from short-term session intent into two SSM encoders, using residual cross-fusion to capture item polysemy at Transformer-beating efficiency.
-   * Key techniques:
-     - Long-term interest embeddings via historical aggregation, encoded by a full-sequence Mamba
-     - Short-term branch: local session intent modulated by inter-click time intervals in a time-modulated SSM
-     - Residual cross-fusion exchanging context across granularities while keeping the two semantic spaces independent
-     - Targets item polysemy that single-role item encodings in prior SSM recommenders ignore
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code; the linked RecBole repo is a third-party baseline framework
-     - **Novelty: 7/10** — dual-interest cross-SSM with time-modulated state evolution is a concrete extension of single-role SSM rec
-     - **Fairness: 2/10** — no fairness or bias analysis
-     - **Robustness: 7/10** — public benchmarks with efficiency comparisons, but limited dataset coverage
-     - **Impact: 6/10** — efficiency-focused design with clear practical appeal for long-sequence serving
-
----
-
 ## Papers Classic Must Read
 
 The list's in no particular order.
@@ -2070,7 +2034,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 2/10 | Verifiable Reasoning for LLM-based Generative Recommendation (VRec) |
 | 1/10 | TSPORec: Token Selection via Preference Optimization for LLM-Based Sequential Recommendation (TSPORec) |
 
-**Count:** 300 papers as of December 9.
+**Count:** 300 papers as of December 10.
 
 ---
 

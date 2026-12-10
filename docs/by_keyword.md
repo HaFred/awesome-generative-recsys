@@ -356,6 +356,7 @@
 - TG-CLEA: A Triplet Graph Attention Network with Contrastive Learning for Next Basket Recommendation (TG-CLEA) — University of Siegen et al., arXiv 2612.08772 (Gumbel-Softmax CLEA basket denoising)
 
 ### Diagnostics / Analysis
+- Geometric Signatures of Compounding Error in Sequential Recommendation (Geometric Compounding Error) — Independent Researcher, arXiv 2612.14596 (counterfactual rollouts bend away from clean hidden-state manifolds and show negative trajectory-level Ricci curvature)
 - LIME-Rec: Auditing Semantic Gains in Sequential Recommendation (LIME-Rec)
 - SIDScope: A Diagnostic Resource for Semantic-ID Interfaces in Generative Recommendation (SIDScope)
 - Residual Dominance as a Structural Account of Last-Item Reliance in Causal Self-Attention Recommenders (Residual Dominance)
@@ -453,6 +454,7 @@
 - ANTIDOTE: A Defense Harness for Retrieval Diversification and Evidence Consolidation in Agentic Recommender Systems (ANTIDOTE) — ARSBench, Fudan University, arXiv 2611.40294
 
 ### Evaluation / Benchmark
+- Do Re-ranking Weights Selected on Interaction Logs Respect an Accuracy Budget? Evidence from KuaiRec (KuaiRec Re-ranking Audit) — University of Maine at Presque Isle, arXiv 2612.13864 (100 held-out splits show log-tuned MMR/calibration weights break a 2% NDCG@10 budget in 38% of checks)
 - The Recall Ceiling of LLM Recommendation Reranking (RecallCeiling) — University of Southern California, arXiv 2609.27953
 - Bradley-Terry Rankings for Recommender Systems Across Dataset Taxonomies
 - Do Generative Recommenders Deepen the Information Cocoon? A Closed-Loop Simulation with LLM-powered User Simulators (RecLoop)
@@ -548,6 +550,7 @@
 - When the Best Items Disappear First: Availability Bias in Recommender Systems (Availability Bias) — arXiv 2612.13427 (active-set estimator for demand-depleted catalogs)
 
 ### Fairness
+- Auditing Title-Style Exposure Shifts in LLM Recommenders with Item Title Generation (Title-Style Exposure) — Chang’an University / Xidian University, AAAI 2027, arXiv 2612.14249 (POS, syntactic and learned style groups reveal persistent exposure shifts not explained by popularity)
 - HAFAR: Hallucination-Aware Filtering and Augmentation Refinement for LLM-Augmented Recommender Systems (HAFAR) — HSE University, arXiv 2612.05834 (removes 91.3% of LLM-augmentation popularity inflation and restores long-tail coverage)
 - What Gets Hacked in a Collaborative Reward for LLM Recommenders: The Part That Does Not Depend on the User (LLM4Rec-CF-Bias) — University of California, San Diego, arXiv 2611.07588 [opensource]
 - Algorithmic Harms Associated with Generative Model-Augmented Recommendation Systems — Pinterest, arXiv 2609.33073
@@ -671,6 +674,7 @@
 - CollabBank: Compact Collaborative Memory for Accurate Federated Recommendation (CollabBank) — Soongsil University, WSDM 2027 Findings, arXiv 2611.40811
 
 ### Foundation Models
+- Objective vs. Subjective Content Understanding: Quantifying the Gap Between World Knowledge in Foundation Models And User Behavior For Short-Video Engagement Forecast (Objective vs. Subjective) — Meta, WSDM 2027, arXiv 2612.14174 (end-to-end behavioural tuning beats frozen-encoder engagement features until about one hour of early traffic)
 - Principled Synthetic Data Enables the First Scaling Laws for LLMs in Recommendation (Scaling Laws)
 - Scaling Laws for Behavioral Foundation Models over User Event Sequences
 - One Sequential Recommendation Model Pretrained from Synthetic Priors Predicts Multiple Datasets (SRPFN)
@@ -1078,6 +1082,8 @@
 - GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search (GRAM-RR) — JD.COM, WSDM 2027, arXiv 2612.12974
 
 ### Graph-based Recommendation
+- A Text-Attentive GCN for Scholarly Paper Recommendation on the AMiner Citation Network (Text-Attentive GCN) — BPIT, GGSIPU, arXiv 2612.13931 (citation/co-author GCN fused with TF-IDF text attention and cluster pseudo-labels)
+- Learning-Free Attribute Hypergraphs for Relational Retrieval (Attribute Hypergraphs) — Keio University / Dai Nippon Printing, arXiv 2612.15128 (random-walk, one-step and BM25 scores on shared-attribute hypergraphs match trained GNNs)
 - Adapting Knowledge Graphs for Behavior Denoising in Sequential Recommendation (AdaptedKG)
 - Bridging the Semantic-Collaborative Gap: An Asymmetric Graph Architecture for Cold-Start Item Recommendation (Shallow-RHS)
 - COPF: An Online Framework for Deployment-Stable Counterfactual Fairness in Evolving Graphs
@@ -2530,6 +2536,7 @@
 - FUSE: From Discrete to Continuous Attribute Unlearning in Recommender Systems (FUSE) — Hangzhou Dianzi University / Zhejiang University, AAAI 2027, arXiv 2612.12929 (continuous attribute-inference defense)
 
 ### Semantic / Structured IDs
+- Objective vs. Subjective Content Understanding: semantic-ID cold start under frozen multimodal encoders (Objective vs. Subjective) — Meta, WSDM 2027, arXiv 2612.14174 (measures the semantic-versus-behavioural similarity gap that generative retrieval inherits)
 - BRIDGE: Bridging the Semantic Quantization Gap for Generative Recommendation (BRIDGE) — Kuaishou Technology, arXiv 2611.07425
 - OptST: Optimizing Semantic Tokenization for LLM-Enhanced Recommendation (OptST) — Shenzhen Technology University, arXiv 2611.07523 [opensource]
 - JevRec: Linguistic Encoding with Jev-like Decision Modeling for LLM-based Generative Recommendation (JevRec) — Zhejiang University, arXiv 2610.36937
@@ -2719,6 +2726,7 @@
 - Lorentz Prefix Entailment Cones for Hyperbolic Generative Product Retrieval (LoreGR) — USTC / Meituan, AAAI 2027, arXiv 2612.09884
 
 ### Sequential Modeling / RoPE
+- Geometric Signatures of Compounding Error in Sequential Recommendation: trajectory-level Ollivier–Ricci curvature (Geometric Compounding Error) — Independent Researcher, arXiv 2612.14596 (autoregressive feedback amplifies nearby-context divergence across three Amazon domains)
 - Intent-guided Semantic Regularization for LLM-enhanced Sequential Recommendation (IntReg) — Sungkyunkwan University / HUFS, WSDM 2027 Findings, arXiv 2612.03208
 - Improving Sequential Recommendation through Reinforced Serendipitous Guidance from LLMs (RESELL) — Shandong University / Kuaishou, WSDM 2027, arXiv 2612.03849 [opensource]
 - Compote: Collapse-Resistant Multiple Hypothesis Learning for Sequential Recommendation (Compote) — Criteo AI Lab / Sorbonne Université CNRS ISIR, arXiv 2610.37005
