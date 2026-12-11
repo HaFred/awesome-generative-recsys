@@ -1,6 +1,7 @@
 # Papers by Keyword
 
 ### Agent / LLM Agent
+- RECTHRY: Open-Ended Autonomous Model Research for Recommendation Systems (RECTHRY) — Google, NeurIPS 2026 AMLR, arXiv 2612.16576 (hypothesis-tier autonomous agent with batch-parallel trials and a lineage graph)
 - RecSys Factory: Bounding LLM Agent Autonomy to Decision Points in the Industrial Recommender Lifecycle (RecSys Factory) — Tencent, arXiv 2608.11241
 - PsyBer-Agent: A Psychology-Driven User Agent for Recommender Systems (PsyBer-Agent) — XJTLU / U Liverpool / Alibaba, arXiv 2610.13989
 - HEM-Med: A Hierarchical Agentic Memory Framework for Safe Multi-Center Medication Recommendation (HEM-Med) — Qilu University of Technology / UTS, arXiv 2610.20191
@@ -287,6 +288,8 @@
 - Diagnosing Cross-Domain Gains in LLM-Enhanced Sequential Recommendation — Xiamen University, arXiv 2612.09812
 
 ### CTR Prediction
+- RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling (RoLGaL) — Meta, AdKDD@KDD 2026, arXiv 2612.15876 (diffusion-softened labels confined to an auxiliary head with frozen-checkpoint guardrail)
+- CUPA: Direct Uplift Learning with LLM Counterfactual Profiles for Advertiser Rebate Allocation (CUPA) — Jilin University / JD.COM, arXiv 2612.16098 (direct response-uplift decomposition with LLM counterfactual profiles and doubly robust residuals)
 - FineSID: Progressive Learning from Content to Relevance to Personalization for CTR Prediction (FineSID) — Alibaba, arXiv 2610.29138
 - DeRes: Decoupling Residual Stability and Adaptivity for Scalable CTR Prediction (DeRes)
 - Dual-Stream MLP is All You Need for CTR Prediction (DS-MLP)
@@ -356,6 +359,7 @@
 - TG-CLEA: A Triplet Graph Attention Network with Contrastive Learning for Next Basket Recommendation (TG-CLEA) — University of Siegen et al., arXiv 2612.08772 (Gumbel-Softmax CLEA basket denoising)
 
 ### Diagnostics / Analysis
+- Beyond Asset Recurrence: Transition-Specific Evaluation for Signed Next-Basket Recommendation (Signed Next-Basket) — National Taiwan University / National Institute of Informatics, arXiv 2612.16568 (sign-switch recall exposes blind spot of all-target metrics)
 - Geometric Signatures of Compounding Error in Sequential Recommendation (Geometric Compounding Error) — Independent Researcher, arXiv 2612.14596 (counterfactual rollouts bend away from clean hidden-state manifolds and show negative trajectory-level Ricci curvature)
 - LIME-Rec: Auditing Semantic Gains in Sequential Recommendation (LIME-Rec)
 - SIDScope: A Diagnostic Resource for Semantic-ID Interfaces in Generative Recommendation (SIDScope)
@@ -395,6 +399,7 @@
 - When the Best Items Disappear First: Availability Bias in Recommender Systems (Availability Bias) — University of Tennessee, Knoxville / Georgia Institute of Technology, arXiv 2612.13427
 
 ### Diffusion
+- HydraLTV: Heterogeneous Behavior-Conditioned Diffusion for Lifetime Value Prediction in Ride-Hailing Platforms (HydraLTV) — HKUST(GZ) / University of Macau, AAAI 2027, arXiv 2612.16191 (hurdle-gated increment diffusion over multi-horizon LTV)
 - Anatomy of a Decision: Uncertainty-aware Hierarchical Intent Learning via Flow Matching for Multimodal Recommendation (UHIFlow) — Northeastern University, China, arXiv 2609.29609
 - X-Rec Technical Report (X-Rec) — TikTok, arXiv 2609.29180
 - GateDiffInt: Gate-Mediated Controllable Diffusion and Multi-Intent LLM Distillation for User Behavior Modeling (GateDiffInt)
@@ -454,6 +459,7 @@
 - ANTIDOTE: A Defense Harness for Retrieval Diversification and Evidence Consolidation in Agentic Recommender Systems (ANTIDOTE) — ARSBench, Fudan University, arXiv 2611.40294
 
 ### Evaluation / Benchmark
+- Beyond Asset Recurrence: Transition-Specific Evaluation for Signed Next-Basket Recommendation (Signed Next-Basket) — arXiv 2612.16568 (report all-target, continuation and switch recall with conditional direction accuracy)
 - Do Re-ranking Weights Selected on Interaction Logs Respect an Accuracy Budget? Evidence from KuaiRec (KuaiRec Re-ranking Audit) — University of Maine at Presque Isle, arXiv 2612.13864 (100 held-out splits show log-tuned MMR/calibration weights break a 2% NDCG@10 budget in 38% of checks)
 - The Recall Ceiling of LLM Recommendation Reranking (RecallCeiling) — University of Southern California, arXiv 2609.27953
 - Bradley-Terry Rankings for Recommender Systems Across Dataset Taxonomies
@@ -550,6 +556,7 @@
 - When the Best Items Disappear First: Availability Bias in Recommender Systems (Availability Bias) — arXiv 2612.13427 (active-set estimator for demand-depleted catalogs)
 
 ### Fairness
+- How to Train Your Recommender: Ensuring Long-term Fairness (How to Train Your Recommender) — Deakin University, arXiv 2612.16045 (temporal category-aware constraint on RL recommenders, both consumer and provider sides) [opensource]
 - Auditing Title-Style Exposure Shifts in LLM Recommenders with Item Title Generation (Title-Style Exposure) — Chang’an University / Xidian University, AAAI 2027, arXiv 2612.14249 (POS, syntactic and learned style groups reveal persistent exposure shifts not explained by popularity)
 - HAFAR: Hallucination-Aware Filtering and Augmentation Refinement for LLM-Augmented Recommender Systems (HAFAR) — HSE University, arXiv 2612.05834 (removes 91.3% of LLM-augmentation popularity inflation and restores long-tail coverage)
 - What Gets Hacked in a Collaborative Reward for LLM Recommenders: The Part That Does Not Depend on the User (LLM4Rec-CF-Bias) — University of California, San Diego, arXiv 2611.07588 [opensource]
@@ -917,6 +924,7 @@
 - Learning Path Recommendation via Self-Corrective Discrete Diffusion with Pedagogically Aware Guidance (LPR-Diff) — KAIST et al., AAAI 2027, arXiv 2612.10336
 
 ### Generative Retrieval / Ranking
+- One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music (OneModel) — arXiv 2612.16518 (4B generative query parsing plus retrieval-aligned expansion)
 - Generative Retrieval under Real-Time Supply Constraints in Local Commerce (RTP-LLM) — Tsinghua University, arXiv 2611.06323
 - Item Representations Matter: Bridging Hard Semantic IDs and Soft Prototype Mixtures for Generative Retrieval (CAP-Mix) — Meta Platforms, arXiv 2611.05799
 - PinGER: Token-Efficient Generative Retrieval with Semantic IDs (PinGER) — Pinterest, arXiv 2610.33435 [deployed in Related Pins]
@@ -1134,6 +1142,12 @@
 - Who Chooses How Preferences Are Aggregated? Auditing Aggregation-Rule Authority in LLM-Based Group Recommendation — Independent Researcher, arXiv 2608.23966
 
 ### Industrial
+- From Stable Semantics to Fine-grained Signals: Hierarchical Semantic Residual Learning (HSRL) — Meta, arXiv 2612.15929 (coarse semantic anchor plus regularized residual tiers in ads retrieval and ranking)
+- RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling (RoLGaL) — Meta, arXiv 2612.15876 (deployed on 10+ production CVR models with zero inference overhead)
+- One Model, Two Query Worlds (OneModel) — NetEase Cloud Music, arXiv 2612.16518 (unified generative query understanding across two production search interfaces)
+- CUPA: Direct Uplift Learning with LLM Counterfactual Profiles (CUPA) — JD.COM, arXiv 2612.16098 (1.07M advertiser-incentive records)
+- Let the Weak Judge: Annotation-Free Process Rewards for Multimodal E-commerce Relevance (WISE-GRPO) — Xiaohongshu, arXiv 2612.16666
+- HydraLTV: Heterogeneous Behavior-Conditioned Diffusion for Lifetime Value Prediction (HydraLTV) — ride-hailing platforms, AAAI 2027, arXiv 2612.16191
 - Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation (Shopee AR Re-ranking) — Shopee Pte. Ltd., arXiv 2612.04447 (Orders +2.58-4.66%, GMV +2.38-5.80% across 6-region A/B, 100% PDP deployment)
 - RecSys Factory: Bounding LLM Agent Autonomy to Decision Points in the Industrial Recommender Lifecycle (RecSys Factory) — Tencent, arXiv 2608.11241
 - EASformer: Environment-Action-State Alignment for Industrial Generative Ranking (EASformer) — Beihang University, arXiv 2610.27691
@@ -1470,6 +1484,7 @@
 - BAD: Backtracking Autoregressive Decoding in Generative Recommendation (BAD) — Zhejiang University / Alibaba Group, arXiv 2612.07775 (plug-and-play inference with marginal overhead)
 
 ### Inference Acceleration / Distillation
+- Fill in the Blanks: Efficient Cloze-Based User Profiling (ClozeRec) — Nanyang Technological University, AAAI 2027, arXiv 2612.16498 (tree-attention rollout and slot-only inference cut RL training ~160x)
 - BAHSD: Bridging the Long-tail Gap via Adaptive Distillation in Black-box Sequential Recommendation (BAHSD)
 - Empowering Compact LLMs with Fusion of Layer-wise Exits for Recommendation (FLEXRec)
 - MLPs are Efficient Distilled Generative Recommenders (SID-MLP)
@@ -1585,6 +1600,8 @@
 - WAR-CRAFT: Refining Web API Recommendations through Requirement Auditing (WAR-CRAFT) — UIUC / HUST / MBZUAI, arXiv 2611.00564 (LLM jointly judges candidate APIs for support / subsumption)
 
 ### LLM-based Recommendation
+- Fill in the Blanks: Efficient Cloze-Based User Profiling for Personalized Recommendation (ClozeRec) — arXiv 2612.16498 (cloze-template profiling with a lightweight GRPO policy)
+- One Model, Two Query Worlds (OneModel) — arXiv 2612.16518 (self-hosted Qwen3.5-4B generative query model with music-domain CPT)
 - Intent-guided Semantic Regularization for LLM-enhanced Sequential Recommendation (IntReg) — Sungkyunkwan University / HUFS, WSDM 2027 Findings, arXiv 2612.03208 (frozen LLM intent-mixture as adaptive KL regularization)
 - HAFAR: Hallucination-Aware Filtering and Augmentation Refinement for LLM-Augmented Recommender Systems (HAFAR) — HSE University, arXiv 2612.05834 (audits LLM-generated synthetic preference claims against real interaction history before they enter the training graph)
 - Learning to Rank Explanations for Recommendation with Language Models (LMStaR) — Sorbonne University, arXiv 2611.04775 [opensource]
@@ -1931,6 +1948,7 @@
 - CollabBank: Compact Collaborative Memory for Accurate Federated Recommendation (CollabBank) — Soongsil University, WSDM 2027 Findings, arXiv 2611.40811
 
 ### Model / Architecture
+- From Stable Semantics to Fine-grained Signals: Hierarchical Semantic Residual Learning (HSRL) — Meta, arXiv 2612.15929 (distilled proxy inside residual tiers prevents coarse-signal relearning)
 - Affective Music Recommendation: A Rollout-Based World Model for Offline Preference Optimization (AMRS)
 - Beyond Instance-Level Alignment and Uniformity: Semantic Factor Learning for Collaborative Filtering (SaFeAU)
 - Causal Representation Learning for Generalisable Recommendation
@@ -2057,6 +2075,7 @@
 - FatsMB: From Agnostic to Specific: Latent Preference Diffusion for Multi-Behavior Sequential Recommendation (FatsMB) — CAS / Kuaishou, arXiv 2602.23132
 
 ### Multimodal
+- Let the Weak Judge: Annotation-Free Process Rewards for Multimodal E-commerce Relevance (WISE-GRPO) — Shanghai Jiao Tong University / Xiaohongshu, arXiv 2612.16666 (answer-first policy, think-first weak committee)
 - Beyond Late Fusion: Reciprocal Critique and Revocable Decoding for Multimodal Generative Recommendation (RECAP) — Kuaishou / BUPT, WSDM 2027, arXiv 2612.04884 (frozen-backbone reciprocal critique plug-in for textual/visual SID beams)
 - Anatomy of a Decision: Uncertainty-aware Hierarchical Intent Learning via Flow Matching for Multimodal Recommendation (UHIFlow) — Northeastern University, China, arXiv 2609.29609
 - MM-VeriRec: Failure-Guided Fusion for Verifiable Agentic Multimodal Recommendation — Independent Researcher, arXiv 2609.31718
@@ -2179,6 +2198,7 @@
 - CC-Gittins: Cost-Efficient Pareto Recommendation for LLM Agentic Workflows — Columbia University / Microsoft, arXiv 2610.26676 [opensource]
 
 ### Re-ranking
+- Let the Weak Judge: Annotation-Free Process Rewards for Multimodal E-commerce Relevance (WISE-GRPO) — arXiv 2612.16666 (evidence-grounded relevance judgements across four e-commerce benchmarks)
 - Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation (Shopee AR Re-ranking) — Shopee Pte. Ltd., arXiv 2612.04447 (mask-driven AR re-ranking preserving explicit scores with Off-Diagonal Transformer, fully deployed)
 - FARE: Deep Reinforcement Learning for Fair Exposure Constrained Uncertainty-Aware Financial Content Personalization (FARE) — JPMorganChase, arXiv 2609.31890
 - The Recall Ceiling of LLM Recommendation Reranking (RecallCeiling) — University of Southern California, arXiv 2609.27953
@@ -2329,6 +2349,10 @@
 - GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search (GRAM-RR) — JD.COM, WSDM 2027, arXiv 2612.12974 (reward-aligned CoT distilled into continuous intents)
 
 ### Reinforcement Learning
+- How to Train Your Recommender: Ensuring Long-term Fairness (How to Train Your Recommender) — arXiv 2612.16045 (fairness constraint in RL recommenders) [opensource]
+- Fill in the Blanks: Efficient Cloze-Based User Profiling (ClozeRec) — arXiv 2612.16498 (GRPO mask selection over cloze templates)
+- One Model, Two Query Worlds (OneModel) — arXiv 2612.16518 (field-isolated GRPO with retrieval and consumption reward)
+- Let the Weak Judge: Annotation-Free Process Rewards (WISE-GRPO) — arXiv 2612.16666 (annotation-free process reward for GRPO)
 - CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users (CURE) — SK Telecom / KAIST, NeurIPS 2026, arXiv 2612.04785 [opensource]
 - Improving Sequential Recommendation through Reinforced Serendipitous Guidance from LLMs (RESELL) — Shandong University / Kuaishou, WSDM 2027, arXiv 2612.03849 (GRPO aligns distilled serendipitous intents with retrieval utility) [opensource]
 - FARE: Deep Reinforcement Learning for Fair Exposure Constrained Uncertainty-Aware Financial Content Personalization (FARE) — JPMorganChase, arXiv 2609.31890
@@ -2726,6 +2750,7 @@
 - Lorentz Prefix Entailment Cones for Hyperbolic Generative Product Retrieval (LoreGR) — USTC / Meituan, AAAI 2027, arXiv 2612.09884
 
 ### Sequential Modeling / RoPE
+- Beyond Asset Recurrence: Transition-Specific Evaluation for Signed Next-Basket Recommendation (Signed Next-Basket) — arXiv 2612.16568 (signed next-basket transition evaluation)
 - Geometric Signatures of Compounding Error in Sequential Recommendation: trajectory-level Ollivier–Ricci curvature (Geometric Compounding Error) — Independent Researcher, arXiv 2612.14596 (autoregressive feedback amplifies nearby-context divergence across three Amazon domains)
 - Intent-guided Semantic Regularization for LLM-enhanced Sequential Recommendation (IntReg) — Sungkyunkwan University / HUFS, WSDM 2027 Findings, arXiv 2612.03208
 - Improving Sequential Recommendation through Reinforced Serendipitous Guidance from LLMs (RESELL) — Shandong University / Kuaishou, WSDM 2027, arXiv 2612.03849 [opensource]
