@@ -221,6 +221,7 @@
 - DuTri: Dual-Branch Modeling with Triadic Factorization for Multimodal Multi-Scenario Recommendation (DuTri) — Shenzhen University, arXiv 2610.36836
 - ADEPT: Adaptive Dual-Path Evolution with Per-User Tuning for Graph-Based Recommendation (ADEPT) — City University of Hong Kong et al., AAAI 2027, arXiv 2612.09496
 - TG-CLEA: A Triplet Graph Attention Network with Contrastive Learning for Next Basket Recommendation (TG-CLEA) — University of Siegen / Amirkabir University of Technology / University of Amsterdam, arXiv 2612.08772
+- Learning Semantic and Co-engagement Aware Embedding for Item-to-Item Recommendation (Co-engagement MLLM I2I) — Meta, KDD 2027, arXiv 2612.10396 (in-batch contrastive positive pairs)
 
 ### Conversational
 - Dialogue Generation for Conversational Recommendation Using User Search Interactions and Knowledge Graphs (SearCl) — KAIST & LG Electronics, arXiv 2610.25182
@@ -323,6 +324,7 @@
 - TRIP: Rethinking Positional Encoding and Interaction Granularity for CTR Prediction (TRIP) — Wuhan University / Tencent / Peking University, arXiv 2610.37140
 - Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic (Moira) — Tencent Inc., arXiv 2612.00834
 - PALATE: Pretrained Autoregressive LATent Embeddings (PALATE) — DoorDash, GRAIL @ CIKM 2026, arXiv 2610.39090 (frozen generative user embedding as an ads-ranking feature)
+- LiveCast: Probabilistic Future-State Forecasting for Survival-Based Watch-Time Prediction (LiveCast) — Kuaishou Technology, arXiv 2612.11107 (future-state-conditioned exit hazards)
 
 ### Data Generation / Synthetic Data
 - HAFAR: Hallucination-Aware Filtering and Augmentation Refinement for LLM-Augmented Recommender Systems (HAFAR) — HSE University, arXiv 2612.05834 (three-gate filter on user reliability, claim support and cross-seed stability for synthetic profiles)
@@ -397,6 +399,7 @@
 - Learning the Platform, Not the Learner: Sequencing Shortcuts in the Offline Evaluation of Educational Recommender Systems and LLM Rankers — ENSAD / Hassan II University of Casablanca, arXiv 2611.33240 [opensource; structure-only predictors reach a median 95% of best-model accuracy]
 - Diagnosing Cross-Domain Gains in LLM-Enhanced Sequential Recommendation — Xiamen University, arXiv 2612.09812
 - When the Best Items Disappear First: Availability Bias in Recommender Systems (Availability Bias) — University of Tennessee, Knoxville / Georgia Institute of Technology, arXiv 2612.13427
+- Theoretical Grounds for Popularity Bias in Two-Tower Models Trained with Cosine-Based Loss (Two-Tower Bias Theory) — Wildberries / Russ, ICDM 2026, arXiv 2612.08068 (geometry-first bias diagnosis)
 
 ### Diffusion
 - HydraLTV: Heterogeneous Behavior-Conditioned Diffusion for Lifetime Value Prediction in Ride-Hailing Platforms (HydraLTV) — HKUST(GZ) / University of Macau, AAAI 2027, arXiv 2612.16191 (hurdle-gated increment diffusion over multi-horizon LTV)
@@ -554,6 +557,8 @@
 - Interpretable Exercise Recommendation through Stochastic Control (Exercise Recommendation) — ETH Zurich, arXiv 2612.07250 (knowledge-tracing benchmarks plus problematic-question diagnosis)
 - EvoUSR: Self-Evolving Expert Teachers for Low-Resource User Simulation in Recommender Systems (EvoUSR) — arXiv 2612.13269
 - When the Best Items Disappear First: Availability Bias in Recommender Systems (Availability Bias) — arXiv 2612.13427 (active-set estimator for demand-depleted catalogs)
+- Breaking the Tie: Personalized Reranking for Relevance-Saturated Educational User-Generated Content Search (Quizlet PR) — Quizlet, AIMLSystems 2026, arXiv 2612.08491 (large randomized online evaluation)
+- A Benchmark Suite for Online Learning of Non-Stationary User Preferences in Recommender Systems (NSPB Benchmark) — UNC Charlotte, RecSys 2026 OARS, arXiv 2612.10421 (preference-change detection metrics)
 
 ### Fairness
 - How to Train Your Recommender: Ensuring Long-term Fairness (How to Train Your Recommender) — Deakin University, arXiv 2612.16045 (temporal category-aware constraint on RL recommenders, both consumer and provider sides) [opensource]
@@ -662,6 +667,9 @@
 - DRAFT: Recursive Self-Improvement in Sequential Recommendation via Distribution-Aware Score Adjustment and Rademacher-Sampled Fidelity Testing (DRAFT) — Kumoh National Institute of Technology et al., arXiv 2612.11029 (penalizes synthetic popularity concentration)
 - FUSE: From Discrete to Continuous Attribute Unlearning in Recommender Systems (FUSE) — Hangzhou Dianzi University / Zhejiang University, AAAI 2027, arXiv 2612.12929 (continuous sensitive-attribute unlearning)
 - When the Best Items Disappear First: Availability Bias in Recommender Systems (Availability Bias) — University of Tennessee, Knoxville / Georgia Institute of Technology, arXiv 2612.13427 (systematic penalty on high-demand items)
+- AgeSafer: Aligning Interests and Age-appropriate Regulation in Child-oriented Trustworthy Recommendation Systems (AgeSafer) — Beijing University of Technology / Ant Group, arXiv 2612.16555 (age-rule-guided augmentation with bounded safety gating)
+- Theoretical Grounds for Popularity Bias in Two-Tower Models Trained with Cosine-Based Loss (Two-Tower Bias Theory) — Wildberries / Russ, ICDM 2026, arXiv 2612.08068 (orthogonal updates inflate popular-item norms)
+- Soft Curriculum Learning for Optimizing Fresh and Generalized Recommendations (Soft Curriculum) — Google, RecSys 2026, arXiv 2609.35783 (loss annealing reduces head-item feedback loops)
 
 ### Feature Selection
 - LeAP: Learnable Adaptive Permutation for Feature Selection in Heterogeneous and Sparse Recommender Systems (LeAP)
@@ -1131,6 +1139,7 @@
 - LLM-Enhanced Multi-Hypergraph Diffusion Network for API Recommendation (LeadRec) — Ocean University of China / Shanghai Jiao Tong University, AAAI 2027, arXiv 2612.07840 (contrastive substitutable/complementary hypergraphs)
 - ADEPT: Adaptive Dual-Path Evolution with Per-User Tuning for Graph-Based Recommendation (ADEPT) — City University of Hong Kong et al., AAAI 2027, arXiv 2612.09496
 - TG-CLEA: A Triplet Graph Attention Network with Contrastive Learning for Next Basket Recommendation (TG-CLEA) — University of Siegen et al., arXiv 2612.08772
+- Revisiting Graph Collaborative Filtering: A Propagator-Conditioned Optimization Perspective (EQUIP) — USTC / NUDT / iFLYTEK, AAAI 2027, arXiv 2612.09108 (PCO kernel view of fixed propagation)
 
 ### Group Recommendation
 - AgentGR: Semantic-aware Agentic Group Decision-Making Simulator for Group Recommendation
@@ -1445,6 +1454,10 @@
 - BAD: Backtracking Autoregressive Decoding in Generative Recommendation (BAD) — Zhejiang University / Alibaba Group, arXiv 2612.07775 (online A/B on a large-scale platform)
 - Ranking Beyond Retrieval: Bounded Personalization, LLM Reranking and Exact-Name Resolution for Enterprise MCP Tool Discovery (Ranking Beyond Retrieval) — PayPal, Inc., arXiv 2612.06553 (production gateway over 255 MCP servers)
 - GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search (GRAM-RR) — JD.COM, WSDM 2027, arXiv 2612.12974 (nine-day 5%-traffic A/B, +1.15% ad revenue)
+- Learning Semantic and Co-engagement Aware Embedding for Item-to-Item Recommendation (Co-engagement MLLM I2I) — Meta, KDD 2027, arXiv 2612.10396 (live A/B +31.5% I2I watch time)
+- LiveCast: Probabilistic Future-State Forecasting for Survival-Based Watch-Time Prediction (LiveCast) — Kuaishou Technology, arXiv 2612.11107 (live-stream watch-time deployment)
+- Breaking the Tie: Personalized Reranking for Relevance-Saturated Educational User-Generated Content Search (Quizlet PR) — Quizlet, AIMLSystems 2026, arXiv 2612.08491 (5.8M-session online reranking test)
+- Soft Curriculum Learning for Optimizing Fresh and Generalized Recommendations (Soft Curriculum) — Google, RecSys 2026, arXiv 2609.35783 (continuous-training curriculum with online A/B gains)
 
 ### Inference
 - CompRank: Efficient LLM Reranking via Token-Level Compression and Decoding-Free Scoring (CompRank)
@@ -1587,6 +1600,7 @@
 - CRAFTS: Candidate-Ranking Agent with Feedback-Refined Transferable Skills — Chongqing University / Griffith University, WSDM 2027 Findings, arXiv 2611.39730
 - ANTIDOTE: A Defense Harness for Retrieval Diversification and Evidence Consolidation in Agentic Recommender Systems — Fudan University, arXiv 2611.40294
 - AlignGPR: Progressive Category-Collaborative Semantics Aligned Generative POI Recommendation — UESTC, KDD 2027, arXiv 2611.41578
+- Learning Semantic and Co-engagement Aware Embedding for Item-to-Item Recommendation (Co-engagement MLLM I2I) — Meta, KDD 2027, arXiv 2612.10396 (co-engagement reasoning distilled from a larger teacher MLLM)
 
 ### LLM-as-Judge
 - Statistically Reliable LLM-Based Ranking Evaluation via Prediction-Powered Inference (PRECISE)
@@ -2052,6 +2066,11 @@
 - BPBC: Base-Preserving Boundary Calibration for LLM-Enhanced Sequential Recommendation — The University of British Columbia et al., AAAI 2027, arXiv 2612.08653
 - LTV-GPT: A Generative Framework for Any-Horizon Customer Lifetime Value Prediction (LTV-GPT) — MBZUAI / Taobao & Tmall Group, WSDM 2027, arXiv 2612.11153
 - RecScale: Stack Less, Loop More for Parameter-Efficient Scaling in Sequential Recommendation (RecScale) — University of Illinois Chicago / Amazon / Stanford University, arXiv 2612.12107
+- AgeSafer: Aligning Interests and Age-appropriate Regulation in Child-oriented Trustworthy Recommendation Systems (AgeSafer) — arXiv 2612.16555 (model-agnostic safety backbone)
+- LiveCast: Probabilistic Future-State Forecasting for Survival-Based Watch-Time Prediction (LiveCast) — Kuaishou Technology, arXiv 2612.11107 (trajectory marginalization inside survival analysis)
+- Revisiting Graph Collaborative Filtering: A Propagator-Conditioned Optimization Perspective (EQUIP) — USTC / NUDT / iFLYTEK, AAAI 2027, arXiv 2612.09108 (parameter-free propagator)
+- A Benchmark Suite for Online Learning of Non-Stationary User Preferences in Recommender Systems (NSPB Benchmark) — UNC Charlotte, RecSys 2026 OARS, arXiv 2612.10421 (eight online Bayesian learners)
+- Soft Curriculum Learning for Optimizing Fresh and Generalized Recommendations (Soft Curriculum) — Google, RecSys 2026, arXiv 2609.35783 (in-graph curriculum weights)
 
 ### MoE
 - Generative Large-Scale Pre-trained Models for Automated Ad Bidding Optimization
@@ -2190,6 +2209,7 @@
 - ANTIDOTE: A Defense Harness for Retrieval Diversification and Evidence Consolidation in Agentic Recommender Systems — Fudan University, arXiv 2611.40294
 - Omni-SID: Preserving Cross-Modal Retrieval Through Semantic Tokenization for Generative Recommendation (Omni-SID) — ByteDance / Tencent / UCAS / BUPT, arXiv 2611.40810
 - SimTrace: Semantically Faithful Multimodal Clickstream Generation from Real User Trajectories (SimTrace) — Shopify / Columbia University, arXiv 2609.38397
+- Learning Semantic and Co-engagement Aware Embedding for Item-to-Item Recommendation (Co-engagement MLLM I2I) — Meta, KDD 2027, arXiv 2612.10396 (MLLM item embeddings for short-video I2I retrieval)
 
 ### Optimizer
 - MuonRec
@@ -2275,6 +2295,7 @@
 - Familiarity-Aware Score Adjustment for Recommendation (Familiarity-Aware) — Tsinghua University, arXiv 2612.07549 (explicit familiar/new score adjustment)
 - Ranking Beyond Retrieval: Bounded Personalization, LLM Reranking and Exact-Name Resolution for Enterprise MCP Tool Discovery (Ranking Beyond Retrieval) — PayPal, Inc., arXiv 2612.06553 (LLM predicate reranker fused by reciprocal rank fusion)
 - GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search (GRAM-RR) — JD.COM, WSDM 2027, arXiv 2612.12974 (intent-state features shared with the downstream ranker)
+- Breaking the Tie: Personalized Reranking for Relevance-Saturated Educational User-Generated Content Search (Quizlet PR) — Quizlet, AIMLSystems 2026, arXiv 2612.08491 (personalized LambdaMART over doubled pools)
 
 ### Reasoning
 - Deliberate Latent Reasoning for Sequential Recommendation (DESRec) — Renmin University of China, arXiv 2611.06521
@@ -2437,6 +2458,7 @@
 - Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching (Job-Person SLM) — 51job, Inc., arXiv 2612.04106 (SFT cold start then GSPO RL)
 - DecisionRank: On-Policy Distillation for Decision-Model Rerankers (DecisionRank) — Meta / Purdue University, arXiv 2610.42128 (item-space on-policy distillation)
 - LTV-GPT: A Generative Framework for Any-Horizon Customer Lifetime Value Prediction (LTV-GPT) — MBZUAI / Taobao & Tmall Group, WSDM 2027, arXiv 2612.11153 (distribution-aware RL with zero/amount decoupled reward)
+- Learning Semantic and Co-engagement Aware Embedding for Item-to-Item Recommendation (Co-engagement MLLM I2I) — Meta, KDD 2027, arXiv 2612.10396 (RL aligns the base MLLM to co-engagement patterns)
 
 ### Retrieval / Representation
 - ARMED: Adaptive Retrieval-Augmented Medication Recommendation (ARMED) — UX Factory / KAIST, ICTAI 2026, arXiv 2610.16440
@@ -2510,6 +2532,8 @@
 - Embedding Subspace Partitioning for Dynamic Multi-Objective Retrieval (ESP) — LinkedIn, RecSys 2026, arXiv 2609.30601 (task-aware subspaces with serving-time objective weights)
 - Ranking Beyond Retrieval: Bounded Personalization, LLM Reranking and Exact-Name Resolution for Enterprise MCP Tool Discovery (Ranking Beyond Retrieval) — PayPal, Inc., arXiv 2612.06553 (bounded personalization after hybrid retrieval)
 - Lorentz Prefix Entailment Cones for Hyperbolic Generative Product Retrieval (LoreGR) — USTC / Meituan, AAAI 2027, arXiv 2612.09884
+- Theoretical Grounds for Popularity Bias in Two-Tower Models Trained with Cosine-Based Loss (Two-Tower Bias Theory) — Wildberries / Russ, ICDM 2026, arXiv 2612.08068 (norm inflation in cosine two-tower retrieval)
+- Learning Semantic and Co-engagement Aware Embedding for Item-to-Item Recommendation (Co-engagement MLLM I2I) — Meta, KDD 2027, arXiv 2612.10396 (semantic plus co-engagement item embeddings)
 
 ### Scaling Laws
 - Farewell to Item IDs: Unlocking the Scaling Potential of Large Ranking Models via Semantic Tokens (TRM)
@@ -2897,6 +2921,7 @@
 - Fortress: A Case Study in Stabilizing Search Recommendations
 - FI-ITEP: Intelligent Embedding Pruning for Large-Scale Recommendation Models (FI-ITEP) — Meta, arXiv 2611.25288
 - Semantic IDs Are Interfaces: Stability-Constrained Evolution for Continual Generative Recommendation (SCOPE) — UBC / HK PolyU / HKUST / HKU, KDD 2027, arXiv 2612.01572
+- A Benchmark Suite for Online Learning of Non-Stationary User Preferences in Recommender Systems (NSPB Benchmark) — UNC Charlotte, RecSys 2026 OARS, arXiv 2612.10421 (non-stationary preference tracking)
 
 ### Training Systems / NPU Optimization
 - Not Only NTP: Extending Training Signal Coverage for Generative Recommendation (NONTP) — Meituan, arXiv 2607.12277
