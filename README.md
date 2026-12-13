@@ -45,6 +45,7 @@ mindmap
         Agentic Waterfall -- 2012 Laboratories, Huawei
         LLM-as-Judge -- CityU HK
         Familiarity-Aware -- Tsinghua University
+        Decoupled Slate -- University of Bergen / City University of Macau
     Representation Layer: Model Training & Optimization
       Frameworks & Benchmarks
         MiniOneRec -- USTC
@@ -57,14 +58,13 @@ mindmap
         RecUQ -- UW-Madison / UCLA / Northwestern
         SimTrace -- Shopify / Columbia University
         Finding the Right Balance -- UQTR
-        NSPB Benchmark -- UNC Charlotte
       Efficient Decoding
         STATIC -- Google
       Diffusion Generation
       Optimization & Scaling
+        COPE -- University of Science and Technology of China / Alibaba Qwen
         Tencent Advertising -- Tencent
         RecScale -- University of Illinois Chicago / Amazon
-        EQUIP -- USTC / NUDT / iFLYTEK AI Research
     Feature Layer: Item Representation & Tokenization
       Semantic ID & Tokenization
         Latte -- UCSD
@@ -89,6 +89,147 @@ We manage to achieve 22% and 32% boosting for the end-to-end training efficienci
 ## By Date
 
 We only keep the last 10 days summary below, for the past records before these, please see [the archive](docs/archive_by_month).
+
+### Papers December 13
+
+*Sunday, December 13, 2026. At 23:05 HKT all five `/list/<cat>/new` pages still read "Showing new listings for Friday, 11 December 2026" (arXiv does not announce on weekends), so the strict 24-hour window yielded 0 genuinely new on-topic papers. The full fallback chain was disclosed: (1) `date_list = [2026-12-03, 2026-12-04]` (missing date sections inside the current README) — both dates were re-searched through the monthly cs.IR / cs.LG / cs.AI listings and yielded only off-topic retrieval and RAG work; (2) papers from the second date-section title (`### Papers December 11`) through today were checked against Friday's announcement, already mined by the Dec 11 and Dec 12 runs; (3) a last-three-month, title-filtered monthly-listing pool (cs.IR / cs.LG / cs.AI, Sep-Dec) plus WebSearch and curated blog cross-checks supplied eight on-topic papers. All eight were verified absent from the 1,293-ID master dedup set (README + both docs indexes + all monthly archives). **2 are open-source**: COPE / 2609.26853 (7/10, 7,229-file repo with a dedicated `codes/recipe/cope` implementation on top of vendored verl, LICENSE under `codes/`) and Decoupled Slate / 2609.29453 (5/10, README plus a zipped submission bundle with diagnostic scripts but no LICENSE), so By Opensource goes 303 -> 305; the 30-leaf mindmap adds both and drops EQUIP (6/10) and NSPB Benchmark (8/10), with all three layers surviving (Decision 13 / Representation 14 / Feature 3). No re-hits: no replacement submission of an already-indexed paper surfaced. Housekeeping archives `### Papers December 2` to `docs/archive_by_month/2026_12.md`, leaving Dec 5 - Dec 13 date sections in reverse chronological order.*
+1. **LoRA-Generating Hypernetworks for Efficient On-Device LLM Generative Personalization (LoRA-HN)**
+   * Affiliation: Google — *(Sean Augenstein, Li Ding, Jihwan Lee, Keith Rush, Andrey Zhmoginov)*
+   * Link: [arxiv.org/abs/2609.24979](https://arxiv.org/abs/2609.24979)
+   * Venue: arXiv preprint, cs.LG (submitted 21 Sep 2026)
+   * TL;DR: A shared hypernetwork turns a user's context tokens into a personalized LoRA entirely on-device, buying PEFT-style weight adaptation at ICL-like inference cost.
+   * Key techniques:
+     - Trains one hypernetwork that maps context tokens to a user-specific low-rank adaptation in forward passes only
+     - Reuses the target LLM's own weights inside the hypernetwork to keep on-device storage minimal
+     - Avoids context-window growth and the latency penalty that comes with in-context learning
+     - Evaluated on long-form text generation personalization against ICL and PEFT baselines
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available; a Google on-device research prototype
+     - **Novelty: 8/10** — synthesizing a LoRA from user context on-device is a clean break from both prompt-only and server-side fine-tuning personalization
+     - **Fairness: 3/10** — personalization is user-local but the paper reports no bias, diversity or demographic analysis
+     - **Robustness: 7/10** — several representative personalization datasets with the harder long-form generation setting and direct ICL/PEFT comparisons
+     - **Impact: 7/10** — directly addresses mobile on-device generation constraints, an area with fast industrial uptake
+
+2. **COPE: Continual Personalization of LLMs under Sparse User Feedback via User Embeddings and Self-Evaluation (COPE)**
+   * Affiliation: University of Science and Technology of China / Qwen Business Unit of Alibaba — *(Ruike Cao, Fugen Yao, Liang Dong, Jian Xu, Guanjun Jiang, Li Xiao)*
+   * Link: [arxiv.org/abs/2609.26853](https://arxiv.org/abs/2609.26853)
+   * Venue: arXiv preprint, cs.LG (submitted 22 Sep 2026)
+   * TL;DR: Learnable per-user embeddings plus self-generated proxy rewards let an LLM keep adapting under sparse feedback without burning context space on prompts.
+   * Key techniques:
+     - Assigns each user a learnable personalized embedding integrated into one update step
+     - Uses model self-evaluation as a proxy reward so training continues when explicit feedback is absent
+     - Couples preference capture, self-evaluation calibration and response optimization in a single framework
+     - Remains complementary to retrieval-augmented prompting and is tested under shifting preferences and alternative evaluators
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 7/10** — [github.com/Quark-Medical/COPE](https://github.com/Quark-Medical/COPE), 7,229-file repo with a dedicated `codes/recipe/cope` implementation, configs and agent loops; code-level LICENSE exists but no root LICENSE and the bulk is vendored verl, so reproducibility is good but the release is heavy and only lightly documented for COPE itself
+     - **Novelty: 7/10** — self-evaluation as a proxy reward for continual user-embedding updates is a useful twist on static preference tuning
+     - **Fairness: 4/10** — targets diverse user preferences rather than homogenized alignment, but no formal fairness metric is reported
+     - **Robustness: 7/10** — shifting preferences, alternative evaluators and stable general capabilities are all probed; sparse feedback is the stated setting
+     - **Impact: 7/10** — continual LLM personalization under sparse feedback is a practical problem for every deployed assistant
+
+3. **AgentApp: Bridging Personalized and Collective Patterns for Mobile App Usage Prediction via Collaborative LLM Agents (AgentApp)**
+   * Affiliation: Hunan University / The Hong Kong Polytechnic University / Institute of Automation, Chinese Academy of Sciences — *(Bo Liu, Tong Li, Miao Xiao, Lik-Hang Lee, Ning Yang, Zhu Xiao, Zhuo Tang)*
+   * Link: [arxiv.org/abs/2612.14827](https://arxiv.org/abs/2612.14827)
+   * Venue: arXiv preprint, cs.AI (submitted 9 Dec 2026)
+   * TL;DR: A cloud-center multi-agent system combines reusable collective app-usage patterns with local long/short-term user memory, lifting ACC@1 by over 11% on two real datasets.
+   * Key techniques:
+     - Center-side collective pattern builder maintains a behavioral knowledge base of shared usage patterns
+     - User-side profiler keeps long- and short-term memories of habits and intent
+     - Context-aware predictor adaptively fuses collective and personalized evidence
+     - Adaptive collaboration reflector updates both the knowledge base and local memories while tuning agent coordination
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available
+     - **Novelty: 7/10** - cloud/local collaborative LLM agents for next-app prediction is a fresh framing of an established recommendation task
+     - **Fairness: 3/10** — no bias or exposure analysis; collective patterns could amplify majority behavior
+     - **Robustness: 7/10** — two real-world datasets plus robustness and transferability analysis of the shared knowledge base
+     - **Impact: 6/10** — useful mobile-service application with clear accuracy gains but no production deployment claim
+
+4. **GAPMem: Boundary-First Graph-Constrained Preference Memory Formation for Personalized LLM Agents (GAPMem)**
+   * Affiliation: Redbear — *(Tao Yu, Deliang Wen, Ke Sun, Yu Wang)*
+   * Link: [arxiv.org/abs/2612.05422](https://arxiv.org/abs/2612.05422)
+   * Venue: arXiv preprint, cs.AI (v1 3 Dec 2026, v2 7 Dec 2026)
+   * TL;DR: Preference memory is gated by explicit applicability boundaries before retrieval, so an agent stops applying stable preferences in the wrong scenario.
+   * Key techniques:
+     - Separates explicit dialogue preferences from implicit preferences consolidated out of existing memories
+     - Links each preference to source evidence and observed context with typed graph relations for applicability, exclusions, conflicts and updates
+     - Filters preferences by boundary constraints before activation and ranking
+     - Scenario-aware retrieval reaches F1 0.8235 and evidence-based retrieval 1.0000 strict checklist coverage on three CUPID cases
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available
+     - **Novelty: 7/10** — treating preference scope as a first-class graph constraint is a distinctive memory-formation design
+     - **Fairness: 4/10** — exclusions and scope limits curb over-generalization, but no demographic fairness evaluation is performed
+     - **Robustness: 4/10** — the authors explicitly limit this to an exploratory three-case study with model-based judgments and no independent validation of the graph constraints or end-to-end personalization
+     - **Impact: 4/10** — interesting agenda for agent memory, but evidence is too small to claim broad influence yet
+
+5. **Beyond Raw Engagement: A Counterfactual Observability Framework for Recommender Systems at Netflix (Netflix Observability)**
+   * Affiliation: Netflix — *(Chaoran Guo, Ding Tong, Ting-Po Lee, Scarlet Chen)*
+   * Link: [arxiv.org/abs/2609.22747](https://arxiv.org/abs/2609.22747)
+   * Venue: arXiv preprint, cs.IR (submitted 19 Sep 2026)
+   * TL;DR: Netflix reframes recommender observability as counterfactual measurement, separating content quality from model behavior, presentation bias and audience reach for creators and developers.
+   * Key techniques:
+     - Estimates what the recommender and downstream engagement would have been without a specific item or model decision
+     - States three stakeholder-centered observability principles for content creators and model developers
+     - Covers bias reduction, relativity and incrementality in one measurement foundation
+     - Applies to both single-stage and cascading recommenders and has been deployed across several Netflix systems
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available; internal Netflix measurement framework
+     - **Novelty: 8/10** — a unified counterfactual observability contract across full recommendation pipelines is more than a metric swap
+     - **Fairness: 7/10** — directly tackles presentation bias and the misleading signals it creates for creators
+     - **Robustness: 8/10** — validated through several production deployments over multiple years
+     - **Impact: 9/10** — large-scale practitioner framework from Netflix with immediate industry relevance
+
+6. **Baseline and Incremental: User, Item, and Request Debiasing in Instagram Feed Ranking (Baseline+Incremental)**
+   * Affiliation: Meta — *(Hsin-Chiang Chen, Hao Wang, Gedi Zhou, Mingze Gao, Abhishek Kumar, Yiben Yang, Haoyu Wang, Hongjing Xia, et al.)*
+   * Link: [arxiv.org/abs/2610.27423](https://arxiv.org/abs/2610.27423)
+   * Venue: arXiv preprint, cs.IR (submitted 20 Oct 2026)
+   * TL;DR: Instead of deleting baselines, Instagram Feed keeps the raw engagement prediction and adds a separately weighted incremental term, unifying three debiasing families in one deployed operator.
+   * Key techniques:
+     - Expresses viewer-habit, item-popularity and request-context debiasing as one parameterized operator with a design procedure for choosing a point in it
+     - Routes format bias into a debiased label chosen by the same procedure
+     - Four-arm production ablation (neither term, each alone, both): the two-term arm wins 11 of 13 judged term/metric pairs and 17 of 26 direct contrasts are significantly in its favor
+     - Operator has served Feed for most of a year and Meta has adopted it across surfaces, apps and both ranking stages
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available; production Meta ranking system
+     - **Novelty: 7/10** — preserving baseline alongside incrementality contradicts the standard "remove the baseline" playbook and is backed by a clean operator view
+     - **Fairness: 9/10** — explicitly debiases viewer habit, item popularity, request context and media format with production evidence
+     - **Robustness: 9/10** — controlled four-arm ablation on impressions, 13 judged pairs, 26 contrasts and nearly a year of production use
+     - **Impact: 9/10** — deployed across Meta surfaces and both ranking stages, with sessions and DAU as the reported business metrics
+
+7. **Understanding and Mitigating Training Instability in Large-Scale Recommender Systems: A Cascade Perspective (G-W-L Cascade)**
+   * Affiliation: Google — *(Yuening Li, Zeyu Wang, Zhen Zhang, Jiayi Liu, Zhimeng Jiang, Yuji Roh, Weikai Xu, Mingyan Gao, Onkar Dalal, Chuan He, Liang Liu)*
+   * Link: [arxiv.org/abs/2610.14394](https://arxiv.org/abs/2610.14394)
+   * Venue: arXiv preprint, cs.IR (submitted 9 Oct 2026)
+   * TL;DR: Google formalizes the gradient-to-weight-to-loss divergence cascade in industrial short-form-video recommenders and maps each mitigation to the stage it protects.
+   * Key techniques:
+     - Empirical analysis of instability triggers such as distribution shift and model scaling pressure in a billion-interaction-per-day SFV recommender
+     - Formalizes the G-W-L cascade: gradient explosion propagates to weight explosion and ends in loss explosion
+     - Organizes countermeasures into gradient control, weight/activation stabilization and loss shaping
+     - Validates the structured framework on a major industrial SFV recommendation system
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available; internal Google system study
+     - **Novelty: 7/10** — the staged cascade taxonomy turns scattered stability tricks into a diagnostic framework
+     - **Fairness: 2/10** — no bias or exposure concerns are addressed; the focus is purely training stability
+     - **Robustness: 9/10** — systematic trigger analysis plus validation on a real large-scale, non-stationary recommender
+     - **Impact: 8/10** — immediately useful to any team running continuously updated industrial recommenders
+
+8. **Decoupled Learning and Selection in Slate Recommendation for Privacy and Stability Under Noisy Scores (Decoupled Slate)**
+   * Affiliation: University of Bergen / City University of Macau — *(Sam Urmian, Qinyi Liu, Mohammad Khalil)*
+   * Link: [arxiv.org/abs/2609.29453](https://arxiv.org/abs/2609.29453)
+   * Venue: ACM RecSys 2026; arXiv preprint, cs.LG (submitted 24 Sep 2026)
+   * TL;DR: Formalizes slate recommendation as randomized score learning followed by deterministic selection, yielding a privacy-scope contract and a certifiable score-to-slate stability bound under noisy scores.
+   * Key techniques:
+     - Shows differential privacy passes through selection and its audit trace by post-processing only when selector inputs are public, independent or separately accounted for
+     - Derives a logged margin certificate: score-induced objective movement below half the smallest greedy decision margin leaves the ordered slate unchanged
+     - Fixed-margin tests give an empirical exponent slope of -0.220 versus the -1/4 independent-noise reference
+     - Real-anchor experiments on OULAD, MovieLens-25M and Amazon Musical Instruments show anchor weight reduces ranking churn; certificate checks on OULAD and EdNet validate the inequality
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 5/10** — [github.com/mlgorithm/decoupled-slate-recommendation-recsys-2026](https://github.com/mlgorithm/decoupled-slate-recommendation-recsys-2026), a clear README plus the zipped submission bundle with diagnostic scripts and an appendix PDF; no LICENSE and no directly browsable source tree, so reproduction needs manual unzipping and data acquisition
+     - **Novelty: 8/10** — the privacy-scope contract plus logged margin certificate is a precise, non-obvious result for slate selection
+     - **Fairness: 6/10** — end-to-end differential privacy and auditability are addressed, though not distributional exposure fairness
+     - **Robustness: 8/10** — certificate validation on two datasets, three real-anchor datasets and closed-loop simulations with bounded target drift
+     - **Impact: 6/10** — accepted at RecSys 2026 and useful as a safety contract, but deliberately not a universal utility claim
+
+---
 
 ### Papers December 12
 
@@ -1334,165 +1475,6 @@ We only keep the last 10 days summary below, for the past records before these, 
 
 ---
 
-### Papers December 2
-
-*Wednesday, December 2, 2026. At 23:05 HKT all five `/list/<cat>/new` pages read "Showing new listings for Wednesday, 2 December 2026" (cs.IR 39 entries: 18 new / 10 cross / 11 replacement; 1,040 unique IDs across cs.IR/AI/LG/CL/MM), so the strict 24-hour window was live and non-empty. Nine genuinely new, strictly on-topic generative / semantic-ID / LLM-based / agentic / industrial recommendation papers were found — above the 5-paper floor, with no fallback or `date_list` needed — all verified absent from the 1,139-ID master dedup set (README + both docs indexes + all monthly archives). WebSearch corroborated the day's set; generic RAG, dense-retrieval, agent-memory and scientific-claim-verification work were excluded. **4 are open-source**: Yuanbao-Reranker v1.5 / 2612.01429 (9/10, 64-file Apache pipeline plus two released dense Qwen3 checkpoints on Hugging Face), SDQ / 2612.01219 (8/10, 25-file tokenizer implementation with SDQ-KMeans and SDQ-VAE training scripts, no LICENSE), Agent-R / 2612.01134 (8/10, 71-file planning/ranking pipeline with demo data bundles, no LICENSE) and SCOPE / 2612.01572 (7/10, 30-file KDD 2027 migration selector with TIGER backbone and scripts, no LICENSE, last pushed 28 Sep 2026), so By Opensource goes 281 -> 285; the 30-leaf mindmap drops CRAFTS, DACT, CHAP and MemGen-GR, with all three layers surviving (Decision 12 / Representation 13 / Feature 5). KuaFu-Credit / 2612.01942 advertises a repo that contains only its project website and SVG figures, so it scores 0/10. Two re-hits: Jev-GR / 2611.41084 and AlignGPR / 2611.41578 resurfaced as replacement submissions and got `[Also published on 2026-12-02] — re-hit: 1` side notes instead of duplicates.*
-
-1. **Structure Diffusion Quantization: Learning Stable Coarse-to-Fine Semantic IDs for Generative Recommendation (SDQ)**
-   * Affiliation: East China Normal University / Ant Group — *(Cong Xu, Zihan Liao, Lingxiao Wei, Jun Wang, Wei Zhang)*
-   * Link: [arxiv.org/abs/2612.01219](https://arxiv.org/abs/2612.01219)
-   * Venue: KDD 2027, DOI 10.1145/3862868.3871284; arXiv preprint, cs.IR (submitted 1 Dec 2026)
-   * TL;DR: Treat residual-quantization stages as discretized graph-diffusion time steps to obtain a provably coarse-to-fine, initialization-stable semantic ID tokenizer.
-   * Key techniques:
-     - Dirichlet-energy characterization of the common information encoded at each quantization stage drives energy-guided hierarchical code organization
-     - Structural priors from the item graph inject collaborative information directly into the quantizer instead of adding elaborate auxiliary losses
-     - Forward-backward consistency in graph diffusion broadens code-vector supervision and speeds convergence
-     - SDQ-KMeans and SDQ-VAE instantiate the framework; ablations cover hierarchy, initialization sensitivity and checkpoint selection stability
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 8/10** — github.com/MTandHJ/SDQ, 25-file implementation with `quantizer.py`, SDQ-KMeans/SDQ-VAE trainers, T5 feature encoding, transform/evaluation scripts and per-dataset configs; reproducible setup instructions but no LICENSE, external preprocessed data, and last push 17 Nov 2026
-     - **Novelty: 8/10** — reframing RQ as graph diffusion with an explicit Dirichlet-energy hierarchy guarantee is a genuine departure from loss-level collaborative SID work
-     - **Fairness: 2/10** — no exposure, group or demographic fairness audit
-     - **Robustness: 8/10** — three Amazon datasets, two quantizer variants and explicit stability / checkpoint-selection analysis, though no serving-level drift test
-     - **Impact: 8/10** — KDD 2027 with Ant Group authors; targets the reproducibility problem every SID-based generative recommender faces
-
-2. **Semantic IDs Are Interfaces: Stability-Constrained Evolution for Continual Generative Recommendation (SCOPE)**
-   * Affiliation: The University of British Columbia / The Hong Kong Polytechnic University / The Hong Kong University of Science and Technology / University of Hong Kong — *(Jinfeng Xu, Zheyu Chen, Ziyue Peng, Shuo Yang, Jinze Li, Jian Chen, Wenhao Yuan, Shujie Li, Victor Leung)*
-   * Link: [arxiv.org/abs/2612.01572](https://arxiv.org/abs/2612.01572)
-   * Venue: KDD 2027; arXiv preprint, cs.IR (submitted 1 Dec 2026)
-   * TL;DR: Semantic IDs are a model-facing interface, so continual refresh should migrate only codes that improve ranking without destabilizing high-support items and historical sequences.
-   * Key techniques:
-     - Formal stability-constrained evolution objective combining ranking utility with support-weighted and head-item code migration cost
-     - Deployment-layer selector SCOPE treats updated codes as candidates and supports drift-based or teacher-rank-aligned utilities
-     - Budgeted selection with interpretable churn constraints; head-item suppression and bounded test-sequence position perturbation
-     - Same TIGER backbone, tokenizer and chronological split across all migration policies; up to 82.7% lower support-weighted churn and 57.2% less sequence perturbation
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 7/10** — github.com/Jinfeng-Xu/SCOPE, 30-file release with rank-aligned migration scripts, stability tools, RQ-VAE tokenizer, TIGER backbone, configs and requirements; detailed README but no LICENSE, no data and last push 28 Sep 2026
-     - **Novelty: 8/10** — first explicit formulation of SID refresh as an interface-migration problem with utility-cost frontier and theoretical churn bounds
-     - **Fairness: 5/10** — protects high-support head items and analyzes support-weighted churn, but frames this as serving stability rather than a formal fairness audit
-     - **Robustness: 8/10** — three Amazon datasets, four chronological periods, shared validation protocol and paired significance tests
-     - **Impact: 8/10** — KDD 2027 industry-facing result that changes how continual generative recommenders should be evaluated
-
-3. **Aligning Where It Matters: Critical-Branch Preference Optimization for LLM-based Generative Recommendation (CB-DPO)**
-   * Affiliation: Renmin University of China / Tencent Platform and Content Group — *(Ruifeng Ren, Shaojie Zhu, Yudong Li, Jingsen Zhang, Yong Liu, Chengxiang Zhuo, Zang Li)*
-   * Link: [arxiv.org/abs/2612.01649](https://arxiv.org/abs/2612.01649)
-   * Venue: arXiv preprint, cs.IR with cs.AI cross-list (submitted 1 Dec 2026)
-   * TL;DR: Pretrained LLM gains in SID generation concentrate on early code positions, so preference supervision should be applied at the first divergence token rather than over full suffixes.
-   * Key techniques:
-     - Fine-grained level-by-level analysis showing early SIDs are sufficient and necessary for item-semantic recovery and carry behavior-relevant information
-     - Proof that standard DPO suffers margin-scale and gradient-direction interference from suffix tokens under autoregressive SID generation
-     - Critical-Branch DPO applies preference supervision only at the first-divergence position and guarantees an increase in the critical margin
-     - Evaluated on KuaiRec and KuaiRand-1K across both LLM-based and LLM-free generative recommenders
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code available; no repository or artifact is linked from the paper and targeted GitHub searches found no matching release
-     - **Novelty: 8/10** — diagnostic finding about early-SID criticality plus a theoretically grounded DPO correction specific to autoregressive ID generation
-     - **Fairness: 2/10** — no bias, exposure or demographic fairness analysis
-     - **Robustness: 7/10** — two datasets, multiple backbones and targeted ablations, but no multi-seed variance or cross-domain transfer
-     - **Impact: 7/10** — directly actionable for every LLM+SID stack, though the preprint has no venue or release yet
-
-4. **BASIS: Bridging Hard and Soft Semantic IDs for Graph-based Recommendation (BASIS)**
-   * Affiliation: East China Normal University / Shanghai Innovation Institute — *(Yang Cao, Wei Zhang)*
-   * Link: [arxiv.org/abs/2612.01761](https://arxiv.org/abs/2612.01761)
-   * Venue: arXiv preprint, cs.IR (submitted 1 Dec 2026)
-   * TL;DR: A KG-guided hierarchical SID framework turns content-derived codes into stable typed graph anchors while a separate soft codebook adapts to recommendation supervision.
-   * Key techniques:
-     - Shared-entity consistency and graph-level alignment organize residual semantic codes around observed KG evidence
-     - Selected hard codes become typed item-to-code edges initialized from pretrained codebook vectors and frozen as semantic anchors
-     - Differentiable SoftSID path adapts a separate codebook copy and injects it as a residual item feature
-     - Tested on MIND-F, Alibaba-iFashion-small and KGRec-Sound with multiple knowledge-aware backbones under sparse and dense KG coverage
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code available; no repository or artifact is linked from the paper
-     - **Novelty: 8/10** — frozen-adaptive hard/soft SID dual interface is a new way to reconcile KG relational structure with catalog-wide content quantization
-     - **Fairness: 3/10** — sparsely linked items benefit most, but no explicit group-fairness metric or audit
-     - **Robustness: 8/10** — three backbones across three datasets with deliberately varied KG coverage regimes
-     - **Impact: 7/10** — addresses a common real-world KG coverage failure mode with clear gains; preprint without venue or release
-
-5. **Agent-R: Making More Evidence Matter in Agentic Multi-Path Recommendation (Agent-R)**
-   * Affiliation: Xiaohongshu Inc. / Renmin University of China — *(Wei Yang, Zihan Lin, Zhishan Jiang, Yiqun Chen, Yu Xia, Rui Zhong, Jiaxin Mao, Cheng Chen, Huan Ren)*
-   * Link: [arxiv.org/abs/2612.01134](https://arxiv.org/abs/2612.01134)
-   * Venue: arXiv preprint, cs.IR with cs.AI cross-list (submitted 1 Dec 2026)
-   * TL;DR: Separate a planning agent that adapts candidate consideration under a fixed budget from a ranking agent that refines order using user memory and contextual preference signals.
-   * Key techniques:
-     - Planning Agent coordinates heterogeneous collaborative / semantic / memory / popularity pathways and adapts which routes to consult under a candidate budget
-     - Ranking Agent combines user memory, contextual information and existing recommendation scores to refine personalized order
-     - Multi-agent decomposition of candidate coverage and contextual preference refinement, with LoRA plus residual-head training in the released pipeline
-     - Average +17.8% relative Recall@10 over strongest multi-route fusion baselines across several recommendation domains
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 8/10** — github.com/llm-ml/Agent-R, 71-file pipeline covering planning, candidate adaptation, residual ranker and per-dataset configs with an extensive README and demo data bundles; no LICENSE and external Google Drive data
-     - **Novelty: 7/10** — agentic orchestration of multi-path candidate selection is incremental over LLM recommenders but well formalized
-     - **Fairness: 2/10** — no group, exposure or provider fairness audit
-     - **Robustness: 7/10** — multiple domains including industrial data with component ablations; no online A/B report
-     - **Impact: 8/10** — Xiaohongshu deployment context and substantial Recall gains for a ubiquitous multi-route production pattern
-
-6. **Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic (Moira)**
-   * Affiliation: Tencent Inc. — *(Cuiwen Che, Wangbin Sun, Xiaolong Zhai, Xin Shi, Hao Chen, Zijin Yang, Shijie Quan, Shudong Huang, Haijie Gu)*
-   * Link: [arxiv.org/abs/2612.00834](https://arxiv.org/abs/2612.00834)
-   * Venue: arXiv preprint, cs.IR with cs.LG cross-list (submitted 1 Dec 2026)
-   * TL;DR: Scale a production ad ranker only where commercial value justifies it, using scenario-aware token mixing plus jointly trained full and lite branches.
-   * Key techniques:
-     - Multi-Scenario Mixer injects scenario information at tokenization and in every block via scenario-aware gating and token prefixes
-     - Sparse token mixing prevents high-cardinality sparse scenario features from being diluted as model width grows
-     - Joint training of full and lite branches over a shared embedding table with request routing by ad-slot commercial value
-     - 16.7x parameters of production baseline for only 11.7% more serving resources; 12-day A/B test gives +1.96% overall GMV, fully deployed
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code available for the Moira framework; proprietary Tencent advertising system
-     - **Novelty: 7/10** — co-design of model scaling and value-conditioned inference allocation is new in this form, building on token-mixing rankers
-     - **Fairness: 2/10** — no advertiser or user-group fairness analysis; value-based routing intentionally prioritizes high-value slots
-     - **Robustness: 8/10** — offline comparisons plus a 12-day online A/B test at ten-thousand-slot scale
-     - **Impact: 9/10** — fully deployed with a measured GMV gain and a directly reusable serving-cost playbook
-
-7. **Yuanbao-Reranker v1.5: Joint Pruning of FFN Width, Attention Heads, and Layer (Yuanbao-Reranker v1.5)**
-   * Affiliation: Yuanbao Search, Tencent Inc. — *(Jiahao Cao, Dezhi Ye, Hongyuan Xu, Jie Liu, Haijin Liang, Haibo Shi, Jin Ma)*
-   * Link: [arxiv.org/abs/2612.01429](https://arxiv.org/abs/2612.01429)
-   * Venue: arXiv preprint, cs.IR with cs.LG cross-list (submitted 1 Dec 2026); technical report, Nov 2026
-   * TL;DR: Jointly prune FFN channels, GQA head groups and decoder depth with ranking-aware recovery, exporting dense drop-in rerankers with two released checkpoints.
-   * Key techniques:
-     - Activation-weight FFN-channel selection, optional GQA group pruning and ranking-aware recovery before truncating a contiguous decoder suffix
-     - Every exported target remains a dense model with original tokenizer, scoring interface and hidden size, loadable in transformers or vLLM
-     - Ten joint targets from six source checkpoints across Qwen3, Qwen2 and Gemma: 31.16-41.07% fewer parameters and 39.35-49.25% fewer decoder FLOPs at 2,048 tokens
-     - Released 0.410B and 2.370B checkpoints score 69.50 / 71.59 five-panel mean nDCG@10 (x100); 2.527B intermediate reaches 72.14 vs 73.63 for v1
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 9/10** — github.com/Tencent/Tencent-Yuanbao-Reranker-v1.5, 64-file reference implementation with Apache-2.0 notice, configs, pruning/recovery/training docs, benchmark scripts, packaging and two HF checkpoints; recovery training data and full source-model recipe are not included
-     - **Novelty: 7/10** — joint three-axis structural pruning with ranking-aware recovery is a careful engineering advance over single-axis compression
-     - **Fairness: 1/10** — no bias, exposure or demographic fairness analysis
-     - **Robustness: 8/10** — ten targets over six source checkpoints and three model families with bounded quality loss and single-accelerator latency measurements
-     - **Impact: 8/10** — released production-grade checkpoints and a 1.49x median end-to-end speedup on 100-candidate FiQA2018 queries
-
-8. **KuaFu-Credit: Reward-Penalty Decoupling and Turn-Level Differencing for Credit Assignment in Long-Horizon RL with Lifelong User Memory (KuaFu-Credit)**
-   * Affiliation: Tencent — *(Lin Zhu, Jiahao Hui, Junxiu Chen, Xining Ran, Qiujia Ji, Yishen Hu, Siyuan Zhang, Jingdong Shu, Zetai Jiang, Yiyi Chen, Tian Tian, Yeshou Cai, Gong Chen, Haijie Gu, Jie Jiang)*
-   * Link: [arxiv.org/abs/2612.01942](https://arxiv.org/abs/2612.01942)
-   * Venue: arXiv preprint, cs.LG with cs.IR cross-list (submitted 1 Dec 2026)
-   * TL;DR: Assign turn-level advantages in GRPO-trained lifelong user-memory agents by decoupling quality from penalties and differencing counterfactual memory states.
-   * Key techniques:
-     - Each turn's advantage combines a trajectory baseline with separately normalized quality and penalty differences
-     - Counterfactual differencing re-evaluates the previous turn's L2 memory objects with the current input held fixed, removing inherited-memory contamination
-     - Penalty-weight curriculum prevents collapse to empty memory output; span credit refines advantages at the memory-object level
-     - SFT-tuned Qwen3.5-4B ablations show +1.8pp downstream gain, +3.0pp with curriculum, and task-difficulty-dependent outcomes
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code available: the only repository found for this title contains `index.html`, JS/CSS and SVG figures (a project website), not training code
-     - **Novelty: 8/10** — reward-penalty decoupling plus counterfactual turn differencing is a specific, well-motivated fix for GRPO credit assignment in memory construction
-     - **Fairness: 2/10** — no group or exposure fairness analysis
-     - **Robustness: 7/10** — multiple ablations and downstream incremental evaluation, but gains depend on task difficulty and only one base model is reported
-     - **Impact: 8/10** — Tencent advertising / recommendation memory system at billion-user scale with concrete downstream gains
-
-9. **Personalized Query Suggestion via Reinforcement Learning with a Production Search Engine in the Loop (QuerySuggestion-RL)**
-   * Affiliation: Emory University / Roblox Corporation — *(Nayoung Choi, Xiaokai Wei, Shengjian Chen, Vincent Su, Jinho D. Choi)*
-   * Link: [arxiv.org/abs/2612.02013](https://arxiv.org/abs/2612.02013)
-   * Venue: arXiv preprint, cs.IR with cs.AI cross-list (submitted 1 Dec 2026)
-   * TL;DR: Train a small LLM to suggest personalized queries by treating the live production search engine as the RL environment and rewarding downstream coverage of future user interests.
-   * Key techniques:
-     - Generates suggestions from recent play history on a gaming platform with a continually growing catalog
-     - Per-query reward measures how well returned search results cover future game interests; a set-level reward rewards joint coverage
-     - Production search engine is the training environment, eliminating offline relevance proxies
-     - +9.5% Hit@10 and +11.3% Recall@10 on unseen users and later periods; joint reward adds +9.5% set-level Recall@10
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code available; production Roblox system
-     - **Novelty: 7/10** — using the live engine as an RL environment with coverage-based set rewards is a practical new formulation for query suggestion
-     - **Fairness: 3/10** — set-level coverage reduces concentration on a single interest but no explicit fairness metric is reported
-     - **Robustness: 7/10** — evaluation on unseen users and later time periods, though only one platform and one domain
-     - **Impact: 8/10** — clear deployment-oriented gains for a high-traffic production surface
-
----
-
 ## Papers Classic Must Read
 
 The list's in no particular order.
@@ -1838,6 +1820,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 8/10 | Agent-R: Making More Evidence Matter in Agentic Multi-Path Recommendation (Agent-R) — Xiaohongshu / Renmin University of China, arXiv 2612.01134 — [github.com/llm-ml/Agent-R](https://github.com/llm-ml/Agent-R) |
 | 8/10 | Structure Diffusion Quantization: Learning Stable Coarse-to-Fine Semantic IDs for Generative Recommendation (SDQ) — East China Normal University / Ant Group, KDD 2027, arXiv 2612.01219 — [github.com/MTandHJ/SDQ](https://github.com/MTandHJ/SDQ) |
 | 7/10 | Base-Preserving Boundary Calibration for LLM-Enhanced Sequential Recommendation (BPBC) — The University of British Columbia / HKUST / HKU, AAAI 2027, arXiv 2612.08653 — [github.com/Jinfeng-Xu/BPBC](https://github.com/Jinfeng-Xu/BPBC)
+| 7/10 | COPE: Continual Personalization of LLMs under Sparse User Feedback via User Embeddings and Self-Evaluation (COPE) — USTC / Qwen Business Unit of Alibaba, arXiv 2609.26853 — [github.com/Quark-Medical/COPE](https://github.com/Quark-Medical/COPE) |
 | 7/10 | Learning Path Recommendation via Self-Corrective Discrete Diffusion with Pedagogically Aware Guidance (LPR-Diff) — KAIST / MongooseAI / Omelet, AAAI 2027, arXiv 2612.10336 — [github.com/HyeonGyu-Kang/LPR-Diff](https://github.com/HyeonGyu-Kang/LPR-Diff)
 | 7/10 | RoBlock: Wide and Deep Scaling of Recommender Systems via Embedding Collapse Mitigation (RoBlock) — Hong Kong University of Science and Technology (Guangzhou) / Tencent Inc., AAAI 2027, arXiv 2612.04890 — [github.com/vasile-paskardlgm/RoBlock](https://github.com/vasile-paskardlgm/RoBlock)
 | 7/10 | Hypergraph Reasoning and Clustering-based Aspect Enhancement for Explainable Recommendation (H-CLARE) — VNU University of Engineering and Technology / TU Delft, arXiv 2612.03416 — [github.com/L2R-UET/H-CLARE](https://github.com/L2R-UET/H-CLARE)
@@ -2015,6 +1998,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 5.5/10 | PRISM: Purified Representation and Integrated Semantic Modeling for Generative Sequential Recommendation |
 | 5/10 | Adaptive Item-based Collaborative Structures via Noise Rescheduling in Diffusion for Generative Recommendation (ANR-DiffRec) |
 | 5/10 | Conversational Recommendation over Live E-Commerce Catalogues with Self-Refreshing Retrieval |
+| 5/10 | Decoupled Learning and Selection in Slate Recommendation for Privacy and Stability Under Noisy Scores (Decoupled Slate) — University of Bergen / City University of Macau, RecSys 2026, arXiv 2609.29453 — [github.com/mlgorithm/decoupled-slate-recommendation-recsys-2026](https://github.com/mlgorithm/decoupled-slate-recommendation-recsys-2026) |
 | 5/10 | ExPerT: Personalizing LLM Responses to Users' Domain Expertise via Query-Wise Semantic and Keystroke Behavioral Cues (ExPerT) |
 | 5/10 | From Feature Interaction to Feature Transport - A Unified Block for Scalable Recommendation Models (CRAFT) |
 | 5/10 | Gwhere: Guess Where You Go — Generative Next Point-of-Interest Recommendation in Amap (Gwhere) |
@@ -2045,7 +2029,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 2/10 | Verifiable Reasoning for LLM-based Generative Recommendation (VRec) |
 | 1/10 | TSPORec: Token Selection via Preference Optimization for LLM-Based Sequential Recommendation (TSPORec) |
 
-**Count:** 303 papers as of December 12.
+**Count:** 305 papers as of December 13.
 
 ---
 
@@ -2437,6 +2421,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 - KuaFu-Credit: Reward-Penalty Decoupling and Turn-Level Differencing for Credit Assignment in Long-Horizon RL with Lifelong User Memory (KuaFu-Credit) — Tencent, arXiv 2612.01942 (per-turn GRPO credit via counterfactual memory differencing and penalty curriculum)
 - Personalized Query Suggestion via Reinforcement Learning with a Production Search Engine in the Loop (QuerySuggestion-RL) — Emory University / Roblox Corporation, arXiv 2612.02013 (live search engine as RL environment with per-query and set-level coverage rewards)
 - Learning Semantic and Co-engagement Aware Embedding for Item-to-Item Recommendation (Co-engagement MLLM I2I) — Meta Inc., KDD 2027, arXiv 2612.10396 (RL alignment of the base MLLM to real co-engagement patterns)
+- COPE: Continual Personalization of LLMs under Sparse User Feedback via User Embeddings and Self-Evaluation (COPE) — USTC / Qwen Business Unit of Alibaba, arXiv 2609.26853 (self-evaluation proxy rewards for continual per-user optimization)
 See [Full keyword index](docs/by_keyword.md) for all other categories.
 
 ---

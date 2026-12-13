@@ -113,6 +113,8 @@
 - KuaFu-Credit: Reward-Penalty Decoupling and Turn-Level Differencing for Credit Assignment in Long-Horizon RL with Lifelong User Memory (KuaFu-Credit) — Tencent, arXiv 2612.01942
 - AgentCR: Self-Improving Agentic Recommendation by Evolving Decision Competence (AgentCR) — Xiaohongshu Inc. / Renmin University of China, arXiv 2612.11277
 - EvoUSR: Self-Evolving Expert Teachers for Low-Resource User Simulation in Recommender Systems (EvoUSR) — HiThink Research / Beijing Jiaotong University, arXiv 2612.13269
+- AgentApp uses cloud-center and local user-side collaborative LLM agents for app-usage prediction — arXiv 2612.14827 (Agent / LLM Agent)
+- GAPMem applies boundary-first graph constraints to preference memory in personalized LLM agents — arXiv 2612.05422 (Agent / LLM Agent)
 
 ### Beam Search / Constrained Decoding
 - Beyond Late Fusion: Reciprocal Critique and Revocable Decoding for Multimodal Generative Recommendation (RECAP) — Kuaishou / BUPT, WSDM 2027, arXiv 2612.04884 (reciprocal-critique localization with revocable prefix repair back into the fixed-width beam)
@@ -400,6 +402,10 @@
 - Diagnosing Cross-Domain Gains in LLM-Enhanced Sequential Recommendation — Xiamen University, arXiv 2612.09812
 - When the Best Items Disappear First: Availability Bias in Recommender Systems (Availability Bias) — University of Tennessee, Knoxville / Georgia Institute of Technology, arXiv 2612.13427
 - Theoretical Grounds for Popularity Bias in Two-Tower Models Trained with Cosine-Based Loss (Two-Tower Bias Theory) — Wildberries / Russ, ICDM 2026, arXiv 2612.08068 (geometry-first bias diagnosis)
+- Netflix Observability treats recommender observability as counterfactual measurement over the full pipeline — arXiv 2609.22747 (Diagnostics / Analysis)
+- Baseline+Incremental shows the offline diagnostic should screen signals rather than rank them — arXiv 2610.27423 (Diagnostics / Analysis)
+- G-W-L Cascade provides a staged diagnostic taxonomy for training instability — arXiv 2610.14394 (Diagnostics / Analysis)
+- Decoupled Slate measures ranking churn under score noise and bounded target drift in closed-loop simulation — arXiv 2609.29453 (Diagnostics / Analysis)
 
 ### Diffusion
 - HydraLTV: Heterogeneous Behavior-Conditioned Diffusion for Lifetime Value Prediction in Ride-Hailing Platforms (HydraLTV) — HKUST(GZ) / University of Macau, AAAI 2027, arXiv 2612.16191 (hurdle-gated increment diffusion over multi-horizon LTV)
@@ -460,6 +466,7 @@
 - RecoGEM: A Serving System for Production-Scale Generative Recommendation (RecoGEM) — The University of Hong Kong / Kuaishou, arXiv 2611.12296
 - FI-ITEP: Intelligent Embedding Pruning for Large-Scale Recommendation Models (FI-ITEP) — Meta, arXiv 2611.25288
 - ANTIDOTE: A Defense Harness for Retrieval Diversification and Evidence Consolidation in Agentic Recommender Systems (ANTIDOTE) — ARSBench, Fudan University, arXiv 2611.40294
+- G-W-L Cascade formalizes gradient-to-weight-to-loss divergence in billion-interaction recommenders — arXiv 2610.14394 (Distributed Training / Systems)
 
 ### Evaluation / Benchmark
 - Beyond Asset Recurrence: Transition-Specific Evaluation for Signed Next-Basket Recommendation (Signed Next-Basket) — arXiv 2612.16568 (report all-target, continuation and switch recall with conditional direction accuracy)
@@ -559,6 +566,8 @@
 - When the Best Items Disappear First: Availability Bias in Recommender Systems (Availability Bias) — arXiv 2612.13427 (active-set estimator for demand-depleted catalogs)
 - Breaking the Tie: Personalized Reranking for Relevance-Saturated Educational User-Generated Content Search (Quizlet PR) — Quizlet, AIMLSystems 2026, arXiv 2612.08491 (large randomized online evaluation)
 - A Benchmark Suite for Online Learning of Non-Stationary User Preferences in Recommender Systems (NSPB Benchmark) — UNC Charlotte, RecSys 2026 OARS, arXiv 2612.10421 (preference-change detection metrics)
+- Netflix Observability defines bias-reduction, relativity and incrementality principles for stakeholder-centered evaluation — arXiv 2609.22747 (Evaluation / Benchmark)
+- Decoupled Slate validates certificate checks on OULAD and EdNet plus real-anchor tests on MovieLens-25M and Amazon Musical Instruments — arXiv 2609.29453 (Evaluation / Benchmark)
 
 ### Fairness
 - How to Train Your Recommender: Ensuring Long-term Fairness (How to Train Your Recommender) — Deakin University, arXiv 2612.16045 (temporal category-aware constraint on RL recommenders, both consumer and provider sides) [opensource]
@@ -670,6 +679,9 @@
 - AgeSafer: Aligning Interests and Age-appropriate Regulation in Child-oriented Trustworthy Recommendation Systems (AgeSafer) — Beijing University of Technology / Ant Group, arXiv 2612.16555 (age-rule-guided augmentation with bounded safety gating)
 - Theoretical Grounds for Popularity Bias in Two-Tower Models Trained with Cosine-Based Loss (Two-Tower Bias Theory) — Wildberries / Russ, ICDM 2026, arXiv 2612.08068 (orthogonal updates inflate popular-item norms)
 - Soft Curriculum Learning for Optimizing Fresh and Generalized Recommendations (Soft Curriculum) — Google, RecSys 2026, arXiv 2609.35783 (loss annealing reduces head-item feedback loops)
+- Netflix Observability corrects presentation bias so creators see item quality rather than raw placement effects — arXiv 2609.22747 (Fairness)
+- Baseline+Incremental unifies viewer-habit, item-popularity, request-context and format debiasing in Instagram Feed — arXiv 2610.27423 (Fairness)
+- Decoupled Slate states when differential privacy survives deterministic slate selection and audit traces — arXiv 2609.29453 (Fairness)
 
 ### Feature Selection
 - LeAP: Learnable Adaptive Permutation for Feature Selection in Heterogeneous and Sparse Recommender Systems (LeAP)
@@ -1458,6 +1470,9 @@
 - LiveCast: Probabilistic Future-State Forecasting for Survival-Based Watch-Time Prediction (LiveCast) — Kuaishou Technology, arXiv 2612.11107 (live-stream watch-time deployment)
 - Breaking the Tie: Personalized Reranking for Relevance-Saturated Educational User-Generated Content Search (Quizlet PR) — Quizlet, AIMLSystems 2026, arXiv 2612.08491 (5.8M-session online reranking test)
 - Soft Curriculum Learning for Optimizing Fresh and Generalized Recommendations (Soft Curriculum) — Google, RecSys 2026, arXiv 2609.35783 (continuous-training curriculum with online A/B gains)
+- Netflix Observability has been deployed across several production recommender systems — arXiv 2609.22747 (Industrial)
+- Baseline+Incremental reports a deployed Meta ranking operator with four-arm production ablations — arXiv 2610.27423 (Industrial)
+- G-W-L Cascade validates its mitigation framework on a major industrial short-form-video recommender — arXiv 2610.14394 (Industrial)
 
 ### Inference
 - CompRank: Efficient LLM Reranking via Token-Level Compression and Decoding-Free Scoring (CompRank)
@@ -1495,6 +1510,7 @@
 - LAMP: Language-Aligned Multi-Intent Parallel Decoding of Semantic IDs for Generative Recommendation — HKUST / Trip.com, arXiv 2611.41409
 - EGHD: Explainability-Guided History Distillation for Efficient Sequential Recommendation — Capital One, LIGHT Workshop @ NeurIPS 2026, arXiv 2611.40045
 - BAD: Backtracking Autoregressive Decoding in Generative Recommendation (BAD) — Zhejiang University / Alibaba Group, arXiv 2612.07775 (plug-and-play inference with marginal overhead)
+- LoRA-generating hypernetworks keep personalization latency low by avoiding prompt extension on mobile devices — arXiv 2609.24979 (Inference)
 
 ### Inference Acceleration / Distillation
 - Fill in the Blanks: Efficient Cloze-Based User Profiling (ClozeRec) — Nanyang Technological University, AAAI 2027, arXiv 2612.16498 (tree-attention rollout and slot-only inference cut RL training ~160x)
@@ -1927,6 +1943,10 @@
 - Base-Preserving Boundary Calibration for LLM-Enhanced Sequential Recommendation (BPBC) — The University of British Columbia et al., AAAI 2027, arXiv 2612.08653
 - Diagnosing Cross-Domain Gains in LLM-Enhanced Sequential Recommendation — Xiamen University, arXiv 2612.09812
 - ADEPT: Adaptive Dual-Path Evolution with Per-User Tuning for Graph-Based Recommendation (ADEPT) — City University of Hong Kong et al., AAAI 2027, arXiv 2612.09496
+- LoRA-generating hypernetworks for on-device generative personalization synthesize user-specific LoRA weights in device-side forward passes — arXiv 2609.24979 (LLM-based Recommendation)
+- COPE learns per-user embeddings with self-evaluation proxy rewards for continual LLM personalization — arXiv 2609.26853 (LLM-based Recommendation)
+- AgentApp fuses collective behavioral patterns with personalized long- and short-term memory — arXiv 2612.14827 (LLM-based Recommendation)
+- GAPMem filters preferences by scenario before activation to avoid cross-scenario interference — arXiv 2612.05422 (LLM-based Recommendation)
 
 ### Memory Augmentation
 - Hierarchical Conditional Transition Memory for Generative Recommendation (HCTM) — USTC / BUPT / Shanxi University, arXiv 2612.03251 (item-internal bigram memory + prefix-conditioned successor memory with gated residual fusion)
@@ -1960,6 +1980,9 @@
 - MARS-MR: Multi-resolution Adaptive Routing for Sequential Recommendation (MARS-MR) — Duke University / Meta, arXiv 2610.07505
 - KuaFu-Credit: Reward-Penalty Decoupling and Turn-Level Differencing for Credit Assignment in Long-Horizon RL with Lifelong User Memory (KuaFu-Credit) — Tencent, arXiv 2612.01942
 - CollabBank: Compact Collaborative Memory for Accurate Federated Recommendation (CollabBank) — Soongsil University, WSDM 2027 Findings, arXiv 2611.40811
+- COPE stores preference state in learnable personalized embeddings rather than prompt context — arXiv 2609.26853 (Memory Augmentation)
+- AgentApp maintains local habit and intent memories plus a reusable cloud behavioral knowledge base — arXiv 2612.14827 (Memory Augmentation)
+- GAPMem links preferences to evidence and context with typed applicability, exclusion and conflict relations — arXiv 2612.05422 (Memory Augmentation)
 
 ### Model / Architecture
 - From Stable Semantics to Fine-grained Signals: Hierarchical Semantic Residual Learning (HSRL) — Meta, arXiv 2612.15929 (distilled proxy inside residual tiers prevents coarse-signal relearning)
@@ -2071,6 +2094,8 @@
 - Revisiting Graph Collaborative Filtering: A Propagator-Conditioned Optimization Perspective (EQUIP) — USTC / NUDT / iFLYTEK, AAAI 2027, arXiv 2612.09108 (parameter-free propagator)
 - A Benchmark Suite for Online Learning of Non-Stationary User Preferences in Recommender Systems (NSPB Benchmark) — UNC Charlotte, RecSys 2026 OARS, arXiv 2612.10421 (eight online Bayesian learners)
 - Soft Curriculum Learning for Optimizing Fresh and Generalized Recommendations (Soft Curriculum) — Google, RecSys 2026, arXiv 2609.35783 (in-graph curriculum weights)
+- LoRA-generating hypernetworks reuse the target LLM weights to emit compact personalized adapters with minimal storage — arXiv 2609.24979 (Model / Architecture)
+- COPE couples preference capture, self-evaluation calibration and response optimization in one update step — arXiv 2609.26853 (Model / Architecture)
 
 ### MoE
 - Generative Large-Scale Pre-trained Models for Automated Ad Bidding Optimization
@@ -2296,6 +2321,8 @@
 - Ranking Beyond Retrieval: Bounded Personalization, LLM Reranking and Exact-Name Resolution for Enterprise MCP Tool Discovery (Ranking Beyond Retrieval) — PayPal, Inc., arXiv 2612.06553 (LLM predicate reranker fused by reciprocal rank fusion)
 - GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search (GRAM-RR) — JD.COM, WSDM 2027, arXiv 2612.12974 (intent-state features shared with the downstream ranker)
 - Breaking the Tie: Personalized Reranking for Relevance-Saturated Educational User-Generated Content Search (Quizlet PR) — Quizlet, AIMLSystems 2026, arXiv 2612.08491 (personalized LambdaMART over doubled pools)
+- Baseline+Incremental keeps raw and incremental engagement terms as separately weighted components of the feed value model — arXiv 2610.27423 (Re-ranking)
+- Decoupled Slate certifies ordered-slate stability under noisy scores via a logged greedy-margin bound — arXiv 2609.29453 (Re-ranking)
 
 ### Reasoning
 - Deliberate Latent Reasoning for Sequential Recommendation (DESRec) — Renmin University of China, arXiv 2611.06521
@@ -2368,6 +2395,7 @@
 - MADRec: Reliable Multi-Agent Reasoning with Evidence-Grounded Debate for Recommendation (MADRec) — Hefei University of Technology / Tongji University — TOIS, arXiv 2611.28604
 - AgentCR: Self-Improving Agentic Recommendation by Evolving Decision Competence (AgentCR) — Xiaohongshu Inc. / Renmin University of China, arXiv 2612.11277
 - GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search (GRAM-RR) — JD.COM, WSDM 2027, arXiv 2612.12974 (reward-aligned CoT distilled into continuous intents)
+- GAPMem distinguishes explicit dialogue preferences from implicit consolidated tendencies in agent memory — arXiv 2612.05422 (Reasoning)
 
 ### Reinforcement Learning
 - How to Train Your Recommender: Ensuring Long-term Fairness (How to Train Your Recommender) — arXiv 2612.16045 (fairness constraint in RL recommenders) [opensource]
@@ -2459,6 +2487,7 @@
 - DecisionRank: On-Policy Distillation for Decision-Model Rerankers (DecisionRank) — Meta / Purdue University, arXiv 2610.42128 (item-space on-policy distillation)
 - LTV-GPT: A Generative Framework for Any-Horizon Customer Lifetime Value Prediction (LTV-GPT) — MBZUAI / Taobao & Tmall Group, WSDM 2027, arXiv 2612.11153 (distribution-aware RL with zero/amount decoupled reward)
 - Learning Semantic and Co-engagement Aware Embedding for Item-to-Item Recommendation (Co-engagement MLLM I2I) — Meta, KDD 2027, arXiv 2612.10396 (RL aligns the base MLLM to co-engagement patterns)
+- COPE uses model self-evaluation as a proxy reward to keep optimizing under sparse explicit feedback — arXiv 2609.26853 (Reinforcement Learning)
 
 ### Retrieval / Representation
 - ARMED: Adaptive Retrieval-Augmented Medication Recommendation (ARMED) — UX Factory / KAIST, ICTAI 2026, arXiv 2610.16440
@@ -2927,3 +2956,4 @@
 - Not Only NTP: Extending Training Signal Coverage for Generative Recommendation (NONTP) — Meituan, arXiv 2607.12277
 - TurboGR: An Accelerated Training System for Large-Scale Generative Recommendation
 - Optimize the Cob, Then the Kernel: Optimizing Beam Search for Generative Recommendation Inference (Cob/Kernel) — Huawei Technologies Co., Ltd., arXiv 2611.23339 (TorchAir graph compilation + operator fusion on Ascend NPUs)
+- G-W-L Cascade maps stability mitigations to gradient control, weight stabilization and loss shaping — arXiv 2610.14394 (Training Systems / NPU Optimization)
