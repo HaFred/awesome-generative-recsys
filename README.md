@@ -43,9 +43,8 @@ mindmap
         DealRank -- Mixedbread / NII
         Yuanbao-Reranker -- Yuanbao Search, Tencent
         Agentic Waterfall -- 2012 Laboratories, Huawei
-        LLM-as-Judge -- CityU HK
         Familiarity-Aware -- Tsinghua University
-        Decoupled Slate -- University of Bergen / City University of Macau
+        AGLET -- UESTC / A*STAR
     Representation Layer: Model Training & Optimization
       Frameworks & Benchmarks
         MiniOneRec -- USTC
@@ -71,6 +70,7 @@ mindmap
         FORGE SID -- Zhejiang U / Alibaba
       Feature Quality & Safety
         ADEPT -- City University of Hong Kong
+        Intersectional Fairness / BIAS -- University of Koblenz
 
 ```
 
@@ -89,6 +89,147 @@ We manage to achieve 22% and 32% boosting for the end-to-end training efficienci
 ## By Date
 
 We only keep the last 10 days summary below, for the past records before these, please see [the archive](docs/archive_by_month).
+
+---
+
+### Papers December 14
+
+*Monday, December 14, 2026. At 23:05 HKT all five `/list/<cat>/new` pages read "Showing new listings for Monday, 14 December 2026" (cs.IR 15 new / 8 cross / 6 replacement; 711 unique IDs across cs.IR/AI/LG/CL/MM), so the strict 24-hour window was live and non-empty. Eight genuinely new, strictly on-topic papers cleared the 5-paper floor with NO fallback / `date_list`; all were verified absent from the 1,226-ID master dedup set (README + both docs indexes + monthly archives). WebSearch corroborated the gen-rec set; generic RAG, dense-retrieval and diffusion-fundamentals work were excluded. Two are open-source: AGLET / 2612.18476 (9/10, 50-file Apache-2.0 repo with install, quick-start, train and eval code, LoRA-GRPO objective) and Intersectional Fairness / 2612.17352 (8/10, 62-file repo with raw/processed recruitment data and five RQ scripts but no LICENSE), so By Opensource goes 305 -> 307; the advertised `jonasD3V/musicspace` repo 404s and scores 0. The 30-leaf mindmap adds AGLET and Intersectional Fairness and drops Decoupled Slate (5/10) and LLM-as-Judge (6/10), with all three layers surviving. No re-hits: none of the 213 replacement submissions matched a README-indexed ID. Two new listings carry stale v1 dates (Intersectional Fairness 8 Sep, MaLaCo 29 Sep) but are primary, non-cross-listed new cs.IR submissions; the `/new` marker takes precedence. Housekeeping needs no archive move (cutoff Dec 4, README oldest Dec 5).*
+1. **An Empirical Study of Intersectional Fairness and Bias Mitigation in Job Recommendation Systems**
+   * Affiliation: University of Koblenz — *(Resmin Hossain, Stefania Zourlidou, Tai Le Quy, Frank Hopfgartner)*
+   * Link: [arxiv.org/abs/2612.17352](https://arxiv.org/abs/2612.17352)
+   * Venue: BIAS Workshop @ ECML PKDD 2026
+   * TL;DR: Single-attribute fairness audits miss significant intersectional bias in transformer job recommenders, and category-aware pre-processing is the most consistent mitigation.
+   * Key techniques:
+     - Audits transformer-based job recommendation over gender, race, age group and experience level jointly
+     - Uses demographic parity, conditional demographic parity and equal opportunity on intersectional groups
+     - Compares multiple bias-mitigation strategies and finds category-aware pre-processing most stable across measures
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 8/10** — [github.com/tailequy/intersectional-fairness](https://github.com/tailequy/intersectional-fairness): 62 committed files with raw/processed recruitment data, ground-truth mappings and runnable RQ1-RQ3 scripts; README is only a title plus workshop link and there is no LICENSE, and the last push predates submission (Jul 2026).
+     - **Novelty: 6/10** — empirical rather than algorithmic, but the intersectional multi-attribute framing goes beyond the usual single-protected-attribute audit in job rec.
+     - **Fairness: 10/10** — the paper is entirely about intersectional demographic parity, conditional parity and equal opportunity, plus mitigation comparison.
+     - **Robustness: 6/10** — three fairness families and several mitigations, but evidence rests on one recruitment dataset.
+     - **Impact: 6/10** — BIAS@ECML PKDD 2026 workshop; actionable for high-stakes hiring pipelines.
+
+2. **MaLaCo: Masked Latent Completion for Efficient Generative Recommendation**
+   * Affiliation: Walmart Global Tech — *(Meysam Alishahi, Daniel Varivoda, Jayant Sachdev, Hasan Pourmahmood-Aghababa, Kaiyi Zhang, Yogananda Domlur Seetharama, Siddharth Pratap Singh, Chittaranjan Tripathy)*
+   * Link: [arxiv.org/abs/2612.17464](https://arxiv.org/abs/2612.17464)
+   * Venue: arXiv preprint, cs.IR (submitted 29 Sep 2026)
+   * TL;DR: One bidirectional history-completion pass plus a small trie-constrained autoregressive head cuts beam-50 generative retrieval cost by 24.9x while improving deep recall.
+   * Key techniques:
+     - Factorizes masked-diffusion SID decoding so beam hypotheses never re-enter the full history backbone
+     - Trie-constrained SID generation confined to a compact autoregressive head; 9.984 ms single-request latency vs 24.453 ms for LLaDA-Rec
+     - Collision-aware SID pipeline: balanced residual quantization, last-level dedup, learned candidate refinement and catalog-level assignment cuts excess collisions from 18.12-31.04% to at most 0.0122%
+     - Stable catalog extension inserts the newest quartile without changing existing IDs (1.6% Recall@10 shortfall vs full refit)
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available (no repo in the paper or PDF, no matching GitHub repository).
+     - **Novelty: 8/10** — clean separation of bidirectional history completion from beam-dependent head decoding, plus a genuinely practical collision-free extensible SID construction.
+     - **Fairness: 1/10** — no bias or exposure analysis; catalog-level assignment is stability-oriented, not equity-oriented.
+     - **Robustness: 8/10** — four Amazon catalogs, beam width 50, deep-recall cutoffs, latency on one A100 and an item-arrival extension split.
+     - **Impact: 8/10** — Walmart Global Tech industrial generative retrieval with a 24.9x amortized cost reduction.
+
+3. **Factorizing Sequences for Generative Recommendation (PAIR)**
+   * Affiliation: University of California, San Diego — *(Ahmad Bin Rabiah, Xiangyi Chen, Julian McAuley)*
+   * Link: [arxiv.org/abs/2612.17611](https://arxiv.org/abs/2612.17611)
+   * Venue: arXiv preprint, cs.IR (submitted 10 Dec 2026)
+   * TL;DR: PAIR uses the same consecutive-item pairs twice — symmetrically to shape shared SID prefixes, directionally to re-rank beam survivors — yielding +5.0-15.1% NDCG@10.
+   * Key techniques:
+     - PairCode tokenizer pools consecutive pairs in either order with item-text similarity to learn relational embeddings, then clusters for the first SID token and residual-quantizes the rest
+     - Directed transition counts re-rank the candidates that survive beam search; reversing the direction hurts
+     - Truncates older history items to their first token, which pools more predictive evidence than full SIDs
+     - Rare-target beam survival is 2.8-6.2x that of RQ-VAE by the final decoding step
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available (no code link in abstract, HTML or PDF; no matching GitHub repository).
+     - **Novelty: 8/10** — a sharp observation that prefix sharing is symmetric while next-item prediction is directional, turned into two distinct uses of one co-occurrence signal.
+     - **Fairness: 2/10** — no explicit fairness audit; large rare-item gains indirectly improve long-tail visibility.
+     - **Robustness: 8/10** — three Amazon Reviews datasets, tokenizer-only and re-ranking ablations, direction-reversal control and beam-survival analysis.
+     - **Impact: 8/10** — from Julian McAuley's group, with a clean mechanism that transfers to other hierarchical decoding tasks.
+
+4. **Code×KT: A Unified Framework for Programming Knowledge Tracing by Bridging Code Semantics and Collaborative Signals**
+   * Affiliation: Renmin University of China — *(Shuaishuai Zu, Jihao Zhao, Biao Qin)*
+   * Link: [arxiv.org/abs/2612.18091](https://arxiv.org/abs/2612.18091)
+   * Venue: WSDM 2027
+   * TL;DR: Dynamic Code Warping isolates meaningful code-edit deltas and QRoPE injects collaborative ID signals into attention, lifting four mainstream KT models to new SOTA on four datasets.
+   * Key techniques:
+     - Dynamic Code Warping (DCW) measures semantic distance between adjacent code submissions
+     - DCW-guided token reweighting amplifies iterative-refinement "delta" information under a DCW regularization loss
+     - Question-Aware Rotary Position Embedding (QRoPE) injects ID-embedding collaborative signals directly into downstream attention
+     - Theoretical properties of DCW/QRoPE and gradient analysis of the regularization loss
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available (no repo in paper or PDF).
+     - **Novelty: 6/10** — the DCW/QRoPE coupling of code semantics with collaborative ID signals is new to programming KT, though it builds on standard KT backbones.
+     - **Fairness: 1/10** — no bias/fairness study.
+     - **Robustness: 7/10** — four real-world datasets, four KT backbones and theory-backed ablations.
+     - **Impact: 7/10** — accepted at WSDM 2027; relevant to educational recommendation and behaviour modelling.
+
+5. **CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP**
+   * Affiliation: Alibaba Group / AMAP — *(Yi Zou, Siyuan Wang, Zhuang Yan, Pengjie Wang)*
+   * Link: [arxiv.org/abs/2612.18101](https://arxiv.org/abs/2612.18101)
+   * Venue: arXiv preprint, cs.IR (submitted 11 Dec 2026; submitted to IEEE)
+   * TL;DR: A two-stage note/POI/product alignment model serves full AMAP discovery-traffic with +2.94% card PV_CTR and millisecond online retrieval over tens of millions of items.
+   * Key techniques:
+     - Stage 1 adapts a vision-language backbone with six generative tasks tying note content, venue attributes, spatial cues and product semantics
+     - Stage 2 trains a shared encoder with weighted contrastive alignment over note clicks, product clicks and POI navigation, using geographic/category structured negatives
+     - Daily incremental offline encoding and precomputed neighbor lists keep online retrieval identifier-based and millisecond-scale
+     - Production A/B: +2.94% PV_CTR, +2.25% UV_CTR, +2.51% clicks/user and improved feed novelty; three months at full traffic
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available (the only GitHub URL in the paper is the open-location-code dependency).
+     - **Novelty: 7/10** — unifies three entity types in one embedding space with generative pretext tasks, going beyond standard note-to-note multimodal retrieval.
+     - **Fairness: 2/10** — novelty of the feed is measured, but no demographic or provider-side fairness analysis.
+     - **Robustness: 8/10** — multiple model scales, both retrieval directions, tens of millions of notes/POIs and a sustained production deployment.
+     - **Impact: 8/10** — statistically significant production A/B lifts on AMAP homepage discovery feeds.
+
+6. **Lost in the Expansion: Anchor-Guided Tuning for Expansion-Robust LLM Reranking (AGLET)**
+   * Affiliation: University of Electronic Science and Technology of China / Education University of Hong Kong / Western Sydney University / A*STAR — *(Jiacheng Zhu, Bing Li, Chenfeifei Zhu, Junda Lu, Wei Cui, Jiawei Du)*
+   * Link: [arxiv.org/abs/2612.18476](https://arxiv.org/abs/2612.18476)
+   * Venue: AAAI 2027
+   * TL;DR: AGLET treats candidate expansion as gain-harm evidence trade-off and trains a LoRA-GRPO objective against a frozen shallow-pool anchor, improving 4B/7B listwise rerankers without changing inference format.
+   * Key techniques:
+     - Gain-harm decomposition separates newly found evidence from displacement of evidence already recovered in the shallow pool
+     - Frozen shallow-pool backbone provides the training anchor; LoRA-GRPO rewards improvements and penalizes evidence displacement
+     - Plug-and-play: unchanged inference-time input/output, advantage persists on deeper candidate pools
+     - Improves evidence retention and reduces harm, i.e. robustness to candidate-pool expansion
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 9/10** — [github.com/BdLI-group/AGLET](https://github.com/BdLI-group/AGLET): 50-file Apache-2.0 repo with CITATION.cff, README documenting install, quick-start, training and evaluation scripts, download/rerank/preprocess code and a 9 Dec 2026 push; only limitation is a small codebase built on external vLLM/verl stacks.
+     - **Novelty: 8/10** — reframes expansion as an evidence-displacement problem and anchors RL rewards to a frozen shallow-pool ranking, beyond generic listwise reranker training.
+     - **Fairness: 2/10** — no demographic fairness; robustness is to evidence displacement rather than group bias.
+     - **Robustness: 8/10** — consistent gains over 4B and 7B rerankers and across increasingly deep candidate pools, with explicit retention/harm analysis.
+     - **Impact: 8/10** — AAAI 2027, RL-based reranking with released code and a broadly applicable plug-and-play objective.
+
+7. **musicspace: Interactive Visualization of Music Recommendation Embedding Spaces**
+   * Affiliation: Ostbayerische Technische Hochschule Amberg-Weiden — *(Shober Akbari, Sebastian Kleber, Jonas Konzack, Mattis Schulte, Christoph P. Neumann)*
+   * Link: [arxiv.org/abs/2612.18630](https://arxiv.org/abs/2612.18630)
+   * Venue: Technical Report CL-TR-2026-01 (arXiv preprint, cs.AI)
+   * TL;DR: musicspace turns opaque music recommender embeddings into a navigable map, exposing regions that ranked feeds systematically leave unseen to rebuild listener trust.
+   * Key techniques:
+     - Replaces a ranked opaque feed with a directly navigable visualization of the full music embedding space
+     - Makes systematically under-recommended regions visible, motivated by ghost-artist and Perfect Fit Content controversies
+     - Positions transparency and auditability as first-class recommendation-interface properties
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no code available; the advertised `jonasD3V/musicspace` URL 404s and the author's GitHub account has no such repository.
+     - **Novelty: 6/10** — an interface-level rather than model-level intervention, unusual in a field dominated by ranking papers.
+     - **Fairness: 7/10** — explicitly targets platform opacity, suppressed artists and listener trust, though without quantitative exposure-fairness metrics.
+     - **Robustness: 3/10** — technical-report prototype with no reported user study or large-scale evaluation.
+     - **Impact: 4/10** — a small technical report with a clear accountability angle but no deployed system or measured outcome.
+
+8. **CHARMED: Coordinating Harnesses and Agentic Retrieval for Medication Recommendation**
+   * Affiliation: UX Factory, Inc. — *(Kyungkeon Chung, Hyejin Lee, Junyoung Park)*
+   * Link: [arxiv.org/abs/2612.17860](https://arxiv.org/abs/2612.17860)
+   * Venue: arXiv preprint, cs.LG (submitted 11 Dec 2026)
+   * TL;DR: A deterministic execution harness plus GRPO post-training lifts a 1.7B agentic medication recommender from 0.4465 to 0.4931 admission-averaged F1 while eliminating invalid actions.
+   * Key techniques:
+     - EHR pipeline combining small-model planning/selection with deterministic execution control and candidate compression
+     - Strong harness raises Qwen3-1.7B candidate recall 0.9105 -> 0.9565 and cuts invalid-action terminations from 243 to zero
+     - Direct recovery beats retries and duplicate blocking; top-30 compression cuts selector input length 63.0% but costs recall
+     - Fixed-evidence GRPO raises admission-averaged F1 from 0.4465 (SFT) to 0.4931; MIMIC-IV and MIMIC-III evaluation
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available (no repo link in the paper or PDF; only Hugging Face model dependencies).
+     - **Novelty: 7/10** — harness-level systems design (deterministic control, compression, direct recovery) treated as a first-class lever for agentic recommendation quality.
+     - **Fairness: 2/10** — patient-safety reliability is studied, but no group fairness analysis.
+     - **Robustness: 8/10** — invalid-action elimination, two MIMIC cohorts, and explicit compression/recovery failure-mode ablations.
+     - **Impact: 6/10** — practical agentic-recommender infrastructure for small models in a high-stakes domain, from an industry lab.
+
+---
 
 ### Papers December 13
 
@@ -1727,6 +1868,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 10/10 | MiniOneRec: An Open-Source Framework for Scaling Generative Recommendation |
 | 10/10 | RecRM-Bench: Benchmarking Multidimensional Reward Modeling for Agentic Recommender Systems |
 | 9/10 | Familiarity-Aware Score Adjustment for Recommendation: An Empirical Study Across Five Tasks (Familiarity-Aware) — Tsinghua University, arXiv 2612.07549 — [github.com/LiangChen-SJTU/familiarity-aware-recommendation](https://github.com/LiangChen-SJTU/familiarity-aware-recommendation) |
+| 9/10 | Lost in the Expansion: Anchor-Guided Tuning for Expansion-Robust LLM Reranking (AGLET) — UESTC / EdUHK / Western Sydney University / A*STAR, AAAI 2027, arXiv 2612.18476 — [github.com/BdLI-group/AGLET](https://github.com/BdLI-group/AGLET) |
 | 9/10 | SimTrace: Semantically Faithful Multimodal Clickstream Generation from Real User Trajectories (SimTrace) — Shopify / Columbia University, arXiv 2609.38397 — [github.com/agentic-foundation-modeling-research/SimTrace](https://github.com/agentic-foundation-modeling-research/SimTrace)
 | 9/10 | Beyond Post-hoc Rationales: Improving Reasoning SFT for LLM-based Recommendation (R2-SFT) — University of Science and Technology of China / Kuaishou Technology, WSDM 2027, arXiv 2611.36031 — [github.com/aboluo2003/R-2-SFT](https://github.com/aboluo2003/R-2-SFT)
 | 9/10 | Finding the Right Balance: Relevance and Diversity in LLM Retrieval — Université du Québec à Trois-Rivières, arXiv 2610.09412 — [github.com/GuillaumeBrouillette/finding-the-right-balance](https://github.com/GuillaumeBrouillette/finding-the-right-balance)
@@ -1755,6 +1897,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 8/10 | A Benchmark Suite for Online Learning of Non-Stationary User Preferences in Recommender Systems (NSPB Benchmark) — University of North Carolina at Charlotte, OARS @ RecSys 2026, arXiv 2612.10421 — [github.com/Ton-moy/nonstationary-user-preferences](https://github.com/Ton-moy/nonstationary-user-preferences) |
 | 8/10 | ADEPT: Adaptive Dual-Path Evolution with Per-User Tuning for Graph-Based Recommendation (ADEPT) — City University of Hong Kong / Jilin University / Southwest University / Sichuan University / USTC / CUHK-Shenzhen, AAAI 2027, arXiv 2612.09496 — [github.com/frank66884/ADEPT](https://github.com/frank66884/ADEPT)
 | 8/10 | AgentCR: Self-Improving Agentic Recommendation by Evolving Decision Competence (AgentCR) — Xiaohongshu Inc. / Renmin University of China, arXiv 2612.11277 — [github.com/llm-ml/AgentCR](https://github.com/llm-ml/AgentCR)
+| 8/10 | An Empirical Study of Intersectional Fairness and Bias Mitigation in Job Recommendation Systems — University of Koblenz, BIAS@ECML PKDD 2026, arXiv 2612.17352 — [github.com/tailequy/intersectional-fairness](https://github.com/tailequy/intersectional-fairness) |
 | 8/10 | Trie-Aware Transformers for Generative Recommendation (TrieRec) — Zhejiang University / Ant Group, arXiv 2602.21677 — [github.com/cynthia-shengjia/Generative-Recommendation-Benchmark](https://github.com/cynthia-shengjia/Generative-Recommendation-Benchmark) |
 | 8/10 | LLM-Enhanced Multi-Hypergraph Diffusion Network for API Recommendation (LeadRec) — Ocean University of China / Shanghai Jiao Tong University, arXiv 2612.07840 — [github.com/HaobingLiu/LeadRec](https://github.com/HaobingLiu/LeadRec) |
 | 8/10 | CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users (CURE) — SK Telecom / KAIST, NeurIPS 2026, arXiv 2612.04785 — [github.com/cpark88/CURE](https://github.com/cpark88/CURE)
@@ -2029,7 +2172,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 2/10 | Verifiable Reasoning for LLM-based Generative Recommendation (VRec) |
 | 1/10 | TSPORec: Token Selection via Preference Optimization for LLM-Based Sequential Recommendation (TSPORec) |
 
-**Count:** 305 papers as of December 13.
+**Count:** 307 papers as of December 14.
 
 ---
 
@@ -2217,6 +2360,8 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 - CACO: Coverage-Aware Coordinated Optimization for Continuous Generative Retrieval (CACO) — Hunan University, arXiv 2611.25738 (coordinated flow-matching / diffusion query generation for complementary parallel ANN coverage)
 - Speculative Decoding for Semantic-ID-Based Generative Recommendations (SIDECAR) — Etsy Inc., arXiv 2611.32855 (tree-attention draft scoring with certified exact top-K and branch-and-bound fallback)
 - Learning Generative Ranking Policies for Whole-Page Optimization — Meta Platforms, Inc., arXiv 2611.25527 (whole-page policy improvement generator beats prefix-score beam search at every tested width)
+- MaLaCo: Masked Latent Completion for Efficient Generative Recommendation (MaLaCo) — Walmart Global Tech, arXiv 2612.17464 (single bidirectional history completion then trie-constrained SID generation in a small head; 24.9x cheaper at beam 50)
+- Factorizing Sequences for Generative Recommendation (PAIR) — University of California, San Diego, arXiv 2612.17611 (symmetric co-occurrence shapes SID prefixes, directed transition counts re-rank beam survivors)
 
 ### RL / Reinforcement Learning
 - How to Train Your Recommender: Ensuring Long-term Fairness (How to Train Your Recommender) — Deakin University, arXiv 2612.16045 (temporal category-aware fairness constraint inside RL-based recommenders) [opensource]
@@ -2422,6 +2567,9 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 - Personalized Query Suggestion via Reinforcement Learning with a Production Search Engine in the Loop (QuerySuggestion-RL) — Emory University / Roblox Corporation, arXiv 2612.02013 (live search engine as RL environment with per-query and set-level coverage rewards)
 - Learning Semantic and Co-engagement Aware Embedding for Item-to-Item Recommendation (Co-engagement MLLM I2I) — Meta Inc., KDD 2027, arXiv 2612.10396 (RL alignment of the base MLLM to real co-engagement patterns)
 - COPE: Continual Personalization of LLMs under Sparse User Feedback via User Embeddings and Self-Evaluation (COPE) — USTC / Qwen Business Unit of Alibaba, arXiv 2609.26853 (self-evaluation proxy rewards for continual per-user optimization)
+- Lost in the Expansion: Anchor-Guided Tuning for Expansion-Robust LLM Reranking (AGLET) — UESTC / EdUHK / Western Sydney University / A*STAR, AAAI 2027, arXiv 2612.18476 (LoRA-GRPO against a frozen shallow-pool anchor penalizes evidence displacement in listwise reranking)
+- CHARMED: Coordinating Harnesses and Agentic Retrieval for Medication Recommendation (CHARMED) — UX Factory, Inc., arXiv 2612.17860 (GRPO post-training with fixed harness evidence lifts 1.7B agentic medication selector F1 from 0.4465 to 0.4931)
+
 See [Full keyword index](docs/by_keyword.md) for all other categories.
 
 ---
