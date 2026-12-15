@@ -352,6 +352,7 @@
 - SimTrace: Semantically Faithful Multimodal Clickstream Generation from Real User Trajectories (SimTrace) — Shopify / Columbia University, arXiv 2609.38397
 - DRAFT: Recursive Self-Improvement in Sequential Recommendation via Distribution-Aware Score Adjustment and Rademacher-Sampled Fidelity Testing (DRAFT) — Kumoh National Institute of Technology / University of Minnesota / Kongju National University, arXiv 2612.11029
 - EvoUSR: Self-Evolving Expert Teachers for Low-Resource User Simulation in Recommender Systems (EvoUSR) — HiThink Research / Beijing Jiaotong University, arXiv 2612.13269 (frozen-teacher rule evolution for 10,000 distilled user scenarios)
+- HabitSim: Habit-Aware LLMs for User Simulation in Short-Video Recommendation (HabitSim) — USTC / Renmin University of China / Kuaishou Technology, arXiv 2612.21573 (habit-formation user simulator with multi-task denoising of click/completion feedback)
 
 ### Denoising
 - Adapting Knowledge Graphs for Behavior Denoising in Sequential Recommendation (AdaptedKG)
@@ -691,10 +692,12 @@
 - Decoupled Slate states when differential privacy survives deterministic slate selection and audit traces — arXiv 2609.29453 (Fairness)
 - An Empirical Study of Intersectional Fairness and Bias Mitigation in Job Recommendation Systems — University of Koblenz, BIAS@ECML PKDD 2026, arXiv 2612.17352 (intersectional demographic/conditional parity and equal opportunity with mitigation comparison) [opensource]
 - musicspace: Interactive Visualization of Music Recommendation Embedding Spaces — OTH Amberg-Weiden, arXiv 2612.18630 (transparency against ghost-artist opacity and eroded trust)
+- CLiF-DyG: Evolving Structural Unfairness Diagnosis in Dynamic Recommendation Graphs (CLiF-DyG) — Nanjing University of Aeronautics and Astronautics, arXiv 2612.22090 (temporal counterfactual diagnosis with responsibility-guided structural intervention)
 
 ### Feature Selection
 - LeAP: Learnable Adaptive Permutation for Feature Selection in Heterogeneous and Sparse Recommender Systems (LeAP)
 - FI-ITEP: Intelligent Embedding Pruning for Large-Scale Recommendation Models (FI-ITEP) — Meta, arXiv 2611.25288
+- CRAFT: Correcting Credit Misattribution through Structure-Guided Reallocation for Feature Selection in Recommender Systems (CRAFT) — Beihang University, AAAI 2027, arXiv 2612.20940 (differentiable dependency graph + counterfactual credit reallocation) [opensource]
 
 ### Federated Recommendation
 - Beyond Centralization: User-Controlled Federated Recommendations in Practice
@@ -953,6 +956,10 @@
 - Learning Path Recommendation via Self-Corrective Discrete Diffusion with Pedagogically Aware Guidance (LPR-Diff) — KAIST et al., AAAI 2027, arXiv 2612.10336
 - MaLaCo: Masked Latent Completion for Efficient Generative Recommendation (MaLaCo) — Walmart Global Tech, arXiv 2612.17464 (masked latent completion decouples history backbone from beam decoding)
 - Factorizing Sequences for Generative Recommendation (PAIR) — University of California, San Diego, arXiv 2612.17611 (PairCode shares prefixes for co-used items, directed counts re-rank)
+- TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation (TopoSID) — Zhejiang University, AAAI 2027, arXiv 2612.20909 (interaction+attribute graph topology injected into RQ-VAE SIDs; +4.64% GMV A/B) [opensource]
+- ReadRec: Latent Readouts for LLM-Based Recommendation (ReadRec) — University of Chinese Academy of Sciences, arXiv 2612.21451 (learned tail readouts form latent states inside the title decoder) [opensource]
+- Lim-PO: Replacing Reinforcement Learning with Fine-Tuning for Generative Recommendation (Lim-PO) — Fudan University, arXiv 2612.19841 (SFT weights provably reproduce GRPO-family effects for no-thinking GR)
+- TMGRec: Enhancing Transition Pattern Memorization and Generalization in Generative Recommendation (TMGRec) — South China University of Technology, arXiv 2612.21865 (textual soft-token global interest + SID-prefix local transitions + collaborative RAG memory) [opensource]
 
 ### Generative Retrieval / Ranking
 - One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music (OneModel) — arXiv 2612.16518 (4B generative query parsing plus retrieval-aligned expansion)
@@ -1122,6 +1129,7 @@
 - MaLaCo: Masked Latent Completion for Efficient Generative Recommendation (MaLaCo) — Walmart Global Tech, arXiv 2612.17464 (24.9x lower amortized SID generation cost at beam 50)
 - CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP — Alibaba Group / AMAP, arXiv 2612.18101 (notes, POIs and products aligned in one embedding space, full production traffic)
 - Lost in the Expansion: Anchor-Guided Tuning for Expansion-Robust LLM Reranking (AGLET) — UESTC / EdUHK / Western Sydney University / A*STAR, AAAI 2027, arXiv 2612.18476 (expansion-robust listwise reranking) [opensource]
+- FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search (FiGen) — Kuaishou Technology, AAAI 2027, arXiv 2612.22932 (bidirectional Q2V/V2Q generators with target-aware cross-attention)
 
 ### Graph-based Recommendation
 - A Text-Attentive GCN for Scholarly Paper Recommendation on the AMiner Citation Network (Text-Attentive GCN) — BPIT, GGSIPU, arXiv 2612.13931 (citation/co-author GCN fused with TF-IDF text attention and cluster pseudo-labels)
@@ -1166,6 +1174,8 @@
 - ADEPT: Adaptive Dual-Path Evolution with Per-User Tuning for Graph-Based Recommendation (ADEPT) — City University of Hong Kong et al., AAAI 2027, arXiv 2612.09496
 - TG-CLEA: A Triplet Graph Attention Network with Contrastive Learning for Next Basket Recommendation (TG-CLEA) — University of Siegen et al., arXiv 2612.08772
 - Revisiting Graph Collaborative Filtering: A Propagator-Conditioned Optimization Perspective (EQUIP) — USTC / NUDT / iFLYTEK, AAAI 2027, arXiv 2612.09108 (PCO kernel view of fixed propagation)
+- SAFIB: Spectral Adaptive Fusion with Information Bottleneck for Incomplete Multimodal Recommendation (SAFIB) — Anhui University, AAAI 2027, arXiv 2612.19560 (graph-enhanced modality-wise spectral bands)
+- CLiF-DyG: Evolving Structural Unfairness Diagnosis in Dynamic Recommendation Graphs (CLiF-DyG) — Nanjing University of Aeronautics and Astronautics, arXiv 2612.22090 (factual/counterfactual structural trajectories with edge responsibility) [opensource]
 
 ### Group Recommendation
 - AgentGR: Semantic-aware Agentic Group Decision-Making Simulator for Group Recommendation
@@ -1489,6 +1499,7 @@
 - G-W-L Cascade validates its mitigation framework on a major industrial short-form-video recommender — arXiv 2610.14394 (Industrial)
 - MaLaCo: Masked Latent Completion for Efficient Generative Recommendation (MaLaCo) — Walmart Global Tech, arXiv 2612.17464 (production-scale SID candidate generation with collision-free catalog extension)
 - CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP — Alibaba Group / AMAP, arXiv 2612.18101 (+2.94% PV_CTR in AMAP A/B, three months at full traffic)
+- FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search (FiGen) — Kuaishou Technology, AAAI 2027, arXiv 2612.22932 (deployed to hundreds of millions of Kuaishou Search DAU)
 
 ### Inference
 - CompRank: Efficient LLM Reranking via Token-Level Compression and Decoding-Free Scoring (CompRank)
@@ -1966,6 +1977,8 @@
 - GAPMem filters preferences by scenario before activation to avoid cross-scenario interference — arXiv 2612.05422 (LLM-based Recommendation)
 - Code×KT: A Unified Framework for Programming Knowledge Tracing by Bridging Code Semantics and Collaborative Signals — Renmin University of China, WSDM 2027, arXiv 2612.18091 (DCW-guided delta reweighting plus QRoPE collaborative injection)
 - Lost in the Expansion: Anchor-Guided Tuning for Expansion-Robust LLM Reranking (AGLET) — UESTC / EdUHK / Western Sydney University / A*STAR, AAAI 2027, arXiv 2612.18476 (4B/7B listwise rerankers with frozen anchor) [opensource]
+- ReadRec: Latent Readouts for LLM-Based Recommendation (ReadRec) — University of Chinese Academy of Sciences, arXiv 2612.21451 (four readouts add 6,144 params to a 1.5B decoder, 2.65-2.68x IntuRec throughput)
+- AspectRank: Purpose-Aware Product Ranking via LLM-Annotated Aspect Ratings (AspectRank) — University of Duisburg-Essen / University of Twente, arXiv 2612.20691 (LLM labels six user-purpose categories over 50,949 reviews)
 
 ### Memory Augmentation
 - Hierarchical Conditional Transition Memory for Generative Recommendation (HCTM) — USTC / BUPT / Shanxi University, arXiv 2612.03251 (item-internal bigram memory + prefix-conditioned successor memory with gated residual fusion)
@@ -2002,6 +2015,7 @@
 - COPE stores preference state in learnable personalized embeddings rather than prompt context — arXiv 2609.26853 (Memory Augmentation)
 - AgentApp maintains local habit and intent memories plus a reusable cloud behavioral knowledge base — arXiv 2612.14827 (Memory Augmentation)
 - GAPMem links preferences to evidence and context with typed applicability, exclusion and conflict relations — arXiv 2612.05422 (Memory Augmentation)
+- TMGRec: Enhancing Transition Pattern Memorization and Generalization in Generative Recommendation (TMGRec) — South China University of Technology, arXiv 2612.21865 (plug-and-play collaborative retrieval-augmented generation memory bank)
 
 ### Model / Architecture
 - From Stable Semantics to Fine-grained Signals: Hierarchical Semantic Residual Learning (HSRL) — Meta, arXiv 2612.15929 (distilled proxy inside residual tiers prevents coarse-signal relearning)
@@ -2117,6 +2131,7 @@
 - COPE couples preference capture, self-evaluation calibration and response optimization in one update step — arXiv 2609.26853 (Model / Architecture)
 - Code×KT: A Unified Framework for Programming Knowledge Tracing by Bridging Code Semantics and Collaborative Signals — Renmin University of China, WSDM 2027, arXiv 2612.18091 (token reweighting + Question-Aware RoPE with gradient analysis)
 - musicspace: Interactive Visualization of Music Recommendation Embedding Spaces — OTH Amberg-Weiden, arXiv 2612.18630 (interface-level intervention on recommender embedding spaces)
+- FacetRec: Composing Preference Facets for Sequential Recommendation (FacetRec) — UCAS / XJTLU, arXiv 2612.19766 (132-parameter facet readout cutting FLOPs 15.18%)
 
 ### MoE
 - Generative Large-Scale Pre-trained Models for Automated Ad Bidding Optimization
@@ -2257,6 +2272,8 @@
 - SimTrace: Semantically Faithful Multimodal Clickstream Generation from Real User Trajectories (SimTrace) — Shopify / Columbia University, arXiv 2609.38397
 - Learning Semantic and Co-engagement Aware Embedding for Item-to-Item Recommendation (Co-engagement MLLM I2I) — Meta, KDD 2027, arXiv 2612.10396 (MLLM item embeddings for short-video I2I retrieval)
 - CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP — Alibaba Group / AMAP, arXiv 2612.18101 (six generative tasks adapt a VLM backbone for note/POI/product alignment)
+- PerVRA: Personalized Visual Representation Alignment for Generative Multimodal Recommendation (PerVRA) — Korea University / KAIST, WACV 2027, arXiv 2612.21787 (dual contrastive PVRL + PMA modules)
+- SAFIB: Spectral Adaptive Fusion with Information Bottleneck for Incomplete Multimodal Recommendation (SAFIB) — Anhui University, AAAI 2027, arXiv 2612.19560 (spectral band masking + frequency-domain information bottleneck)
 
 ### Optimizer
 - MuonRec
@@ -2347,6 +2364,7 @@
 - Decoupled Slate certifies ordered-slate stability under noisy scores via a logged greedy-margin bound — arXiv 2609.29453 (Re-ranking)
 - Factorizing Sequences for Generative Recommendation (PAIR) — University of California, San Diego, arXiv 2612.17611 (directed-pair re-ranking after beam decode)
 - Lost in the Expansion: Anchor-Guided Tuning for Expansion-Robust LLM Reranking (AGLET) — UESTC / EdUHK / Western Sydney University / A*STAR, AAAI 2027, arXiv 2612.18476 (LoRA-GRPO against shallow-pool anchor) [opensource]
+- AspectRank: Purpose-Aware Product Ranking via LLM-Annotated Aspect Ratings (AspectRank) — University of Duisburg-Essen / University of Twente, arXiv 2612.20691 (purpose-aware ratings from LLM review annotation, N=50 interleaved user study)
 
 ### Reasoning
 - Deliberate Latent Reasoning for Sequential Recommendation (DESRec) — Renmin University of China, arXiv 2611.06521
@@ -2514,6 +2532,8 @@
 - COPE uses model self-evaluation as a proxy reward to keep optimizing under sparse explicit feedback — arXiv 2609.26853 (Reinforcement Learning)
 - Lost in the Expansion: Anchor-Guided Tuning for Expansion-Robust LLM Reranking (AGLET) — UESTC / EdUHK / Western Sydney University / A*STAR, AAAI 2027, arXiv 2612.18476 (LoRA-GRPO reward on evidence gain and displacement) [opensource]
 - CHARMED: Coordinating Harnesses and Agentic Retrieval for Medication Recommendation (CHARMED) — UX Factory, Inc., arXiv 2612.17860 (GRPO lifts 1.7B selector F1 0.4465 -> 0.4931 with fixed evidence)
+- Lim-PO: Replacing Reinforcement Learning with Fine-Tuning for Generative Recommendation (Lim-PO) — Fudan University, arXiv 2612.19841 (theorem: SFT reproduces GRPO/RLOO in no-thinking GR at lower cost)
+- HabitSim: Habit-Aware LLMs for User Simulation in Short-Video Recommendation (HabitSim) — USTC / Renmin University of China / Kuaishou Technology, arXiv 2612.21573 (GRPO over session watch-time with habit-stock surrogate reward)
 
 ### Retrieval / Representation
 - ARMED: Adaptive Retrieval-Augmented Medication Recommendation (ARMED) — UX Factory / KAIST, ICTAI 2026, arXiv 2610.16440
@@ -2831,6 +2851,7 @@
 - Lorentz Prefix Entailment Cones for Hyperbolic Generative Product Retrieval (LoreGR) — USTC / Meituan, AAAI 2027, arXiv 2612.09884
 - MaLaCo: Masked Latent Completion for Efficient Generative Recommendation (MaLaCo) — Walmart Global Tech, arXiv 2612.17464 (balanced residual quantization with last-level dedup and catalog assignment)
 - Factorizing Sequences for Generative Recommendation (PAIR) — University of California, San Diego, arXiv 2612.17611 (PairCode symmetric co-occurrence prefixes + residual quantization)
+- TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation (TopoSID) — Zhejiang University, AAAI 2027, arXiv 2612.20909 (parameter-free multi-hop topological similarity aligning SID codebook pairs)
 
 ### Sequential Modeling / RoPE
 - Beyond Asset Recurrence: Transition-Specific Evaluation for Signed Next-Basket Recommendation (Signed Next-Basket) — arXiv 2612.16568 (signed next-basket transition evaluation)
@@ -2970,6 +2991,7 @@
 - RecScale: Stack Less, Loop More for Parameter-Efficient Scaling in Sequential Recommendation (RecScale) — University of Illinois Chicago / Amazon / Stanford University, arXiv 2612.12107 (HSTU and Mamba-2 looped shared blocks)
 - Code×KT: A Unified Framework for Programming Knowledge Tracing by Bridging Code Semantics and Collaborative Signals — Renmin University of China, WSDM 2027, arXiv 2612.18091 (Question-Aware Rotary Position Embedding injects collaborative signals)
 - Factorizing Sequences for Generative Recommendation (PAIR) — University of California, San Diego, arXiv 2612.17611 (first-token-only representation of older history items)
+- FacetRec: Composing Preference Facets for Sequential Recommendation (FacetRec) — University of Chinese Academy of Sciences / Xi'an Jiaotong-Liverpool University, arXiv 2612.19766 (competitive facet evidence allocation in final layer with log-sum-exp per-candidate composition)
 
 ### Survey
 - Rethinking Fairness in LLM-Based Recommender Systems: A Survey

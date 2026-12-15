@@ -35,8 +35,6 @@ mindmap
         Rank-GRPO -- Netflix
         CC-Gittins -- Columbia University / Microsoft
         DynamicPO -- USTC
-        BLADE -- USTC
-        SPRINT -- UTS
         CARE -- NUS / USTC
       Ranking & Reranking
         InvariRank -- RMIT
@@ -45,6 +43,7 @@ mindmap
         Agentic Waterfall -- 2012 Laboratories, Huawei
         Familiarity-Aware -- Tsinghua University
         AGLET -- UESTC / A*STAR
+        FacetRec -- UCAS / XJTLU
     Representation Layer: Model Training & Optimization
       Frameworks & Benchmarks
         MiniOneRec -- USTC
@@ -57,20 +56,21 @@ mindmap
         RecUQ -- UW-Madison / UCLA / Northwestern
         SimTrace -- Shopify / Columbia University
         Finding the Right Balance -- UQTR
+        ReadRec -- University of Chinese Academy of Sciences
       Efficient Decoding
         STATIC -- Google
       Diffusion Generation
       Optimization & Scaling
-        COPE -- University of Science and Technology of China / Alibaba Qwen
         Tencent Advertising -- Tencent
         RecScale -- University of Illinois Chicago / Amazon
     Feature Layer: Item Representation & Tokenization
       Semantic ID & Tokenization
         Latte -- UCSD
         FORGE SID -- Zhejiang U / Alibaba
+        TMGRec -- South China University of Technology
       Feature Quality & Safety
-        ADEPT -- City University of Hong Kong
-        Intersectional Fairness / BIAS -- University of Koblenz
+        CRAFT -- Beihang University
+        CLiF-DyG -- Nanjing University of Aeronautics and Astronautics
 
 ```
 
@@ -89,6 +89,204 @@ We manage to achieve 22% and 32% boosting for the end-to-end training efficienci
 ## By Date
 
 We only keep the last 10 days summary below, for the past records before these, please see [the archive](docs/archive_by_month).
+
+---
+
+### Papers December 15
+
+*Tuesday, December 15, 2026. At 23:05 HKT all five `/list/<cat>/new` pages read "Showing new listings for Tuesday, 15 December 2026" (cs.IR 35 new / 10 cross / 24 replacement; 1,558 unique IDs across cs.IR/AI/LG/CL/MM), so the strict 24-hour window was live and strongly on-topic. Twelve genuinely new, strictly on-topic recommendation papers cleared the 5-paper floor with NO fallback / `date_list`; all were verified absent from the 1,309-ID master dedup set (README + both docs indexes + monthly archives). WebSearch corroborated the gen-rec set; generic RAG, dense-retrieval, robotics and non-recommendation ranking work were excluded. **5 are open-source**: ReadRec / 2612.21451 (9/10, 40-file Apache-2.0 package with configs, checkpoints, docs and CI tests), CRAFT / 2612.20940 (8/10, 60-file MIT feature-selection repo with data scripts and a full baseline suite), FacetRec / 2612.19766 and TMGRec / 2612.21865 (both 7/10, complete train/eval packages without LICENSE — TMGRec's is an anonymous 4open.science release) and CLiF-DyG / 2612.22090 (5/10, anonymous 11-file utilities-and-eval release with no full training code), so By Opensource goes 307 -> 312; the advertised `StupidThree/TopoSID` repo is empty (0 files, stale push) and scores 0/10. The 30-leaf mindmap adds ReadRec, CRAFT, FacetRec, TMGRec and CLiF-DyG and drops the three tied-lowest 8/10 leaves (ADEPT, COPE, Intersectional Fairness / BIAS) plus two 9/10 Reasoning & RL leaves (BLADE, SPRINT), with all three layers surviving (Decision 11 / Representation 14 / Feature 5). Five replacement submissions — Cross-Domain Diagnosis / 2612.09812, LPR-Diff / 2612.10336, Co-engagement MLLM I2I / 2612.10396, LTV-GPT / 2612.11153 (bumped to `re-hit: 2`) and OneModel / 2612.16518 — got `[Also published on 2026-12-15]` side notes instead of duplicates. Housekeeping needs no archive move (cutoff Dec 5, README oldest Dec 5).*
+
+1. **FacetRec: Composing Preference Facets for Sequential Recommendation (FacetRec)**
+   * Affiliation: University of Chinese Academy of Sciences / Xi'an Jiaotong-Liverpool University — *(Zesheng Li, Chengchang Pan, Zhixuan Qi, Honggang Qi)*
+   * Link: [arxiv.org/abs/2612.19766](https://arxiv.org/abs/2612.19766)
+   * Venue: arXiv preprint, cs.IR (submitted 12 Dec 2026)
+   * TL;DR: Instead of one scoring summary per user, FacetRec carries complementary preference facets through the final encoder layer and lets each candidate draw the facets that support it via log-sum-exp composition.
+   * Key techniques:
+     - Latest-context and history-mean queries allocate evidence competitively inside the last Transformer layer, forming multiple preference facets
+     - Log-sum-exp composition scores each candidate from the facets that match it; next-item cross-entropy trains the whole model jointly
+     - Adds only 132 stored parameters and cuts measured matrix/attention FLOPs by 15.18% on Beauty while lifting Hit@20 up to 17.93% and NDCG@20 up to 18.47%
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 7/10** — [github.com/LIZESHENG13/FacetRec](https://github.com/LIZESHENG13/FacetRec): 18-file installable `facetrec` package with encoder, model, data, train, evaluation, inference, ablations, controls and sensitivity modules plus a clear README; no LICENSE and no bundled data, otherwise reproducible.
+     - **Novelty: 7/10** — competitive evidence allocation into discrete preference facets with log-sum-exp per-candidate readout is a distinct architecture from single-vector sequential scoring.
+     - **Fairness: 0/10** — no bias, exposure or demographic analysis.
+     - **Robustness: 7/10** — four datasets (Beauty, Toys, Sports, Yelp), component ablations, facet-count controls and FLOP/parameter accounting; still short-sequence academic benchmarks.
+     - **Impact: 6/10** — consistent SOTA margins but no venue or deployed system stated.
+
+2. **TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation (TopoSID)**
+   * Affiliation: Zhejiang University — *(Sirui Chen, Yi Xu, Hao Deng, Yuan Gao, Yu Zhang, Xiaoyi Zeng, Jinxin Hu, Can Wang, Jiawei Chen)*
+   * Link: [arxiv.org/abs/2612.20909](https://arxiv.org/abs/2612.20909)
+   * Venue: AAAI 2027; arXiv preprint, cs.IR/cs.LG (submitted 13 Dec 2026)
+   * TL;DR: TopoSID injects multi-hop collaborative and attribute topology into Semantic IDs through a parameter-free similarity score, lifting an advertising platform's revenue 1.77% and GMV 4.64% at zero added inference latency.
+   * Key techniques:
+     - Builds an interaction graph and an attribute graph capturing collaborative and attribute-based item relationships
+     - Defines a parameter-free multi-order topological similarity from multi-hop walk overlap, proven equivalent in expectation to GCN propagation without training a graph network
+     - Uses that score as pairwise alignment objectives on SID codebook similarities, layered on RQ-VAE quantization
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — the advertised `StupidThree/TopoSID` repository is empty (0 files, last push June 2026); no public code available.
+     - **Novelty: 8/10** — a parameter-free topological score provably equivalent to GCN propagation, used as pairwise SID alignment rather than pointwise reconstruction, is a genuinely new quantization objective.
+     - **Fairness: 0/10** — no bias or exposure analysis despite the advertising deployment.
+     - **Robustness: 8/10** — gains hold across multiple tokenizer backbones and datasets, plus a live online A/B with revenue, ROI and GMV deltas at zero latency cost.
+     - **Impact: 8/10** — AAAI 2027 with a production advertising A/B reporting concrete business metrics.
+
+3. **Latent Readouts for LLM-Based Recommendation (ReadRec)**
+   * Affiliation: University of Chinese Academy of Sciences — *(Zesheng Li, Shan Chen, Chengchang Pan, Honggang Qi)*
+   * Link: [arxiv.org/abs/2612.21451](https://arxiv.org/abs/2612.21451)
+   * Venue: arXiv preprint, cs.IR (submitted 12 Dec 2026; 10 pages)
+   * TL;DR: ReadRec appends a handful of learned readouts to the history prompt so the title decoder forms latent preference states as it reads, reaching 2.65-2.68x the online throughput of IntuRec with 50.2% fewer pipeline parameters.
+   * Key techniques:
+     - Appends four learned readout positions after the interaction history; causal attention turns each shared readout into a history-dependent state
+     - A single decoder generates catalogue item titles, jointly trained with next-title prediction on the readouts and decoder
+     - Derives readout dependence on historical tokens and title-supervision updates; adds 6,144 parameters to a 1.5B decoder
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 9/10** — [github.com/LIZESHENG13/ReadRec](https://github.com/LIZESHENG13/ReadRec): 40-file Apache-2.0 package with pinned dependencies, configs, checkpoints manifest, results, docs, CITATION.cff, CI workflow and unit tests — exceptionally complete and reproducible.
+     - **Novelty: 7/10** — learned tail readouts as a compact latent-state bottleneck inside the title decoder is a clean alternative to hidden-state feedback or preliminary generation.
+     - **Fairness: 0/10** — no fairness or exposure analysis.
+     - **Robustness: 7/10** — three product domains, two decoding settings, 12 head-to-head comparisons and measured A800 throughput, though confined to academic catalogue data.
+     - **Impact: 6/10** — strong efficiency gains but no venue or live deployment reported.
+
+4. **Lim-PO: Replacing Reinforcement Learning with Fine-Tuning for Generative Recommendation (Lim-PO)**
+   * Affiliation: Fudan University — *(Ziyun Huang)*
+   * Link: [arxiv.org/abs/2612.19841](https://arxiv.org/abs/2612.19841)
+   * Venue: arXiv preprint, cs.IR (submitted 12 Dec 2026)
+   * TL;DR: A theorem proves that supervised fine-tuning can fully reproduce a family of RL algorithms (including GRPO) in no-thinking generative recommenders at much lower cost, with weights determined only by probabilities of nonzero-reward trajectories.
+   * Key techniques:
+     - Main theorem: for GRPO/RLOO-style objectives, SFT reproduces their effect in no-thinking SID generators, with the SFT weight function depending solely on trajectory probabilities under nonzero reward
+     - Targets the sparse-reward regime — on Amazon, GRPO after SFT yields at least one nonzero reward in only 5.51% of 32-rollout groups
+     - Names the family Lim-PO and demonstrates significant training-performance and efficiency gains
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code; single-author theoretical paper with no repository in abstract, PDF or GitHub.
+     - **Novelty: 9/10** — a formal equivalence between SFT and GRPO-family RL alignment for no-thinking generative recommenders is a sharp, non-obvious theoretical result.
+     - **Fairness: 0/10** — not addressed.
+     - **Robustness: 7/10** — theorem backed by proofs and experiments across multiple algorithms and Amazon domains, but a single-author theoretical work without external replication.
+     - **Impact: 7/10** — reframes post-training algorithm design for generative recommendation around data structure rather than RL machinery.
+
+5. **HabitSim: Habit-Aware LLMs for User Simulation in Short-Video Recommendation (HabitSim)**
+   * Affiliation: University of Science and Technology of China / Renmin University of China / Kuaishou Technology — *(Zhipeng Yi, Ruizi Wang, Chen Xu, Chuyuan Wang, Xiaoshuang Chen, Kaiqiao Zhan, Yongqi Liu, Wenjie Wang)*
+   * Link: [arxiv.org/abs/2612.21573](https://arxiv.org/abs/2612.21573)
+   * Venue: arXiv preprint, cs.IR (submitted 13 Dec 2026; 24 pages)
+   * TL;DR: Grounded in habit-formation economics, HabitSim trains an LLM short-video user simulator with GRPO on session-level watch-time trajectories, modelling cross-session persistence that prior item-level simulators miss.
+   * Key techniques:
+     - Surrogate reward couples concave intra-session gratification with a session-level habit bonus driven by the user's accumulated habit stock
+     - Multi-task denoising module extracts a calibrated engagement target from noisy click and completion feedback
+     - Reliability-weighted hybrid reward interpolates population and personalised utility by per-user data support; SFT init then GRPO over session trajectories
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available.
+     - **Novelty: 8/10** — importing habit-stock theory into an LLM user simulator and optimising whole session-level watch-time trajectories with GRPO is a fresh framing.
+     - **Fairness: 0/10** — no fairness analysis; personalisation weighting is data-support driven, not equity driven.
+     - **Robustness: 7/10** — two real-world datasets and video-, session- and distribution-level metrics, but simulator fidelity is bounded by the logging process.
+     - **Impact: 6/10** — credible path to cheaper offline strategy evaluation with Kuaishou data, no venue stated.
+
+6. **Personalized Visual Representation Alignment for Generative Multimodal Recommendation (PerVRA)**
+   * Affiliation: Korea University / KAIST — *(Seonwoo Choi, Kibum Kim, Chanyoung Park, Donghyun Kim)*
+   * Link: [arxiv.org/abs/2612.21787](https://arxiv.org/abs/2612.21787)
+   * Venue: WACV 2027; arXiv preprint, cs.IR/cs.AI/cs.CV/cs.MM
+   * TL;DR: PerVRA fixes two VLM recommender blind spots — generic CLIP features that ignore personal taste and visual signals underused in later LLM layers — with two dedicated contrastive modules.
+   * Key techniques:
+     - Personalized Visual Representation Learning (PVRL) module learns user-specific visual features from interaction history via its own contrastive objective
+     - Personalized Multimodal Alignment (PMA) module explicitly aligns visual and text features so visual signals survive into later LLM layers
+     - Dual contrastive training evaluated on Amazon and H&M Fashion across diverse personalised tasks with ablations isolating each module
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available.
+     - **Novelty: 7/10** — separating personalised visual representation learning from multimodal alignment, each with its own contrastive objective, is a targeted architectural fix.
+     - **Fairness: 0/10** — not addressed.
+     - **Robustness: 7/10** — two real-world datasets, multiple personalised tasks and module ablations, but limited to fashion-style domains.
+     - **Impact: 6/10** — WACV 2027 paper addressing a real VLM-recommender failure mode.
+
+7. **Enhancing Transition Pattern Memorization and Generalization in Generative Recommendation (TMGRec)**
+   * Affiliation: South China University of Technology — *(Yuhao Ke, Hongsen Chen, Jingye Li, Xinbo Chen, Binquan Wu, Boyuan Li, Bin Deng, Xidi Cai, Shaowei Zhang, Qianli Ma)*
+   * Link: [arxiv.org/abs/2612.21865](https://arxiv.org/abs/2612.21865)
+   * Venue: arXiv preprint, cs.IR (submitted 12 Dec 2026)
+   * TL;DR: TMGRec balances SID autoregression's weak item distinctions against the dominance of unseen transitions by combining a global semantic-interest readout, SID-prefix local transitions and a plug-and-play collaborative retrieval memory bank.
+   * Key techniques:
+     - TMGRec-B encodes histories with textual soft tokens condensed into a global semantic interest via query-based aggregation and semantic contrastive learning
+     - The decoder models local collaborative transitions using recent items' SIDs as a conditional prefix, sharpening memorisation
+     - CRAG builds a retrievable memory bank of semantic interest, target item and predictions, fusing local/global retrieval by relevance, reliability and confidence
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 7/10** — anonymous 4open.science release (AllRec_TMGRec-8C06, 58 files) with LICENSE/NOTICE, pinned env.yml, data adapters and complete TMGRec-B and TMGRec/CRAG pipelines plus a detailed README; anonymous hosting and no bundled data temper reusability.
+     - **Novelty: 7/10** — explicitly separating generalisable global interest from local SID-prefix transitions and adding a confidence-gated collaborative memory bank is a substantive combination.
+     - **Fairness: 0/10** — no bias or exposure analysis.
+     - **Robustness: 8/10** — beats 26 baselines on four datasets by 26.4% relative N@10, with CRAG shown plug-and-play across models.
+     - **Impact: 7/10** — strong empirical result on a central memorisation-versus-generalisation tension, no venue stated.
+
+8. **FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search (FiGen)**
+   * Affiliation: Kuaishou Technology — *(Xiaohua Qi, Zan Li, Xiaoze Jiang, Jingwei Zhuo, Kaiqiao Zhan, Xuanping Li)*
+   * Link: [arxiv.org/abs/2612.22932](https://arxiv.org/abs/2612.22932)
+   * Venue: AAAI 2027; arXiv preprint, cs.IR (submitted 14 Dec 2026)
+   * TL;DR: FiGen recasts two-tower cross-side alignment as conditional generation, synthesising fine-grained candidate-level representations for late interaction and serving hundreds of millions of Kuaishou Search users daily.
+   * Key techniques:
+     - Bidirectional Q2V and V2Q generators synthesise candidate-level representations carrying Inter-Level semantics and Intra-Level variations
+     - Target-aware cross-attention aggregates the most informative generated semantics for late interaction without breaking two-tower serving efficiency
+     - Validated on public and industry benchmarks plus an online Kuaishou A/B; deployed at full scale
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available.
+     - **Novelty: 7/10** — generative alignment replacing discriminative averaged-representation matching for pre-ranking is a meaningful reframing.
+     - **Fairness: 0/10** — no fairness analysis.
+     - **Robustness: 8/10** — public and industry benchmarks, online A/B and a deployment serving hundreds of millions of daily active users.
+     - **Impact: 8/10** — AAAI 2027 with production deployment and reported user-satisfaction gains.
+
+9. **SAFIB: Spectral Adaptive Fusion with Information Bottleneck for Incomplete Multimodal Recommendation (SAFIB)**
+   * Affiliation: Anhui University — *(Lei Zhang, Sangqi Zhu, Jianxin Zhang, Yuanyuan Ge, Haipeng Yang, Fubo Sun, Hongke Zhao, Likang Wu)*
+   * Link: [arxiv.org/abs/2612.19560](https://arxiv.org/abs/2612.19560)
+   * Venue: AAAI 2027; arXiv preprint, cs.IR (submitted 12 Dec 2026)
+   * TL;DR: SAFIB treats missing modalities in the frequency domain, decomposing graph-enhanced multimodal representations into spectral bands and using an information bottleneck to suppress unstable or noisy components.
+   * Key techniques:
+     - Modality-wise spectral band decomposition where different frequency orders capture semantics at distinct granularities
+     - Spectral band masking with consistency regularisation reduces sensitivity to unstable frequency components
+     - Adaptive fusion with frequency-domain information bottleneck plus a cross-modal spectral alignment objective
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available.
+     - **Novelty: 7/10** — frequency-domain information bottleneck with band-level reliability modelling is a distinct take on incomplete-modality recommendation.
+     - **Fairness: 0/10** — not explicitly addressed.
+     - **Robustness: 8/10** — three datasets under both missing-modality and cold-start settings with band-masking and ablation evidence.
+     - **Impact: 6/10** — AAAI 2027 contribution to a practical robustness problem.
+
+10. **CRAFT: Correcting Credit Misattribution through Structure-Guided Reallocation for Feature Selection in Recommender Systems (CRAFT)**
+   * Affiliation: Beihang University — *(Huishi Luo, Suixin Zhang, Wei Chen, Yiqing Wu, Longrui Chen, Fuzhen Zhuang, Hao Geng)*
+   * Link: [arxiv.org/abs/2612.20940](https://arxiv.org/abs/2612.20940)
+   * Venue: AAAI 2027 (extended version); arXiv preprint, cs.IR
+   * TL;DR: CRAFT breaks score-only feature selection's early lock-in by learning a differentiable feature-dependency graph and reallocating counterfactual credit along its edges.
+   * Key techniques:
+     - Parameterises inter-feature dependencies differentiably and propagates representations over the learned graph, co-optimised with the recommendation objective
+     - Counterfactual interventions over feature sets estimate joint synergy and interference effects
+     - Hierarchical credit reallocation along dependency paths corrects early-score lock-in and structural redundancy
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 8/10** — [github.com/Chrissie-Law/CRAFT-Feature-Selection](https://github.com/Chrissie-Law/CRAFT-Feature-Selection): 60-file MIT repo with download/preprocess scripts, 20+ baseline selectors, graph layers, configs and a structured README with framework/results figures.
+     - **Novelty: 7/10** — differentiable dependency graph plus counterfactual joint-effect credit reallocation moves beyond independent scalar feature scores.
+     - **Fairness: 0/10** — not addressed; the learned graph is offered as interpretability, not a fairness audit.
+     - **Robustness: 8/10** — four public datasets across five backbones with consistent gains.
+     - **Impact: 7/10** — AAAI 2027 paper targeting a real large-scale industrial feature-selection bottleneck.
+
+11. **Evolving Structural Unfairness Diagnosis in Dynamic Recommendation Graphs via Counterfactual Learning (CLiF-DyG)**
+   * Affiliation: Nanjing University of Aeronautics and Astronautics — *(Yicong Li, Daheng Zhu, Cheng Chen, Kaize Shi, Shuaiqi Liu, Shuai Xu, Tianzi Zang)*
+   * Link: [arxiv.org/abs/2612.22090](https://arxiv.org/abs/2612.22090)
+   * Venue: arXiv preprint, cs.LG
+   * TL;DR: CLiF-DyG diagnoses how structural unfairness forms over time in dynamic recommendation graphs by contrasting factual and counterfactual structural trajectories and localising responsible edges.
+   * Key techniques:
+     - Constructs factual and minimally intervened counterfactual graph trajectories within a temporal horizon
+     - Compares prediction distributions via energy distance to extract temporal diagnostic signals and global disparity
+     - Learns local edge responsibility scores for targeted, sparsity- and smoothness-constrained structural intervention
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 5/10** — anonymous 4open.science release (CLiF-DyG, 11 files) with a method overview, temporal-split and ranking-eval utilities, tests and a settings entry point, but only "selected research utilities" rather than full model and intervention code.
+     - **Novelty: 7/10** — shifting fairness analysis from static snapshots to the temporal formation mechanism of disparity is a distinct diagnostic angle.
+     - **Fairness: 9/10** — fairness is the central contribution: explainable diagnosis plus responsibility-guided intervention that reduces disparity.
+     - **Robustness: 6/10** — three public datasets with competitive hit-based performance retained after intervention, but limited to graph-based synthetic-feature settings.
+     - **Impact: 6/10** — actionable fairness diagnostics for dynamic platforms; no venue stated.
+
+12. **Purpose-Aware Product Ranking via LLM-Annotated Aspect Ratings: A User-Centric Evaluation (AspectRank)**
+   * Affiliation: University of Duisburg-Essen / University of Twente — *(Kunal Kunal, Norbert Fuhr, Andrea Papenmeier)*
+   * Link: [arxiv.org/abs/2612.20691](https://arxiv.org/abs/2612.20691)
+   * Venue: arXiv preprint, cs.IR/cs.HC (submitted 12 Dec 2026; 8 pages)
+   * TL;DR: AspectRank derives purpose-aware product ratings from LLM-annotated reviews and shows, in a 50-person user study, nDCG@10 gains for Student and Professional shopping purposes over a Bayesian-average baseline.
+   * Key techniques:
+     - Annotates 50,949 reviews over 4,834 products into six user-purpose categories with an LLM, validated against 1,500 manual labels (LLM-human Cohen's kappa 0.58)
+     - Computes purpose-aware ratings by weighting review count, purpose-specific rating and overall product rating
+     - Interleaved user study (N=50) reporting significant Student (+0.058 nDCG@10) and Professional (+0.044) improvements
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code or dataset release linked.
+     - **Novelty: 6/10** — LLM purpose labelling of reviews into a ranking signal is a straightforward but sensible reuse of LLM annotations.
+     - **Fairness: 2/10** — user-centric treatment of diverse shopping purposes, but no group-fairness or exposure audit.
+     - **Robustness: 6/10** — manual validation and a controlled interleaved study, though one product category (laptops) and a modest sample.
+     - **Impact: 5/10** — preprint with a user-centred evaluation but limited scale and no deployment.
 
 ---
 
@@ -395,6 +593,7 @@ We only keep the last 10 days summary below, for the past records before these, 
 2. **Learning Semantic and Co-engagement Aware Embedding for Item-to-Item Recommendation (Co-engagement MLLM I2I)**
    * Affiliation: Meta Inc. — *(Jingbing Wang, Zihan Liu, Yan Yan, Hongwei Wang, Guangtao Wang, Xia Zhang, et al.)*
    * Link: [arxiv.org/abs/2612.10396](https://arxiv.org/abs/2612.10396)
+   * [Also published on 2026-12-15] — re-hit: 1
    * Venue: KDD 2027 Applied Data Science Track; arXiv preprint, cs.IR (submitted 9 Dec 2026)
    * TL;DR: MLLM item embeddings trained with co-engagement reasoning lift I2I retrieval watch time by 31.5% in a live Meta A/B test.
    * Key techniques:
@@ -520,6 +719,7 @@ We only keep the last 10 days summary below, for the past records before these, 
 1. **One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music (OneModel)**
    * Affiliation: NetEase Cloud Music / Zhengzhou University — *(Huiyun Liu, Zhongtian Hua, Cuirong Sun, Hanrui Wang, Zhongqian Xie)*
    * Link: [arxiv.org/abs/2612.16518](https://arxiv.org/abs/2612.16518)
+   * [Also published on 2026-12-15] — re-hit: 1
    * Venue: arXiv preprint, cs.IR (submitted 10 Dec 2026; announced 11 Dec 2026)
    * TL;DR: A self-hosted 4B generative model unifies keyword parsing and natural-language music search, with field-isolated GRPO optimizing expansion tokens against live retrieval without drifting core parsing.
    * Key techniques:
@@ -930,6 +1130,7 @@ We only keep the last 10 days summary below, for the past records before these, 
 3. **Learning Path Recommendation via Self-Corrective Discrete Diffusion with Pedagogically Aware Guidance (LPR-Diff)**
    * Affiliation: KAIST / MongooseAI / Omelet — *(Jiwon Jeong, Kyuil Sim, Hyeongyu Kang, Donghee Han, Jaewoo Lee, Taeyoung Yun, Mun Yong Yi, Jinkyoo Park)*
    * Link: [arxiv.org/abs/2612.10336](https://arxiv.org/abs/2612.10336)
+   * [Also published on 2026-12-15] — re-hit: 1
    * Venue: AAAI 2027; arXiv preprint, cs.IR (submitted 7 Dec 2026)
    * TL;DR: Discrete diffusion reframes learning-path recommendation as flexible-order sequence infilling so earlier pedagogical decisions can be revised.
    * Key techniques:
@@ -964,6 +1165,7 @@ We only keep the last 10 days summary below, for the past records before these, 
 5. **Diagnosing Cross-Domain Gains in LLM-Enhanced Sequential Recommendation (Cross-Domain Diagnosis)**
    * Affiliation: Xiamen University — *(Ruiying Liu, Dandan Chen, Jingyuan Liu)*
    * Link: [arxiv.org/abs/2612.09812](https://arxiv.org/abs/2612.09812)
+   * [Also published on 2026-12-15] — re-hit: 1
    * Venue: arXiv preprint, cs.IR (submitted 6 Dec 2026; announced 8 Dec 2026)
    * TL;DR: A control-heavy diagnostic shows most apparent cross-domain recommendation gains over an LLM-enhanced baseline survive only as point estimates, not identifiable preference transfer.
    * Key techniques:
@@ -1028,7 +1230,7 @@ We only keep the last 10 days summary below, for the past records before these, 
      - **Fairness: 3/10** — no fairness analysis; long-tail spenders are mentioned only as a distribution challenge
      - **Robustness: 8/10** — best overall accuracy/ranking balance on a public benchmark and two industrial datasets
      - **Impact: 7/10** — WSDM 2027 with Alibaba industrial validation and direct relevance to value-based recommendation
-   * [Also published on 2026-12-10] — re-hit: 1
+      * [Also published on 2026-12-10] [Also published on 2026-12-15] — re-hit: 2
 
 9. **TG-CLEA: A Triplet Graph Attention Network with Contrastive Learning for Next Basket Recommendation (TG-CLEA)**
    * Affiliation: University of Siegen / Amirkabir University of Technology / University of Amsterdam — *(Somayeh Zamani, Hamed Talebi, Mohammad Aliannejadi, Roman Obermaisser)*
@@ -1867,6 +2069,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 10/10 | Expressiveness Limits of Autoregressive Semantic ID Generation in Generative Recommendation (Latte) |
 | 10/10 | MiniOneRec: An Open-Source Framework for Scaling Generative Recommendation |
 | 10/10 | RecRM-Bench: Benchmarking Multidimensional Reward Modeling for Agentic Recommender Systems |
+| 9/10 | Latent Readouts for LLM-Based Recommendation (ReadRec) — University of Chinese Academy of Sciences, arXiv 2612.21451 — [github.com/LIZESHENG13/ReadRec](https://github.com/LIZESHENG13/ReadRec) |
 | 9/10 | Familiarity-Aware Score Adjustment for Recommendation: An Empirical Study Across Five Tasks (Familiarity-Aware) — Tsinghua University, arXiv 2612.07549 — [github.com/LiangChen-SJTU/familiarity-aware-recommendation](https://github.com/LiangChen-SJTU/familiarity-aware-recommendation) |
 | 9/10 | Lost in the Expansion: Anchor-Guided Tuning for Expansion-Robust LLM Reranking (AGLET) — UESTC / EdUHK / Western Sydney University / A*STAR, AAAI 2027, arXiv 2612.18476 — [github.com/BdLI-group/AGLET](https://github.com/BdLI-group/AGLET) |
 | 9/10 | SimTrace: Semantically Faithful Multimodal Clickstream Generation from Real User Trajectories (SimTrace) — Shopify / Columbia University, arXiv 2609.38397 — [github.com/agentic-foundation-modeling-research/SimTrace](https://github.com/agentic-foundation-modeling-research/SimTrace)
@@ -1894,6 +2097,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 9/10 | From Category to Venue: Progressive Category-Collaborative Semantics Aligned Generative POI Recommendation (AlignGPR) — University of Electronic Science and Technology of China, KDD 2027, arXiv 2611.41578 — [github.com/yxhuang-Jade/AlignGPR](https://github.com/yxhuang-Jade/AlignGPR)
 | 9/10 | Yuanbao-Reranker v1.5: Joint Pruning of FFN Width, Attention Heads, and Layer (Yuanbao-Reranker v1.5) — Yuanbao Search / Tencent, arXiv 2612.01429 — [github.com/Tencent/Tencent-Yuanbao-Reranker-v1.5](https://github.com/Tencent/Tencent-Yuanbao-Reranker-v1.5) |
 | 8.5/10 | Factorized Latent Reasoning for LLM-based Recommendation (FLR) |
+| 8/10 | CRAFT: Correcting Credit Misattribution through Structure-Guided Reallocation for Feature Selection in Recommender Systems (CRAFT) — Beihang University, AAAI 2027, arXiv 2612.20940 — [github.com/Chrissie-Law/CRAFT-Feature-Selection](https://github.com/Chrissie-Law/CRAFT-Feature-Selection) |
 | 8/10 | A Benchmark Suite for Online Learning of Non-Stationary User Preferences in Recommender Systems (NSPB Benchmark) — University of North Carolina at Charlotte, OARS @ RecSys 2026, arXiv 2612.10421 — [github.com/Ton-moy/nonstationary-user-preferences](https://github.com/Ton-moy/nonstationary-user-preferences) |
 | 8/10 | ADEPT: Adaptive Dual-Path Evolution with Per-User Tuning for Graph-Based Recommendation (ADEPT) — City University of Hong Kong / Jilin University / Southwest University / Sichuan University / USTC / CUHK-Shenzhen, AAAI 2027, arXiv 2612.09496 — [github.com/frank66884/ADEPT](https://github.com/frank66884/ADEPT)
 | 8/10 | AgentCR: Self-Improving Agentic Recommendation by Evolving Decision Competence (AgentCR) — Xiaohongshu Inc. / Renmin University of China, arXiv 2612.11277 — [github.com/llm-ml/AgentCR](https://github.com/llm-ml/AgentCR)
@@ -1962,6 +2166,8 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 8/10 | Codebook-Based Semantic IDs in Generative Recommendation: Enabling Interface, Emerging Bottleneck (Codebook-SID Survey) — AI Center / HSE University, RecSys 2026 PPF Track, arXiv 2611.40864 — [github.com/dalibra/sid-generative-recsys](https://github.com/dalibra/sid-generative-recsys)
 | 8/10 | Agent-R: Making More Evidence Matter in Agentic Multi-Path Recommendation (Agent-R) — Xiaohongshu / Renmin University of China, arXiv 2612.01134 — [github.com/llm-ml/Agent-R](https://github.com/llm-ml/Agent-R) |
 | 8/10 | Structure Diffusion Quantization: Learning Stable Coarse-to-Fine Semantic IDs for Generative Recommendation (SDQ) — East China Normal University / Ant Group, KDD 2027, arXiv 2612.01219 — [github.com/MTandHJ/SDQ](https://github.com/MTandHJ/SDQ) |
+| 7/10 | FacetRec: Composing Preference Facets for Sequential Recommendation (FacetRec) — University of Chinese Academy of Sciences / Xi'an Jiaotong-Liverpool University, arXiv 2612.19766 — [github.com/LIZESHENG13/FacetRec](https://github.com/LIZESHENG13/FacetRec) |
+| 7/10 | Enhancing Transition Pattern Memorization and Generalization in Generative Recommendation (TMGRec) — South China University of Technology, arXiv 2612.21865 — [anonymous.4open.science/AllRec_TMGRec](https://anonymous.4open.science/r/AllRec_TMGRec-8C06/) |
 | 7/10 | Base-Preserving Boundary Calibration for LLM-Enhanced Sequential Recommendation (BPBC) — The University of British Columbia / HKUST / HKU, AAAI 2027, arXiv 2612.08653 — [github.com/Jinfeng-Xu/BPBC](https://github.com/Jinfeng-Xu/BPBC)
 | 7/10 | COPE: Continual Personalization of LLMs under Sparse User Feedback via User Embeddings and Self-Evaluation (COPE) — USTC / Qwen Business Unit of Alibaba, arXiv 2609.26853 — [github.com/Quark-Medical/COPE](https://github.com/Quark-Medical/COPE) |
 | 7/10 | Learning Path Recommendation via Self-Corrective Discrete Diffusion with Pedagogically Aware Guidance (LPR-Diff) — KAIST / MongooseAI / Omelet, AAAI 2027, arXiv 2612.10336 — [github.com/HyeonGyu-Kang/LPR-Diff](https://github.com/HyeonGyu-Kang/LPR-Diff)
@@ -2139,6 +2345,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 6/10 | Whole-Pool Setwise Reranking with Long-Context Language Models (WP-Setwise / DualEnd) |
 | 6/10 | Measuring, Revealing and Mitigating Harmful Content Propagation in Recommender Systems (MitiHarm) — City University of Hong Kong, IEEE TPAMI, arXiv 2611.15160 — [github.com/Zhang-xiaokun/MitiHarm](https://github.com/Zhang-xiaokun/MitiHarm) |
 | 5.5/10 | PRISM: Purified Representation and Integrated Semantic Modeling for Generative Sequential Recommendation |
+| 5/10 | Evolving Structural Unfairness Diagnosis in Dynamic Recommendation Graphs via Counterfactual Learning (CLiF-DyG) — Nanjing University of Aeronautics and Astronautics, arXiv 2612.22090 — [anonymous.4open.science/CLiF-DyG](https://anonymous.4open.science/r/CLiF-DyG/) |
 | 5/10 | Adaptive Item-based Collaborative Structures via Noise Rescheduling in Diffusion for Generative Recommendation (ANR-DiffRec) |
 | 5/10 | Conversational Recommendation over Live E-Commerce Catalogues with Self-Refreshing Retrieval |
 | 5/10 | Decoupled Learning and Selection in Slate Recommendation for Privacy and Stability Under Noisy Scores (Decoupled Slate) — University of Bergen / City University of Macau, RecSys 2026, arXiv 2609.29453 — [github.com/mlgorithm/decoupled-slate-recommendation-recsys-2026](https://github.com/mlgorithm/decoupled-slate-recommendation-recsys-2026) |
@@ -2172,7 +2379,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 2/10 | Verifiable Reasoning for LLM-based Generative Recommendation (VRec) |
 | 1/10 | TSPORec: Token Selection via Preference Optimization for LLM-Based Sequential Recommendation (TSPORec) |
 
-**Count:** 307 papers as of December 14.
+**Count:** 312 papers as of December 15.
 
 ---
 
@@ -2570,6 +2777,8 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 - Lost in the Expansion: Anchor-Guided Tuning for Expansion-Robust LLM Reranking (AGLET) — UESTC / EdUHK / Western Sydney University / A*STAR, AAAI 2027, arXiv 2612.18476 (LoRA-GRPO against a frozen shallow-pool anchor penalizes evidence displacement in listwise reranking)
 - CHARMED: Coordinating Harnesses and Agentic Retrieval for Medication Recommendation (CHARMED) — UX Factory, Inc., arXiv 2612.17860 (GRPO post-training with fixed harness evidence lifts 1.7B agentic medication selector F1 from 0.4465 to 0.4931)
 
+- Lim-PO: Replacing Reinforcement Learning with Fine-Tuning for Generative Recommendation (Lim-PO) — Fudan University, arXiv 2612.19841 (theorem that SFT reproduces GRPO/RLOO effects in no-thinking generative recommenders at lower cost)
+- HabitSim: Habit-Aware LLMs for User Simulation in Short-Video Recommendation (HabitSim) — USTC / Renmin University of China / Kuaishou Technology, arXiv 2612.21573 (habit-stock surrogate reward optimized with GRPO over session-level watch-time trajectories)
 See [Full keyword index](docs/by_keyword.md) for all other categories.
 
 ---
