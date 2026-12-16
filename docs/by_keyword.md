@@ -214,6 +214,7 @@
 - TRACER: Token ReAssignment for Concept ERasure in Generative Recommendation (TRACER)
 - SURF: Subtractive Updates for Recommender Forgetting (SURF)
 - FUSE: From Discrete to Continuous Attribute Unlearning in Recommender Systems (FUSE) — Hangzhou Dianzi University / Zhejiang University, AAAI 2027, arXiv 2612.12929
+- Obliviate: Efficient Unlearning in Recommender Systems (Obliviate) — Sony Research India / Graphic Era University, ICML 2026, arXiv 2607.22665 (Low-Rank Unlearning Adapter plus Locality-Aware Calibration with ranking objectives)
 
 ### Contrastive Learning
 - GCIB: Graph Contrastive Information Bottleneck for Multi-Behavior Recommendation
@@ -353,6 +354,7 @@
 - DRAFT: Recursive Self-Improvement in Sequential Recommendation via Distribution-Aware Score Adjustment and Rademacher-Sampled Fidelity Testing (DRAFT) — Kumoh National Institute of Technology / University of Minnesota / Kongju National University, arXiv 2612.11029
 - EvoUSR: Self-Evolving Expert Teachers for Low-Resource User Simulation in Recommender Systems (EvoUSR) — HiThink Research / Beijing Jiaotong University, arXiv 2612.13269 (frozen-teacher rule evolution for 10,000 distilled user scenarios)
 - HabitSim: Habit-Aware LLMs for User Simulation in Short-Video Recommendation (HabitSim) — USTC / Renmin University of China / Kuaishou Technology, arXiv 2612.21573 (habit-formation user simulator with multi-task denoising of click/completion feedback)
+- Language Models as Semantic Augmenters for Sequential Recommenders (LaMAR) — Texas A&M University, LREC 2026, arXiv 2510.18046 (released augmented-signal bundles for semi-automatic training-data creation)
 
 ### Denoising
 - Adapting Knowledge Graphs for Behavior Denoising in Sequential Recommendation (AdaptedKG)
@@ -576,6 +578,8 @@
 - A Benchmark Suite for Online Learning of Non-Stationary User Preferences in Recommender Systems (NSPB Benchmark) — UNC Charlotte, RecSys 2026 OARS, arXiv 2612.10421 (preference-change detection metrics)
 - Netflix Observability defines bias-reduction, relativity and incrementality principles for stakeholder-centered evaluation — arXiv 2609.22747 (Evaluation / Benchmark)
 - Decoupled Slate validates certificate checks on OULAD and EdNet plus real-anchor tests on MovieLens-25M and Amazon Musical Instruments — arXiv 2609.29453 (Evaluation / Benchmark)
+- W3alpha: A News-to-Alpha Benchmark for Utility-Driven Web3 Recommendation and Trading Backtesting (W3alpha) — CoinMeta / UCAS / CityU HK, arXiv 2612.23017 (news rec ranking coupled to downstream trading utility via FinBERT sentiment backtesting)
+- A Framework for Skill Gap Detection and Training Recommendation Using LLMs and Reasoning (Skill Gap Training Rec) — Luxembourg Institute of Science and Technology, arXiv 2612.24647 (real-world corpus with manual annotation and HR expert assessment)
 
 ### Fairness
 - How to Train Your Recommender: Ensuring Long-term Fairness (How to Train Your Recommender) — Deakin University, arXiv 2612.16045 (temporal category-aware constraint on RL recommenders, both consumer and provider sides) [opensource]
@@ -960,6 +964,7 @@
 - ReadRec: Latent Readouts for LLM-Based Recommendation (ReadRec) — University of Chinese Academy of Sciences, arXiv 2612.21451 (learned tail readouts form latent states inside the title decoder) [opensource]
 - Lim-PO: Replacing Reinforcement Learning with Fine-Tuning for Generative Recommendation (Lim-PO) — Fudan University, arXiv 2612.19841 (SFT weights provably reproduce GRPO-family effects for no-thinking GR)
 - TMGRec: Enhancing Transition Pattern Memorization and Generalization in Generative Recommendation (TMGRec) — South China University of Technology, arXiv 2612.21865 (textual soft-token global interest + SID-prefix local transitions + collaborative RAG memory) [opensource]
+- What If Recommender Systems Were Circuits? (CiRe) — Politecnico di Bari / Sapienza / Edinburgh, arXiv 2612.22996 (nonnegative squared probabilistic circuit replaces the dot-product interaction head with maximum-likelihood training)
 
 ### Generative Retrieval / Ranking
 - One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music (OneModel) — arXiv 2612.16518 (4B generative query parsing plus retrieval-aligned expansion)
@@ -1500,6 +1505,8 @@
 - MaLaCo: Masked Latent Completion for Efficient Generative Recommendation (MaLaCo) — Walmart Global Tech, arXiv 2612.17464 (production-scale SID candidate generation with collision-free catalog extension)
 - CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP — Alibaba Group / AMAP, arXiv 2612.18101 (+2.94% PV_CTR in AMAP A/B, three months at full traffic)
 - FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search (FiGen) — Kuaishou Technology, AAAI 2027, arXiv 2612.22932 (deployed to hundreds of millions of Kuaishou Search DAU)
+- W3alpha: A News-to-Alpha Benchmark for Utility-Driven Web3 Recommendation and Trading Backtesting (W3alpha) — CoinMeta, arXiv 2612.23017 (732K-article industrial Web3 news platform with millisecond market alignment)
+- Cascade-Balanced Optimization: Learning to Interact with Rules for E-commerce Relevance Modeling (CBO) — Beihang University / Dewu, arXiv 2612.22992 (60K-pair industrial relevance benchmark, 85.83% accuracy)
 
 ### Inference
 - CompRank: Efficient LLM Reranking via Token-Level Compression and Decoding-Free Scoring (CompRank)
@@ -1979,6 +1986,9 @@
 - Lost in the Expansion: Anchor-Guided Tuning for Expansion-Robust LLM Reranking (AGLET) — UESTC / EdUHK / Western Sydney University / A*STAR, AAAI 2027, arXiv 2612.18476 (4B/7B listwise rerankers with frozen anchor) [opensource]
 - ReadRec: Latent Readouts for LLM-Based Recommendation (ReadRec) — University of Chinese Academy of Sciences, arXiv 2612.21451 (four readouts add 6,144 params to a 1.5B decoder, 2.65-2.68x IntuRec throughput)
 - AspectRank: Purpose-Aware Product Ranking via LLM-Annotated Aspect Ratings (AspectRank) — University of Duisburg-Essen / University of Twente, arXiv 2612.20691 (LLM labels six user-purpose categories over 50,949 reviews)
+- Cascade-Balanced Optimization: Learning to Interact with Rules for E-commerce Relevance Modeling (CBO) — Beihang University / Dewu, arXiv 2612.22992 (LLM selects domain relevance rules and reasons over staged decisions)
+- A Framework for Skill Gap Detection and Training Recommendation Using LLMs and Reasoning (Skill Gap Training Rec) — LIST / Université Côte d’Azur, arXiv 2612.24647 (LLM ESCO annotation plus graph disambiguation for training rec)
+- Language Models as Semantic Augmenters for Sequential Recommenders (LaMAR) — Texas A&M University, LREC 2026, arXiv 2510.18046 (few-shot LLM generates usage scenarios and item intents as sequence augmentation)
 
 ### Memory Augmentation
 - Hierarchical Conditional Transition Memory for Generative Recommendation (HCTM) — USTC / BUPT / Shanxi University, arXiv 2612.03251 (item-internal bigram memory + prefix-conditioned successor memory with gated residual fusion)
@@ -2132,6 +2142,8 @@
 - Code×KT: A Unified Framework for Programming Knowledge Tracing by Bridging Code Semantics and Collaborative Signals — Renmin University of China, WSDM 2027, arXiv 2612.18091 (token reweighting + Question-Aware RoPE with gradient analysis)
 - musicspace: Interactive Visualization of Music Recommendation Embedding Spaces — OTH Amberg-Weiden, arXiv 2612.18630 (interface-level intervention on recommender embedding spaces)
 - FacetRec: Composing Preference Facets for Sequential Recommendation (FacetRec) — UCAS / XJTLU, arXiv 2612.19766 (132-parameter facet readout cutting FLOPs 15.18%)
+- What If Recommender Systems Were Circuits? (CiRe) — arXiv 2612.22996 (plug-in circuit interaction head for tractable generative inference)
+- Obliviate: Efficient Unlearning in Recommender Systems (Obliviate) — Sony Research India / Graphic Era University, ICML 2026, arXiv 2607.22665 (low-rank unlearning adapter with Hessian proxy)
 
 ### MoE
 - Generative Large-Scale Pre-trained Models for Automated Ad Bidding Optimization
@@ -2534,6 +2546,7 @@
 - CHARMED: Coordinating Harnesses and Agentic Retrieval for Medication Recommendation (CHARMED) — UX Factory, Inc., arXiv 2612.17860 (GRPO lifts 1.7B selector F1 0.4465 -> 0.4931 with fixed evidence)
 - Lim-PO: Replacing Reinforcement Learning with Fine-Tuning for Generative Recommendation (Lim-PO) — Fudan University, arXiv 2612.19841 (theorem: SFT reproduces GRPO/RLOO in no-thinking GR at lower cost)
 - HabitSim: Habit-Aware LLMs for User Simulation in Short-Video Recommendation (HabitSim) — USTC / Renmin University of China / Kuaishou Technology, arXiv 2612.21573 (GRPO over session watch-time with habit-stock surrogate reward)
+- Cascade-Balanced Optimization: Learning to Interact with Rules for E-commerce Relevance Modeling (CBO) — Beihang University / Dewu, arXiv 2612.22992 (cascade-balanced GRPO over variable-depth rule-interaction trajectories)
 
 ### Retrieval / Representation
 - ARMED: Adaptive Retrieval-Augmented Medication Recommendation (ARMED) — UX Factory / KAIST, ICTAI 2026, arXiv 2610.16440
@@ -2611,6 +2624,7 @@
 - Learning Semantic and Co-engagement Aware Embedding for Item-to-Item Recommendation (Co-engagement MLLM I2I) — Meta, KDD 2027, arXiv 2612.10396 (semantic plus co-engagement item embeddings)
 - CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP — Alibaba Group / AMAP, arXiv 2612.18101 (shared encoder over notes, POIs and products with precomputed neighbor lists)
 - CHARMED: Coordinating Harnesses and Agentic Retrieval for Medication Recommendation (CHARMED) — UX Factory, Inc., arXiv 2612.17860 (deterministic harness and direct recovery for agentic EHR retrieval)
+- What If Recommender Systems Were Circuits? (CiRe) — Politecnico di Bari / Sapienza, arXiv 2612.22996 (tractable circuit distribution over user-item interactions enabling probabilistic queries)
 
 ### Scaling Laws
 - Farewell to Item IDs: Unlocking the Scaling Potential of Large Ranking Models via Semantic Tokens (TRM)
@@ -2992,6 +3006,7 @@
 - Code×KT: A Unified Framework for Programming Knowledge Tracing by Bridging Code Semantics and Collaborative Signals — Renmin University of China, WSDM 2027, arXiv 2612.18091 (Question-Aware Rotary Position Embedding injects collaborative signals)
 - Factorizing Sequences for Generative Recommendation (PAIR) — University of California, San Diego, arXiv 2612.17611 (first-token-only representation of older history items)
 - FacetRec: Composing Preference Facets for Sequential Recommendation (FacetRec) — University of Chinese Academy of Sciences / Xi'an Jiaotong-Liverpool University, arXiv 2612.19766 (competitive facet evidence allocation in final layer with log-sum-exp per-candidate composition)
+- Language Models as Semantic Augmenters for Sequential Recommenders (LaMAR) — Texas A&M University, LREC 2026, arXiv 2510.18046 (LLM-generated semantic signals injected into sequential backbones as data-centric enrichment)
 
 ### Survey
 - Rethinking Fairness in LLM-Based Recommender Systems: A Survey
