@@ -1,6 +1,7 @@
 # Papers by Keyword
 
 ### Agent / LLM Agent
+- GameHook: Hook First, Play Real — Kuaishou / USTC / NUS, arXiv 2612.23903 (hook-centric multi-agent framework coordinating narrative planning, hook refinement and audiovisual composition)
 - RECTHRY: Open-Ended Autonomous Model Research for Recommendation Systems (RECTHRY) — Google, NeurIPS 2026 AMLR, arXiv 2612.16576 (hypothesis-tier autonomous agent with batch-parallel trials and a lineage graph)
 - RecSys Factory: Bounding LLM Agent Autonomy to Decision Points in the Industrial Recommender Lifecycle (RecSys Factory) — Tencent, arXiv 2608.11241
 - PsyBer-Agent: A Psychology-Driven User Agent for Recommender Systems (PsyBer-Agent) — XJTLU / U Liverpool / Alibaba, arXiv 2610.13989
@@ -296,6 +297,7 @@
 - Diagnosing Cross-Domain Gains in LLM-Enhanced Sequential Recommendation — Xiamen University, arXiv 2612.09812
 
 ### CTR Prediction
+- CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions — Walmart Global Tech, arXiv 2612.25649 (comparable-value mapping plus causal value term for heterogeneous conversion ranking)
 - RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling (RoLGaL) — Meta, AdKDD@KDD 2026, arXiv 2612.15876 (diffusion-softened labels confined to an auxiliary head with frozen-checkpoint guardrail)
 - CUPA: Direct Uplift Learning with LLM Counterfactual Profiles for Advertiser Rebate Allocation (CUPA) — Jilin University / JD.COM, arXiv 2612.16098 (direct response-uplift decomposition with LLM counterfactual profiles and doubly robust residuals)
 - FineSID: Progressive Learning from Content to Relevance to Personalization for CTR Prediction (FineSID) — Alibaba, arXiv 2610.29138
@@ -479,6 +481,7 @@
 - G-W-L Cascade formalizes gradient-to-weight-to-loss divergence in billion-interaction recommenders — arXiv 2610.14394 (Distributed Training / Systems)
 
 ### Evaluation / Benchmark
+- Beyond the Top-K: Iterative Retrieval Refinement Lets a Weak Retriever Identify Products (IRR) — Harvard University et al., FrontierIR @ AAAI 2027, arXiv 2612.26040 (two benchmarks with break-even-coverage analysis and bundled data manifests) [opensource]
 - Beyond Asset Recurrence: Transition-Specific Evaluation for Signed Next-Basket Recommendation (Signed Next-Basket) — arXiv 2612.16568 (report all-target, continuation and switch recall with conditional direction accuracy)
 - Do Re-ranking Weights Selected on Interaction Logs Respect an Accuracy Budget? Evidence from KuaiRec (KuaiRec Re-ranking Audit) — University of Maine at Presque Isle, arXiv 2612.13864 (100 held-out splits show log-tuned MMR/calibration weights break a 2% NDCG@10 budget in 38% of checks)
 - The Recall Ceiling of LLM Recommendation Reranking (RecallCeiling) — University of Southern California, arXiv 2609.27953
@@ -967,6 +970,7 @@
 - What If Recommender Systems Were Circuits? (CiRe) — Politecnico di Bari / Sapienza / Edinburgh, arXiv 2612.22996 (nonnegative squared probabilistic circuit replaces the dot-product interaction head with maximum-likelihood training)
 
 ### Generative Retrieval / Ranking
+- GCR: Generative Contextual Ranking — Meta AI, arXiv 2612.25623 (autoregressive request-level slate construction conditioned on already-placed items)
 - One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music (OneModel) — arXiv 2612.16518 (4B generative query parsing plus retrieval-aligned expansion)
 - Generative Retrieval under Real-Time Supply Constraints in Local Commerce (RTP-LLM) — Tsinghua University, arXiv 2611.06323
 - Item Representations Matter: Bridging Hard Semantic IDs and Soft Prototype Mixtures for Generative Retrieval (CAP-Mix) — Meta Platforms, arXiv 2611.05799
@@ -1192,6 +1196,10 @@
 - Who Chooses How Preferences Are Aggregated? Auditing Aggregation-Rule Authority in LLM-Based Group Recommendation — Independent Researcher, arXiv 2608.23966
 
 ### Industrial
+- RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving — Tencent, arXiv 2612.26106 (full-traffic Weixin Video Ads pCVR, +2.16%/+3.12% GMV)
+- CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions — Walmart Global Tech, arXiv 2612.25649 (comparable-value MoE for mixed binary/count/dollar conversions, +0.48% 30-day revenue)
+- Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search — Apple, ECIR 2027 Industry Day, arXiv 2612.26242 (worldwide music-search personalization, +0.26% conversion)
+- GameHook: Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising — Kuaishou / USTC / NUS, arXiv 2612.23903 (generative hooks + authentic gameplay, online A/B at industrial scale)
 - From Stable Semantics to Fine-grained Signals: Hierarchical Semantic Residual Learning (HSRL) — Meta, arXiv 2612.15929 (coarse semantic anchor plus regularized residual tiers in ads retrieval and ranking)
 - RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling (RoLGaL) — Meta, arXiv 2612.15876 (deployed on 10+ production CVR models with zero inference overhead)
 - One Model, Two Query Worlds (OneModel) — NetEase Cloud Music, arXiv 2612.16518 (unified generative query understanding across two production search interfaces)
@@ -2028,6 +2036,7 @@
 - TMGRec: Enhancing Transition Pattern Memorization and Generalization in Generative Recommendation (TMGRec) — South China University of Technology, arXiv 2612.21865 (plug-and-play collaborative retrieval-augmented generation memory bank)
 
 ### Model / Architecture
+- RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving — Tencent, arXiv 2612.26106 (DASE/TASE encoders plus SeqDecoder with Seq Memory Tokens for dense-sequence co-scaling)
 - From Stable Semantics to Fine-grained Signals: Hierarchical Semantic Residual Learning (HSRL) — Meta, arXiv 2612.15929 (distilled proxy inside residual tiers prevents coarse-signal relearning)
 - Affective Music Recommendation: A Rollout-Based World Model for Offline Preference Optimization (AMRS)
 - Beyond Instance-Level Alignment and Uniformity: Semantic Factor Learning for Collaborative Filtering (SaFeAU)
@@ -2146,6 +2155,7 @@
 - Obliviate: Efficient Unlearning in Recommender Systems (Obliviate) — Sony Research India / Graphic Era University, ICML 2026, arXiv 2607.22665 (low-rank unlearning adapter with Hessian proxy)
 
 ### MoE
+- CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions — Walmart Global Tech, arXiv 2612.25649 (type-conditioned gate over a shared expert pool with dual value-coverage heads)
 - Generative Large-Scale Pre-trained Models for Automated Ad Bidding Optimization
 - DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation (DuoFormer) — Alibaba Group, arXiv 2611.35395 (fine-grained task-specific modeling over diverse user feedback)
 - L2Rec: Towards Dual-View Understanding of LLMs for Personalized Recommendation
@@ -2294,6 +2304,8 @@
 - CC-Gittins: Cost-Efficient Pareto Recommendation for LLM Agentic Workflows — Columbia University / Microsoft, arXiv 2610.26676 [opensource]
 
 ### Re-ranking
+- GCR: Generative Contextual Ranking — Meta AI, arXiv 2612.25623 (replaces independent pair scoring with contextual slate decoding, deployed on short-form video)
+- Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search — Apple, ECIR 2027 Industry Day, arXiv 2612.26242 (relevance gate blends a mean-pooled user embedding into the base ranker)
 - Let the Weak Judge: Annotation-Free Process Rewards for Multimodal E-commerce Relevance (WISE-GRPO) — arXiv 2612.16666 (evidence-grounded relevance judgements across four e-commerce benchmarks)
 - Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation (Shopee AR Re-ranking) — Shopee Pte. Ltd., arXiv 2612.04447 (mask-driven AR re-ranking preserving explicit scores with Off-Diagonal Transformer, fully deployed)
 - FARE: Deep Reinforcement Learning for Fair Exposure Constrained Uncertainty-Aware Financial Content Personalization (FARE) — JPMorganChase, arXiv 2609.31890
@@ -2452,6 +2464,7 @@
 - GAPMem distinguishes explicit dialogue preferences from implicit consolidated tendencies in agent memory — arXiv 2612.05422 (Reasoning)
 
 ### Reinforcement Learning
+- GameHook: Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising — Kuaishou / USTC / NUS, arXiv 2612.23903 (two-stage SFT + RL with a reward model trained on 14M user interaction records)
 - How to Train Your Recommender: Ensuring Long-term Fairness (How to Train Your Recommender) — arXiv 2612.16045 (fairness constraint in RL recommenders) [opensource]
 - Fill in the Blanks: Efficient Cloze-Based User Profiling (ClozeRec) — arXiv 2612.16498 (GRPO mask selection over cloze templates)
 - One Model, Two Query Worlds (OneModel) — arXiv 2612.16518 (field-isolated GRPO with retrieval and consumption reward)
@@ -2549,6 +2562,7 @@
 - Cascade-Balanced Optimization: Learning to Interact with Rules for E-commerce Relevance Modeling (CBO) — Beihang University / Dewu, arXiv 2612.22992 (cascade-balanced GRPO over variable-depth rule-interaction trajectories)
 
 ### Retrieval / Representation
+- Beyond the Top-K: Iterative Retrieval Refinement Lets a Weak Retriever Identify Products (IRR) — Harvard University et al., arXiv 2612.26040 (training-free VLM-guided coarse-to-fine retrieval refinement for product identification)
 - ARMED: Adaptive Retrieval-Augmented Medication Recommendation (ARMED) — UX Factory / KAIST, ICTAI 2026, arXiv 2610.16440
 - CompRank: Efficient LLM Reranking via Token-Level Compression and Decoding-Free Scoring (CompRank)
 - Tail-Aware Adaptive-k: Query-Adaptive Context Selection for Retrieval-Augmented Generation (TAA-k)

@@ -56,6 +56,7 @@ mindmap
         SimTrace -- Shopify / Columbia University
         Finding the Right Balance -- UQTR
         ReadRec -- University of Chinese Academy of Sciences
+        Beyond the Top-K -- Harvard University
       Efficient Decoding
         STATIC -- Google
       Diffusion Generation
@@ -70,7 +71,6 @@ mindmap
         FORGE SID -- Zhejiang U / Alibaba
       Feature Quality & Safety
         CRAFT -- Beihang University
-        LaMAR -- Texas A&M University
 
 ```
 
@@ -197,6 +197,110 @@ We only keep the last 10 days summary below, for the past records before these, 
      - **Fairness: 0/10** — no bias or exposure analysis.
      - **Robustness: 6/10** — multiple benchmark domains and semantic-novelty analysis; enrichment quality depends on the generating LLM.
      - **Impact: 5/10** — LREC 2026 publication with a reusable generated-signal resource, modest uptake in the generative-recommendation literature.
+
+*[Second pass at 23:05 HKT. All five `/list/<cat>/new` pages read "Showing new listings for Thursday, 17 December 2026" (cs.IR 17 new / 5 cross / 13 replacement), so the strict 24-hour window was live. Six strictly on-topic, genuinely new recommendation papers cleared the 5-paper floor with NO fallback / `date_list` (four primary new cs.IR listings, one cs.CV/cs.IR new listing and one cs.IR/cs.CV new listing), all verified absent from the 1,258-ID master dedup set (README + both docs indexes + monthly archives). WebSearch and the curated CTR-scaling pool corroborated the set; generic RAG, dense-retrieval, document/legal retrieval and scientific-agent work were excluded. **1 is open-source**: IRR / 2612.26040 (8/10, MIT-licensed 56-file `siqi-du77/irr-product-id` with three Python analysis scripts, Jupyter notebooks, bundled Amazon/RP2K data manifests, config and result tables — a reproduction/analysis package rather than the full VLM pipeline), so By Opensource goes 315 -> 316; the 30-leaf mindmap adds IRR under Representation / Frameworks & Benchmarks and drops the lowest-scored leaf LaMAR (6/10), with all three layers surviving (Decision 10 / Representation 17 / Feature 3). GameHook / 2612.23903 joins the README RL keyword section. No re-hits: the on-topic replacement submissions (ARAG / 2506.21931, Semantic-ID credit-assignment pair 2609.29973 & 2609.29983, NSGR / 2604.05314) were legacy items already archived in 2026_06/2026_09 and were skipped as already indexed. Housekeeping needs no archive move (cutoff Dec 7, README oldest Dec 7).]*
+
+7. **Generative Contextual Ranking: Request-Level Global Optimization of Recommendation Slates (GCR)**
+   * Affiliation: Meta AI, Menlo Park, USA — *(Lawrence Liu, Wenjie Hu, Renjie Jiang, Bin Kuang, Xuezhu Tian, Li Yu, Bin Ren, Maggie Wu, Songbin Liu, Peng Wu, Linna Du, Tianqi Lu, Ziliang Zhao, Xuhang He, Yuting Zhang, Rui Li, Qunshu Zhang, Ji Liu)*
+   * Link: [arxiv.org/abs/2612.25623](https://arxiv.org/abs/2612.25623)
+   * Venue: arXiv preprint, cs.IR/cs.LG (submitted 15 Dec 2026; announced 17 Dec 2026)
+   * TL;DR: GCR replaces independent user-item scoring with autoregressive, request-level construction of a recommendation slate, conditioning each pick on the user history and the items already placed.
+   * Key techniques:
+     - Autoregressive slate decoding selects an item given the history plus already-placed items, capturing topical redundancy, complementarity and position dependence
+     - Lightweight architectural change insertable at any ranking stage without a full-stack rewrite
+     - Serving optimizations (GPU rescoring and rule execution) recover roughly 10x of the autoregressive decoding throughput cost
+     - Evaluated on a large-scale short-form video platform and a public benchmark with offline gains and statistically significant online lifts
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available; no repository link in the paper.
+     - **Novelty: 7/10** — request-level autoregressive slate generation is a distinct departure from independent pair scoring, though slate reranking itself is a known paradigm.
+     - **Fairness: 0/10** — diversity/redundancy is motivated but no bias, exposure or demographic fairness analysis is performed.
+     - **Robustness: 7/10** — large-scale platform plus public benchmark and controlled compute-matched comparisons; comment-prediction quality regressed under candidate-reads-prefix in one analysis.
+     - **Impact: 8/10** — Meta AI deployment on a short-form video platform with significant online watch-time gains.
+
+8. **CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions (CaVE)**
+   * Affiliation: Walmart Global Tech, Sunnyvale, CA, USA — *(Keerthi Gopalakrishnan, Aysenur Inan, Abhinav Prakash, Yokila Arora, Sushant Kumar, Kannan Achan)*
+   * Link: [arxiv.org/abs/2612.25649](https://arxiv.org/abs/2612.25649)
+   * Venue: arXiv preprint, cs.IR (submitted 15 Dec 2026; announced 17 Dec 2026)
+   * TL;DR: CaVE formalizes heterogeneous entity ranking and maps unlike conversion labels (binary, counts, dollars) to a common expected-value scale so a shared MoE ranker can compare them fairly.
+   * Key techniques:
+     - Maps each raw label to a common conversion event with an externally estimated causal value term so per-type probabilities become comparable
+     - Type-conditioned gate routes a shared expert pool to prevent representation collapse across conversion types
+     - Two heads give a controllable value-coverage choice: CaVE-M keeps value out of training (vNDCG 0.762, can retarget without retraining) while CaVE-V folds value in (broader coverage 0.622) and is the deployed variant
+     - Large online A/B against a conversion-optimized production ranker lifted 30-day customer lifetime revenue by 0.48% and click-through per user by 16%
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available; no repository link in the paper.
+     - **Novelty: 7/10** — formalizing heterogeneous entity ranking with a comparable-value MoE and dual value-coverage heads is a substantive ranking contribution.
+     - **Fairness: 2/10** — the value-coverage trade-off prevents collapse onto a single conversion type, a mild exposure-type consideration, but no demographic or group fairness analysis.
+     - **Robustness: 7/10** — offline metrics plus a large online A/B with explicit value/coverage analysis; single promotional-slot setting, no cross-domain validation.
+     - **Impact: 8/10** — deployed at Walmart Global Tech with measurable revenue and CTR gains.
+
+9. **RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving (RecFormer)**
+   * Affiliation: Tencent Inc., Shenzhen, China — *(Tingyu Jiang, Yuan Le, Jianyang Zhai, Yang Feng, Xiongwen Yang, Chunwen Pan, Xin Xiong, Bin Hu, Kai Fu, Yunxing Xin, Chenhao Qiu, Tianxing Bu, Chengrui Zhang, Ling Chen, Zikai Xu, Zidong Gao, Chen Cai, Yufan Bai, Wei Wei, Xinyu Lv, Jianan Wang, Zexuan Cheng, Yuan Wang, Yue Liu, Xiangyu Zhang, Luxin Zhang, Anan Liu, Jiulong You, Jun Zhang, Lifeng Wang, Zhaoren Wu, Jie Jiang)*
+   * Link: [arxiv.org/abs/2612.26106](https://arxiv.org/abs/2612.26106)
+   * Venue: arXiv preprint, cs.IR (submitted 16 Dec 2026; announced 17 Dec 2026)
+   * TL;DR: RecFormer is a unified encoder-decoder backbone for dense-sequence co-scaling in industrial ranking, pairing domain-aware and target-aware sequence encoders with a SeqDecoder for heterogeneous feature interaction.
+   * Key techniques:
+     - Domain-Aware SeqEncoder (DASE) applies domain-specific attention per behavior domain without candidate conditioning for efficient encoding; Target-Aware SeqEncoder (TASE) updates compact Seq Memory Tokens with candidate feedback
+     - SeqDecoder reads encoded sequences and Seq Memory Tokens into non-sequential tokens; value-aware group-wise tokenizer and Auto-Split residual enhance cross-field interaction
+     - Co-designed serving stack with ragged operators, agentic kernel fusion, user-shared precomputation and mixed-precision inference; multi-channel distillation from an 11.5B teacher to a 3.5BA1.9B student
+     - Full-traffic deployment in Weixin Video Accounts Ads pCVR: RecFormer-1.1B gives +2.16% GMV over MixFormer-1.1B and scaling to 3.5BA1.9B adds another +3.12%
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available; no repository link in the paper.
+     - **Novelty: 6/10** — DASE/TASE with Seq Memory Tokens is an engineering-heavy extension of the unified feature-interaction-plus-sequence-modeling family rather than a new paradigm.
+     - **Fairness: 0/10** — no bias, exposure or demographic fairness analysis.
+     - **Robustness: 8/10** — public benchmarks, an industrial ads dataset, component ablations and two rounds of full-traffic online A/B.
+     - **Impact: 9/10** — full-traffic Weixin Video Accounts Ads deployment with cumulative GMV gains and a 32-author industrial team.
+
+10. **Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search — arXiv 2612.26242**
+   * Affiliation: Apple — *(Vishalaksh Aggarwal, Suriya Venkatesan, Jagan Varadarajan, Nick Tucey, Santosh Shankar)*
+   * Link: [arxiv.org/abs/2612.26242](https://arxiv.org/abs/2612.26242)
+   * Venue: ECIR 2027 Industry Day (LNCS, Springer); arXiv preprint, cs.IR (submitted 16 Dec 2026)
+   * TL;DR: A lightweight relevance-gated personalization layer for Apple Music search that blends a mean-pooled user embedding into the ranker while gating on relevance to avoid filter bubbles.
+   * Key techniques:
+     - User embedding is mean-pooled from item embeddings in the user history, requiring no separate user tower or additional training
+     - Relevance-gated score combines user features with the base ranker and prevents filter bubbles; personalization pairs a discovery signal (taste similarity) with play-count affinity
+     - Degrades gracefully when no history is available
+     - US storefront online A/B yields +0.26% overall conversion and +0.56% on affected sessions; now deployed worldwide
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available; no repository link in the paper.
+     - **Novelty: 5/10** — mean-pooled embeddings plus a relevance gate is a lightweight, solid engineering solution rather than a new recommendation method.
+     - **Fairness: 3/10** — explicitly designs the relevance gate to prevent filter bubbles, a diversity/exposure concern, but no formal fairness audit.
+     - **Robustness: 6/10** — graceful no-history degradation and a worldwide deployment, though reported effect sizes are small and limited to search.
+     - **Impact: 7/10** — ECIR 2027 Industry Day acceptance and worldwide deployment at Apple Music.
+
+11. **Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising (GameHook)**
+   * Affiliation: University of Science and Technology of China / Kuaishou Technology / National University of Singapore — *(Ruoxuan Xia, Yiyan Xu, Xinting Hu, Xiaoyou Zhou, Jiayi Lyu, Haodong Chen, Wei Jiang, Jiaming Zhang, Liu Zhaojie, Wenwu Ou, Wenjie Wang, Fuli Feng)*
+   * Link: [arxiv.org/abs/2612.23903](https://arxiv.org/abs/2612.23903)
+   * Venue: arXiv preprint, cs.CV/cs.IR (submitted 15 Dec 2026; announced 17 Dec 2026)
+   * TL;DR: GameHook combines personalized generative hooks with authentic gameplay footage through a multi-agent framework, using group-level preferences and RL to make game video ads engaging without hallucinating game visuals.
+   * Key techniques:
+     - Hybrid generation paradigm pairs personalized generative hooks with authentic gameplay to keep interest alignment without compromising gameplay fidelity
+     - Hook-centric multi-agent framework models group-level preferences and coordinates specialized agents for narrative planning, hook generation/refinement and audiovisual composition
+     - Two-stage optimization: supervised fine-tuning for hook planning plus reinforcement learning guided by a reward model trained on 14 million real-world user interaction records
+     - Real-world online A/B at industrial scale shows significant gains in advertising engagement and game participation
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available; only a project page is given and the paper states code/checkpoints/dataset release is planned.
+     - **Novelty: 7/10** — hybrid generative hooks over authentic gameplay with a hook-centric multi-agent RL pipeline is a distinct advertising-generation framework.
+     - **Fairness: 0/10** — no bias, exposure or demographic fairness analysis.
+     - **Robustness: 7/10** — real-world online A/B at industrial scale with a reward model trained on 14M interactions; single advertising domain.
+     - **Impact: 8/10** — deployed at Kuaishou scale with significant engagement and game-participation gains.
+
+12. **Beyond the Top-K: Iterative Retrieval Refinement Lets a Weak Retriever Identify Products (IRR)**
+   * Affiliation: Harvard University / Santa Clara University / Stanford University / Harvard Medical School / University of California, Los Angeles / Washington University in St. Louis — *(Siqi Du, Zhiyuan Peng, Yuwen Zhang, Wen Shi, Guanchu Wu, Bing Xue)*
+   * Link: [arxiv.org/abs/2612.26040](https://arxiv.org/abs/2612.26040)
+   * Venue: FrontierIR @ AAAI 2027; arXiv preprint, cs.IR/cs.CV (submitted 16 Dec 2026)
+   * TL;DR: IRR is a training-free loop in which a VLM's label decisions narrow the retrieval scope over a catalog hierarchy so a weak retriever can identify the exact product in a real-world photo.
+   * Key techniques:
+     - Training-free iterative refinement: each round retrieves within the current scope, the VLM chooses among retrieved labels, and the kept labels define the next scope until a product is picked
+     - Follows the catalog label hierarchy coarse-to-fine and keeps every option within a calibrated log-probability margin of the most likely one
+     - An 8B VLM with a CLIP retriever raises accuracy from 28.8% to 55.7% on Amazon customer photos and 40.1% to 50.7% on RP2K shelf images, beating single-pass top-15 coverage and a 32B selector
+     - Break-even-coverage analysis explains the recall gain, with ablations over list length, query expansion, retriever-chosen groups and selector size
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 8/10** — [github.com/siqi-du77/irr-product-id](https://github.com/siqi-du77/irr-product-id): MIT-licensed 56-file release with three Python analysis/reproduction scripts, Jupyter notebooks for all experiments and baselines, bundled data manifests/calibration for Amazon and RP2K, requirements and full result/statistical-test tables; the core VLM loop is expressed in notebooks rather than a packaged pipeline, limiting turnkey reuse.
+     - **Novelty: 6/10** — training-free VLM-guided coarse-to-fine retrieval refinement is a neat inference-time idea but adjacent to prior iterative/agentic product-search work.
+     - **Fairness: 0/10** — no bias, exposure or demographic fairness analysis.
+     - **Robustness: 8/10** — two datasets, multiple baselines, break-even-coverage analysis and statistical tests; accuracy still depends on the CLIP retriever and VLM calibration.
+     - **Impact: 5/10** — FrontierIR @ AAAI 2027 workshop; product identification is adjacent to recommendation rather than core generative rec.
 
 ---
 
@@ -1765,6 +1869,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 9/10 | From Category to Venue: Progressive Category-Collaborative Semantics Aligned Generative POI Recommendation (AlignGPR) — University of Electronic Science and Technology of China, KDD 2027, arXiv 2611.41578 — [github.com/yxhuang-Jade/AlignGPR](https://github.com/yxhuang-Jade/AlignGPR)
 | 9/10 | Yuanbao-Reranker v1.5: Joint Pruning of FFN Width, Attention Heads, and Layer (Yuanbao-Reranker v1.5) — Yuanbao Search / Tencent, arXiv 2612.01429 — [github.com/Tencent/Tencent-Yuanbao-Reranker-v1.5](https://github.com/Tencent/Tencent-Yuanbao-Reranker-v1.5) |
 | 8.5/10 | Factorized Latent Reasoning for LLM-based Recommendation (FLR) |
+| 8/10 | Beyond the Top-K: Iterative Retrieval Refinement Lets a Weak Retriever Identify Products (IRR) — Harvard University / Santa Clara University / Stanford University / Harvard Medical School / UCLA / Washington University in St. Louis, FrontierIR @ AAAI 2027, arXiv 2612.26040 — [github.com/siqi-du77/irr-product-id](https://github.com/siqi-du77/irr-product-id) |
 | 8/10 | W3alpha: A News-to-Alpha Benchmark for Utility-Driven Web3 Recommendation and Trading Backtesting (W3alpha) — CoinMeta / UCAS / CityU HK / UQ / OSU / NUS, arXiv 2612.23017 — [github.com/Decilix-Intelligence/web3-alpha](https://github.com/Decilix-Intelligence/web3-alpha) |
 | 8/10 | CRAFT: Correcting Credit Misattribution through Structure-Guided Reallocation for Feature Selection in Recommender Systems (CRAFT) — Beihang University, AAAI 2027, arXiv 2612.20940 — [github.com/Chrissie-Law/CRAFT-Feature-Selection](https://github.com/Chrissie-Law/CRAFT-Feature-Selection) |
 | 8/10 | A Benchmark Suite for Online Learning of Non-Stationary User Preferences in Recommender Systems (NSPB Benchmark) — University of North Carolina at Charlotte, OARS @ RecSys 2026, arXiv 2612.10421 — [github.com/Ton-moy/nonstationary-user-preferences](https://github.com/Ton-moy/nonstationary-user-preferences) |
@@ -2050,7 +2155,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 2/10 | Verifiable Reasoning for LLM-based Generative Recommendation (VRec) |
 | 1/10 | TSPORec: Token Selection via Preference Optimization for LLM-Based Sequential Recommendation (TSPORec) |
 
-**Count:** 315 papers as of December 17.
+**Count:** 316 papers as of December 17.
 
 ---
 
@@ -2242,6 +2347,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 - Factorizing Sequences for Generative Recommendation (PAIR) — University of California, San Diego, arXiv 2612.17611 (symmetric co-occurrence shapes SID prefixes, directed transition counts re-rank beam survivors)
 
 ### RL / Reinforcement Learning
+- GameHook: Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising (GameHook) — USTC / Kuaishou Technology / NUS, arXiv 2612.23903 (two-stage SFT + RL with a reward model trained on 14M real-world user interaction records)
 - How to Train Your Recommender: Ensuring Long-term Fairness (How to Train Your Recommender) — Deakin University, arXiv 2612.16045 (temporal category-aware fairness constraint inside RL-based recommenders) [opensource]
 - One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music (OneModel) — NetEase Cloud Music / Zhengzhou University, arXiv 2612.16518 (field-isolated GRPO masks updates to expansion tokens with a core-parsing drift guardrail)
 - Let the Weak Judge: Annotation-Free Process Rewards for Multimodal E-commerce Relevance (WISE-GRPO) — Shanghai Jiao Tong University / Xiaohongshu, arXiv 2612.16666 (weak-committee evidence-recoverability process reward with no step-level annotation)
