@@ -176,6 +176,7 @@
 - MaLaCo: Masked Latent Completion for Efficient Generative Recommendation (MaLaCo) — Walmart Global Tech, arXiv 2612.17464 (trie-constrained SID generation in a small head after one bidirectional history pass)
 - Factorizing Sequences for Generative Recommendation (PAIR) — University of California, San Diego, arXiv 2612.17611 (directed transition re-ranking of beam survivors; rare-target survival 2.8-6.2x RQ-VAE)
 - N-best Verifier for Semantic-ID Generative Retrieval (NBV) — Meta, arXiv 2612.27573 (verifier trained on the implemented N-best beam pool; beam decoder stays frozen)
+- Challenges and Solutions: Scaling LLM-Native Generative Retrieval to Large-scale In-Feed Recommendations — Meta, WSDM 2027, arXiv 2612.27628 (one rationale conditions the whole beam and collapses diversity; reasoning moved to foundation training)
 
 ### Cold-Start
 - Beyond Item IDs: Scaling Short-Form-Video Recommendation via Semantic-Native Long Sequence Modeling
@@ -211,6 +212,7 @@
 - URED: Recycling High-Scored Unexposed Candidates for Efficient Discovery in Taobao Feed Recommendation — Taobao & Tmall Group (Alibaba), arXiv 2611.05997 (discovery of new interests via reliably-predictable unexposed candidates)
 - Familiarity-Aware Score Adjustment for Recommendation (Familiarity-Aware) — Tsinghua University, arXiv 2612.07549 (explicit familiar/new candidate split with separate scorers)
 - A Description is Worth a Million Clicks (Description vs CF) — MPI-IS / Tübingen AI Center / University of Copenhagen / Cornell / ELLIS Tübingen, arXiv 2612.27582 (zero-shot description-only LLM matches million-interaction CF)
+- SlimFM: Slim Foundation Models for Latency-Critical Recommendation Serving — Technological University Dublin / FAST-NU, NeurIPS 2026 Workshop, arXiv 2611.11013 (online field-level LLM semantics for cold-start and long-tail CTR)
 
 ### Concept Unlearning
 - Neighborhood-Aware Unlearning for Generative Recommendation (NAU) — BIFOLD & TU Berlin / University of Amsterdam, arXiv 2610.27232
@@ -336,6 +338,8 @@
 - Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic (Moira) — Tencent Inc., arXiv 2612.00834
 - PALATE: Pretrained Autoregressive LATent Embeddings (PALATE) — DoorDash, GRAIL @ CIKM 2026, arXiv 2610.39090 (frozen generative user embedding as an ads-ranking feature)
 - LiveCast: Probabilistic Future-State Forecasting for Survival-Based Watch-Time Prediction (LiveCast) — Kuaishou Technology, arXiv 2612.11107 (future-state-conditioned exit hazards)
+- COTTI: Contrastive Training and Time-Aware Inference for Robust Industrial Recommendation under Promotional Drift — Alibaba Group / UCAS / Santa Clara University, arXiv 2611.22597 (cross-period contrastive alignment plus time-aware logit adjustment, +3.14% CVR online)
+- SlimFM: Slim Foundation Models for Latency-Critical Recommendation Serving — Technological University Dublin / FAST-NU, NeurIPS 2026 Workshop, arXiv 2611.11013 (pruned LLaMA3-8B with field-aware LoRA and semantic-guided CTR fusion)
 
 ### Data Generation / Synthetic Data
 - HAFAR: Hallucination-Aware Filtering and Augmentation Refinement for LLM-Augmented Recommender Systems (HAFAR) — HSE University, arXiv 2612.05834 (three-gate filter on user reliability, claim support and cross-seed stability for synthetic profiles)
@@ -422,6 +426,8 @@
 - musicspace: Interactive Visualization of Music Recommendation Embedding Spaces — OTH Amberg-Weiden, arXiv 2612.18630 (navigable embedding map exposes regions ranked feeds leave unseen)
 - FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation (FaithProfile-Bench) — PolyU / LightSpeed / CUHK-Shenzhen / UQ, KDD 2027, arXiv 2612.28814 (claim-level evidence audit of profile faithfulness)
 - Understanding Distribution Structure on Calibrated Recommendation Systems (Calibrated Distribution) — University of Klagenfurt / UFBA, arXiv 2612.27576 (15 labeling models trace preference-to-list group preservation)
+- Structure Before Scale? Formatting User Interaction Histories for LLM-based Generative Retrieval — Meta, WSDM 2027, arXiv 2612.27648 (UIH-serialization ablation at fixed model, SID and recipe)
+- Keep Defeating Defaults? Reproducibility and Progress in Recommender Systems — Politecnico di Milano / University of Klagenfurt, arXiv 2612.20728 (three-way reproduction of seven papers against tuned baselines)
 
 ### Diffusion
 - HydraLTV: Heterogeneous Behavior-Conditioned Diffusion for Lifetime Value Prediction in Ride-Hailing Platforms (HydraLTV) — HKUST(GZ) / University of Macau, AAAI 2027, arXiv 2612.16191 (hurdle-gated increment diffusion over multi-horizon LTV)
@@ -590,6 +596,7 @@
 - FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation (FaithProfile-Bench) — PolyU / LightSpeed / CUHK-Shenzhen / UQ, KDD 2027, arXiv 2612.28814 (1,021 profiles with claim-level annotations)
 - Understanding Distribution Structure on Calibrated Recommendation Systems (Calibrated Distribution) — University of Klagenfurt / UFBA, arXiv 2612.27576 (chance-corrected group-preservation diagnostics across a calibrated pipeline)
 - Consensus-Anchored Expansion for Noise-Resilient Re-ranking (AgreRank) — University of Delaware / Microsoft, SIGIR 2026, arXiv 2612.27849 (TREC DL 21/22 reranking with consensus anchors)
+- Keep Defeating Defaults? Reproducibility and Progress in Recommender Systems — Politecnico di Milano / University of Klagenfurt, arXiv 2612.20728 (relative-error plus significance criterion across original code, ports and repeated runs)
 
 ### Fairness
 - How to Train Your Recommender: Ensuring Long-term Fairness (How to Train Your Recommender) — Deakin University, arXiv 2612.16045 (temporal category-aware constraint on RL recommenders, both consumer and provider sides) [opensource]
@@ -1153,6 +1160,8 @@
 - FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search (FiGen) — Kuaishou Technology, AAAI 2027, arXiv 2612.22932 (bidirectional Q2V/V2Q generators with target-aware cross-attention)
 - Distinct Semantic IDs for Generative Retrieval via Collision Separation with Stage-Aware Quantized Residuals (DSCS/SAQR) — Amazon, arXiv 2612.27569 (+20% strict recall@10 from collision-free SIDs)
 - N-best Verifier for Semantic-ID Generative Retrieval (NBV) — Meta, arXiv 2612.27573 (serving-aligned post-training on the generator N-best pool)
+- Challenges and Solutions: Scaling LLM-Native Generative Retrieval to Large-scale In-Feed Recommendations — Meta, WSDM 2027, arXiv 2612.27628 (reasoning as foundation, recency token and rolling-window SID updates)
+- Structure Before Scale? Formatting User Interaction Histories for LLM-based Generative Retrieval — Meta, WSDM 2027, arXiv 2612.27648 (up to 69.6% exact Recall@400 gain from UIH formatting alone)
 
 ### Graph-based Recommendation
 - A Text-Attentive GCN for Scholarly Paper Recommendation on the AMiner Citation Network (Text-Attentive GCN) — BPIT, GGSIPU, arXiv 2612.13931 (citation/co-author GCN fused with TF-IDF text attention and cluster pseudo-labels)
@@ -1532,6 +1541,9 @@
 - STOP: Sparse Task-Orthogonal Projections for Controlled Sharing in Multi-Task Recommendation (STOP) — Walmart Global Tech, arXiv 2612.27439 (orthogonal shared/private subspaces with sparsemax gates)
 - From Relevance to Utility: Yuanbao Search for LLM Agents (Yuanbao Search) — Tencent / Wuhan University, arXiv 2612.29115 (rubric-aligned retrieval, ranking and selection in production)
 - SlimPer: Make Personalization Model Slim and Smart (SlimPer) — Meta Platforms, Inc., arXiv 2607.12281 v2 (deployed on Instagram Reels and Feed)
+- Challenges and Solutions: Scaling LLM-Native Generative Retrieval to Large-scale In-Feed Recommendations — Meta, WSDM 2027, arXiv 2612.27628 (production LLM-native SID retrieval on In-Feed Recommendations)
+- Structure Before Scale? Formatting User Interaction Histories for LLM-based Generative Retrieval — Meta, WSDM 2027, arXiv 2612.27648 (industrial feed-rec serialization study)
+- COTTI: Contrastive Training and Time-Aware Inference for Robust Industrial Recommendation under Promotional Drift — Alibaba Group / UCAS / Santa Clara University, arXiv 2611.22597 (Fliggy ten-day online A/B with latency accounting)
 
 ### Inference
 - CompRank: Efficient LLM Reranking via Token-Level Compression and Decoding-Free Scoring (CompRank)
@@ -1613,6 +1625,7 @@
 - MARS-MR: Multi-resolution Adaptive Routing for Sequential Recommendation (MARS-MR) — Duke University / Meta, arXiv 2610.07505
 - DSRec: Dual-Interest Sequential Product Recommendation With Multi-Granular SSM (DSRec) — Hong Kong University of Science and Technology, arXiv 2609.21548
 - MaLaCo: Masked Latent Completion for Efficient Generative Recommendation (MaLaCo) — Walmart Global Tech, arXiv 2612.17464 (13.097 -> 0.526 ms/query at beam 50, batch 20)
+- SlimFM: Slim Foundation Models for Latency-Critical Recommendation Serving — Technological University Dublin / FAST-NU, NeurIPS 2026 Workshop, arXiv 2611.11013 (44% structured pruning and field-level LoRA semantics with up to 3.4x lower latency)
 
 ### Infrastructure / Serving
 - FlashVector: Agent for Hierarchical Model Serving Stack Optimization (FlashVector) — Stanford University / Unity
@@ -2020,6 +2033,9 @@
 - Language Models as Semantic Augmenters for Sequential Recommenders (LaMAR) — Texas A&M University, LREC 2026, arXiv 2510.18046 (few-shot LLM generates usage scenarios and item intents as sequence augmentation)
 - FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation (FaithProfile-Bench) — PolyU / LightSpeed / CUHK-Shenzhen / UQ, KDD 2027, arXiv 2612.28814 (profile faithfulness for LLM recommenders)
 - A Description is Worth a Million Clicks (Description vs CF) — MPI-IS / Tübingen AI Center / University of Copenhagen / Cornell / ELLIS Tübingen, arXiv 2612.27582 (zero-shot LLM over item descriptions and past reviews)
+- Challenges and Solutions: Scaling LLM-Native Generative Retrieval to Large-scale In-Feed Recommendations — Meta, WSDM 2027, arXiv 2612.27628 (LLM-native SID recommender with reasoning as foundation)
+- Structure Before Scale? Formatting User Interaction Histories for LLM-based Generative Retrieval — Meta, WSDM 2027, arXiv 2612.27648 (UIH formatting for direct LLM fine-tuning)
+- SlimFM: Slim Foundation Models for Latency-Critical Recommendation Serving — Technological University Dublin / FAST-NU, NeurIPS 2026 Workshop, arXiv 2611.11013 (online LLM semantic embeddings for CTR backbones)
 
 ### Memory Augmentation
 - Hierarchical Conditional Transition Memory for Generative Recommendation (HCTM) — USTC / BUPT / Shanxi University, arXiv 2612.03251 (item-internal bigram memory + prefix-conditioned successor memory with gated residual fusion)
@@ -3069,6 +3085,8 @@
 - FI-ITEP: Intelligent Embedding Pruning for Large-Scale Recommendation Models (FI-ITEP) — Meta, arXiv 2611.25288
 - Semantic IDs Are Interfaces: Stability-Constrained Evolution for Continual Generative Recommendation (SCOPE) — UBC / HK PolyU / HKUST / HKU, KDD 2027, arXiv 2612.01572
 - A Benchmark Suite for Online Learning of Non-Stationary User Preferences in Recommender Systems (NSPB Benchmark) — UNC Charlotte, RecSys 2026 OARS, arXiv 2612.10421 (non-stationary preference tracking)
+- Challenges and Solutions: Scaling LLM-Native Generative Retrieval to Large-scale In-Feed Recommendations — Meta, WSDM 2027, arXiv 2612.27628 (recency token and rolling-window masked updates for a growing SID corpus)
+- COTTI: Contrastive Training and Time-Aware Inference for Robust Industrial Recommendation under Promotional Drift — Alibaba Group / UCAS / Santa Clara University, arXiv 2611.22597 (event-time logit alignment without updating predictor parameters)
 
 ### Training Systems / NPU Optimization
 - Not Only NTP: Extending Training Signal Coverage for Generative Recommendation (NONTP) — Meituan, arXiv 2607.12277

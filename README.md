@@ -92,6 +92,98 @@ We only keep the last 10 days summary below, for the past records before these, 
 
 ---
 
+### Papers December 19
+
+*Saturday, December 19, 2026. At 23:05 HKT all five `/list/<cat>/new` pages still read "Showing new listings for Friday, 18 December 2026" — arXiv does not announce on weekends, and Friday's listing was already indexed by the 18 Dec run — so the strict 24-hour window was empty / already covered and the authoritative fallback chain was applied. `date_list` = [2026-12-16, 2026-12-19]: Dec 16 had no standalone `### Papers December 16` section (its announcements were folded into the 17 Dec 00:00 run), and Dec 19 had no announcement. Searching those dates surfaced two genuinely new Meta WSDM 2027 cs.LG papers; step 2 (from the 2nd date-section title, `### Papers December 17`, to today) returned only already-indexed papers; step 3 (last three months, 19 Sep - 19 Dec 2026) added three more via a 22-phrase Atom pool (14 completed before rate limiting), monthly `/list/<cat>/YYYY-MM?show=2000` pages and WebSearch. Five strictly on-topic, genuinely-new recommendation papers cleared the 5-paper floor; all were absent from the 1,269-ID master dedup set (README + docs indexes + monthly archives). Generic RAG, dense-retrieval, agent-memory and non-recommendation ranking work were excluded. **None are open-source**: no code in the abstract, PDF or GitHub search, so By Opensource stays at 320, the mindmap is untouched, and README By Keyword gains one beam-search bullet only. Housekeeping archives `### Papers December 8`, leaving Dec 9 - Dec 18 date sections in reverse chronological order.*
+
+1. **Challenges and Solutions: Scaling LLM-Native Generative Retrieval to Large-scale In-Feed Recommendations**
+   * Affiliation: Meta — *(Wenhan Gao, Sourabh Kulkarni, Shubhanshu Mishra, et al.)*
+   * Link: [arxiv.org/abs/2612.27628](https://arxiv.org/abs/2612.27628)
+   * Venue: WSDM 2027, Hong Kong, 2-page industry paper (submitted 16 Dec 2026)
+   * TL;DR: Meta reports the three production failure modes of LLM-native SID generative retrieval on In-Feed Recommendations and the fixes that keep reasoning, freshness and new items from collapsing retrieval.
+   * Key techniques:
+     - Reasoning data is used as a recommendation foundation rather than emitted at inference, because one rationale conditions the entire beam and collapses diversity on diffuse interests
+     - A recency token conditions SID generation to counter the temporal bias of serving from logged sequences toward old items for returning users with older histories
+     - Rolling-window masked sequence updates incrementally train the model as new SIDs arrive, avoiding a fixed-corpus bias toward SIDs seen in training
+     - Items and users are tokenized as SIDs, grounded in language, then the recommender itself is learned with the LLM backbone able to emit rationales before recommended SIDs
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available (no repository in abstract, PDF or GitHub search)
+     - **Novelty: 8/10** — first concrete account of reasoning-beam collapse, temporal serving bias and evolving SID corpora as a single production problem
+     - **Fairness: 4/10** — tackles diversity collapse and recency bias, but reports no group-fairness audit
+     - **Robustness: 8/10** — each failure mode has a named mitigation grounded in deployed In-Feed behavior, though the evidence is internal industrial data
+     - **Impact: 9/10** — WSDM 2027 industry paper from Meta on production LLM-native retrieval at feed scale
+
+2. **Structure Before Scale? Exploratory Evidence on Formatting User Interaction Histories for LLM-based Generative Retrieval**
+   * Affiliation: Meta — *(Shubhanshu Mishra, Sourabh Kulkarni, Wenhan Gao, et al.)*
+   * Link: [arxiv.org/abs/2612.27648](https://arxiv.org/abs/2612.27648)
+   * Venue: WSDM 2027, Hong Kong (submitted 16 Dec 2026)
+   * TL;DR: Holding model, semantic IDs and training recipe fixed, changing only how user interaction histories are serialized lifts exact Recall@400 by up to 69.6% on photo and 32.7% on video posts.
+   * Key techniques:
+     - Ablates UIH serialization for LLM fine-tuning directly on user interaction histories without a separate SID-grounding stage
+     - Recency tokens and explicit media-type tags are the largest single-format gains; tagging every action gives the best semantic recall at slightly lower exact video recall
+     - Removing apparently weak events hurts, while longer or broader histories add little, supporting a structure-before-scale hypothesis
+     - In a matched comparison, supervising only new interactions further improves exact Recall@400 by 34.3%
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available (no repository in abstract, PDF or GitHub search)
+     - **Novelty: 7/10** — reframes UIH serialization as a first-class design variable rather than incidental preprocessing
+     - **Fairness: 3/10** — no bias or group-fairness analysis; media-type and action tagging are structural, not fairness-oriented
+     - **Robustness: 7/10** — tightly controlled fixed-model comparison with five takeaways, but exploratory and tied to one feed Recommendation setting
+     - **Impact: 8/10** — WSDM 2027, with large recall gains achievable without scaling model or data
+
+3. **Keep Defeating Defaults? An Update to a Worrying Analysis of Reproducibility and Progress in Recommender Systems**
+   * Affiliation: Politecnico di Milano / University of Klagenfurt — *(Michael Benigni, Andrea Pisani, Matteo D'Agostino, et al.)*
+   * Link: [arxiv.org/abs/2612.20728](https://arxiv.org/abs/2612.20728)
+   * Venue: arXiv preprint, cs.IR (submitted 13 Dec 2026; manuscript submitted to ACM)
+   * TL;DR: A five-year follow-up reproduces seven premier-venue recommender papers and finds that almost all reported gains vanish against properly tuned baselines.
+   * Key techniques:
+     - Three-way comparison of published measurements, results from original author code, and repeated runs of validated ported implementations
+     - Reproducibility criterion combines relative error across repeated runs with statistical significance testing
+     - Only one of seven analyzed methods reliably beat properly tuned literature baselines, and even that one failed in some settings
+     - Traces failure causes across experimental design, research reporting and peer review
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available (no repository in abstract, PDF or GitHub search)
+     - **Novelty: 7/10** — extends 2019 reproducibility audit with ported implementations and a relative-error plus significance criterion
+     - **Fairness: 6/10** — methodological fairness to baseline methods is central; no demographic fairness analysis
+     - **Robustness: 9/10** — original code, ported code and repeated runs across seven papers with explicit statistical tests
+     - **Impact: 8/10** — directly challenges state-of-the-art claims in recommender-systems research and peer review
+
+4. **COTTI: Contrastive Training and Time-Aware Inference for Robust Industrial Recommendation under Promotional Drift**
+   * Affiliation: Alibaba Group / University of Chinese Academy of Sciences / Santa Clara University — *(Maolei Huang, Jing Tian, Dexuan Duan, et al.)*
+   * Link: [arxiv.org/abs/2611.22597](https://arxiv.org/abs/2611.22597)
+   * Venue: arXiv preprint, cs.AI (submitted 17 Nov 2026)
+   * TL;DR: COTTI separates historical representation learning from event-time score adjustment, delivering +3.14% conversion rate and +2.68% revenue per mille in a ten-day Fliggy online experiment.
+   * Key techniques:
+     - Cross-Period Contrastive Alignment regularizes paired histories of the same user with adaptive consistency weights
+     - Active Re-weighting limits the influence of promotional examples using historical-interest distance
+     - Adaptive Boundary Alignment adjusts logits with stochastic prediction variability and a temporal event kernel while keeping predictor parameters fixed
+     - Theoretical analysis bounds ABA-induced probability and ranking changes; serving costs 38.9 ms p99 at 14,700 requests/s, with +2.2 ms from ABA
+     - Cross-category analysis exposes a trade-off: better discrimination alongside lower paid-item recall for novel categories
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available (no repository in abstract, PDF or GitHub search)
+     - **Novelty: 7/10** — cleanly decouples drift-robust logit adjustment from representation training with provable ranking bounds
+     - **Fairness: 4/10** — reports cross-category recall regressions, but no group-fairness evaluation
+     - **Robustness: 8/10** — promotional drift, weighted-objective analysis, offline and ten-day online tests with latency accounting
+     - **Impact: 8/10** — deployed industrial framework at Alibaba Fliggy with measurable conversion and revenue gains
+
+5. **Slim Foundation Models for Latency-Critical Recommendation Serving (SlimFM)**
+   * Affiliation: Technological University Dublin / National University of Computer and Emerging Sciences (FAST-NU) — *(Danyal Aftab, Anas Zafar, Assadig Abakr, Steven Davy)*
+   * Link: [arxiv.org/abs/2611.11013](https://arxiv.org/abs/2611.11013)
+   * Venue: NeurIPS 2026 Workshop on Long-Context Foundation Models (submitted 7 Nov 2026)
+   * TL;DR: SlimFM prunes LLaMA3-8B by 44% and serves field-level LLM semantics online for CTR prediction, keeping over 99% accuracy while cutting latency by up to 3.4x.
+   * Key techniques:
+     - Dependency-aware structured pruning compresses LLaMA3-8B to a 4.5B-parameter backbone
+     - LoRA-based field-aware fine-tuning produces discriminative field-level semantic embeddings from lightweight textual prompts
+     - A semantic-guided fusion module injects those embeddings into the feature interactions of a conventional CTR model
+     - Evaluated on four datasets and six CTR backbones against existing LLM-enhanced baselines that only cache LLM outputs offline
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available (no repository in abstract, PDF or GitHub search)
+     - **Novelty: 7/10** — moves LLM semantics from offline caching into online CTR serving via pruning, field-aware LoRA and fusion
+     - **Fairness: 3/10** — cold-start and long-tail motivation only; no explicit fairness or bias evaluation
+     - **Robustness: 7/10** — four datasets and six CTR backbones with an accuracy-retention check
+     - **Impact: 6/10** — NeurIPS 2026 workshop with a practical 3.4x latency reduction for LLM-enhanced ranking
+
+---
+
 ### Papers December 18
 
 *Friday, December 18, 2026. At 23:05 HKT all five `/list/<cat>/new` pages read "Showing new listings for Friday, 18 December 2026" (cs.IR 29 new / 13 cross / 13 replacement; cs.AI 129/197/154, cs.LG 157/138/185, cs.CL 89/53/50, cs.MM 1/9/3; 916 unique IDs across the five categories), so the strict 24-hour window was live and on-topic. Eleven genuinely new, strictly on-topic recommendation papers cleared the 5-paper floor with NO fallback / `date_list`; all were verified absent from the 1,334-ID master dedup set (README + both docs indexes + every monthly archive). WebSearch corroborated the gen-rec set; generic RAG, dense-retrieval, agent-memory and non-recommendation ranking work were excluded. **4 are open-source**: FaithProfile-Bench / 2612.28814 (9/10, 29-file KDD 2027 benchmark with 1,021 claim-annotated profiles, 20 Python baselines and a data card, no LICENSE, pushed today), AgreRank / 2612.27849 (8/10, 124-file SIGIR 2026 extension with 53 Python sources, TREC data and analysis scripts, no LICENSE), MemOPSD / 2612.28748 (8/10, Apache-2.0 82-file implementation with 62 Python sources, per-dataset configs and four GR backbones) and the calibrated-recommendation study / 2612.27576 (7/10, 341-file companion repo with 78 Python sources, 226 result/config files and docs), so By Opensource goes 316 -> 320. The 30-leaf mindmap adds FaithProfile-Bench, AgreRank, MemOPSD and Calibrated Distribution and drops the four lowest-scored leaves (CiRe 7/10, CRAFT / Beyond the Top-K / W3alpha all 8/10), with all three layers surviving (Decision 11 / Representation 16 / Feature 4). N-best Verifier / 2612.27573 joins the README Beam Search keyword section. One replacement submission — Text-Attentive GCN / 2612.13931 — got a `[Also published on 2026-12-18]` side note with `re-hit: 1` instead of a duplicate; on-topic replacements already archived (2511.03155, 2610.13989) were skipped. Housekeeping archives `### Papers December 7`, leaving Dec 8 - Dec 18 date sections in reverse chronological order.*
@@ -1496,185 +1588,6 @@ We only keep the last 10 days summary below, for the past records before these, 
 
 ---
 
-### Papers December 8
-
-*Tuesday, December 8, 2026. At 23:05 HKT all five `/list/<cat>/new` pages read “Showing new listings for Tuesday, 8 December 2026” (cs.IR 31 new / 17 cross / 34 replacement; 1,758 unique IDs across cs.IR/AI/LG/CL/MM), so the strict 24-hour window was live and strongly on-topic. Ten strictly on-topic, genuinely new papers surfaced — above the 5-paper floor, so no fallback / `date_list` was needed — all verified absent from the 1,179-ID master dedup set (README + docs indexes + monthly archives). WebSearch corroborated the day's set; generic RAG, dense retrieval, agent memory and non-recommendation ranking work were excluded. **4 are open-source**: AgentCR / 2612.11277 (8/10, 105-file Xiaohongshu release with 63 Python modules and 13 data artifacts, no LICENSE), ADEPT / 2612.09496 (8/10, 39-file MIT AAAI 2027 implementation), BPBC / 2612.08653 and LPR-Diff / 2612.10336 (both 7/10, AAAI 2027 code-and-data releases without LICENSE), so By Opensource goes 294 -> 298; the 30-leaf mindmap adds all four and drops the four tied-lowest 8/10 leaves (Codebook-SID Survey, SDQ, TrieRec, LeadRec), with all three layers surviving (Decision 12 / Representation 12 / Feature 6). DRAFT / 2612.11029 advertises a repo that returns 404 and scores 0/10. Four replacement submissions — R2-SFT / 2611.36031, IntReg / 2612.03208, Shopee AR Re-ranking / 2612.04447 and LeadRec / 2612.07840 — got `[Also published on 2026-12-08] — re-hit: 1` side notes instead of duplicates. Housekeeping archives `### Papers November 27`, leaving Nov 28 - Dec 8 date sections in reverse chronological order.*
-
-1. **PAT: Popularity-Aware Tokenization for Generative Recommendation (PAT)**
-   * Affiliation: Zhejiang University — *(Yue Pan, Weiqin Yang, Bohao Wang, Xinyu Wang, Jing Cao, Jiawei Chen)*
-   * Link: [arxiv.org/abs/2612.08742](https://arxiv.org/abs/2612.08742)
-   * Venue: arXiv preprint, cs.IR (submitted 5 Dec 2026; announced 8 Dec 2026)
-   * TL;DR: A differentiable popularity-weighted token entropy regularizer fixes generative recommendation popularity bias at the upstream tokenizer, with no inference overhead.
-   * Key techniques:
-     - Root-cause analysis: frequency-agnostic RQ-VAE maps popular items into a narrow subset of semantic tokens whose dominance is amplified by autoregressive generation
-     - EMA tracker with a corpus half-life schedule estimates global token popularity without dataset-wide scans
-     - Differentiable soft assignments over K nearest codebook entries replace non-differentiable hard quantization inside the regularizer
-     - Regularizer is jointly optimized with semantic reconstruction and is backbone-agnostic; three Amazon benchmarks, two GR backbones
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code available (no repo in abstract, PDF, GitHub search or author pages)
-     - **Novelty: 8/10** — moves debiasing upstream to the tokenizer and supplies a differentiable entropy surrogate where prior work used post-hoc penalties or heuristic token-tree splits
-     - **Fairness: 9/10** — exposure fairness is the central objective: quantified head/tail concentration and +13.03% long-tail exposure reported in the accompanying analysis
-     - **Robustness: 7/10** — three public Amazon datasets and two representative backbones, but no industrial deployment or cross-domain stress test
-     - **Impact: 8/10** — backbone-agnostic and inference-free fix for a well-documented failure mode of TIGER-style generative recommenders
-
-2. **Lorentz Prefix Entailment Cones for Hyperbolic Generative Product Retrieval (LoreGR)**
-   * Affiliation: University of Science and Technology of China / Meituan — *(Gaoming Zhang, Angqing Jiang, Liyuan Kong, Jianchun Song, Yuan Zhan, Wei Lin, Defu Lian)*
-   * Link: [arxiv.org/abs/2612.09884](https://arxiv.org/abs/2612.09884)
-   * Venue: AAAI 2027 Main Technical Track; arXiv preprint, cs.IR (submitted 6 Dec 2026)
-   * TL;DR: Hyperbolic semantic IDs and geometry-calibrated prefix logits make trie-constrained beam expansion hierarchy-aware in generative product retrieval.
-   * Key techniques:
-     - Lorentz residual quantizer replaces Euclidean code assignment, with smooth tangent projection for a stable exponential map
-     - Soft-assignment usage regularizer balances codebook utilization and limits long-tail SID collisions
-     - Prefix nodes parameterized as depth-aware radial bands with transitive hyperbolic entailment cones and a pairwise structural loss
-     - Decoder hidden states are aligned with geodesic prefix paths in the tangent space to calibrate next-token logits before beam expansion
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code available (abstract, PDF and GitHub search contain no implementation)
-     - **Novelty: 9/10** — first integration of Lorentzian entailment cones into both SID construction and constrained decoding for generative retrieval
-     - **Fairness: 3/10** — codebook-balancing regularizer reduces long-tail collisions, but no explicit fairness or exposure metric is audited
-     - **Robustness: 7/10** — three public datasets plus one proprietary industrial dataset; no published ablation on catalog drift or beam-width sensitivity
-     - **Impact: 8/10** — AAAI 2027 main track and a directly deployable calibration signal for beam-search generative retrieval
-
-3. **Learning Path Recommendation via Self-Corrective Discrete Diffusion with Pedagogically Aware Guidance (LPR-Diff)**
-   * Affiliation: KAIST / MongooseAI / Omelet — *(Jiwon Jeong, Kyuil Sim, Hyeongyu Kang, Donghee Han, Jaewoo Lee, Taeyoung Yun, Mun Yong Yi, Jinkyoo Park)*
-   * Link: [arxiv.org/abs/2612.10336](https://arxiv.org/abs/2612.10336)
-   * [Also published on 2026-12-15] — re-hit: 1
-   * Venue: AAAI 2027; arXiv preprint, cs.IR (submitted 7 Dec 2026)
-   * TL;DR: Discrete diffusion reframes learning-path recommendation as flexible-order sequence infilling so earlier pedagogical decisions can be revised.
-   * Key techniques:
-     - Self-correcting discrete diffusion replaces fixed left-to-right autoregressive path construction
-     - Pedagogical structure-aware training injects concept similarity and prerequisite relations between learning items
-     - Guidance sampling steers infilling toward concepts that improve mastery of target goals while matching current learner mastery
-     - Two educational benchmarks; 34-file official implementation pushed 5 Dec 2026
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 7/10** — github.com/HyeonGyu-Kang/LPR-Diff: 34 files / 23 Python modules with README and three dataset artifacts, pushed 5 Dec 2026; no LICENSE and raw data must be prepared externally
-     - **Novelty: 8/10** — sequence-infilling formulation with revision of earlier positions is a real departure from autoregressive learning-path generation
-     - **Fairness: 3/10** — personalizes to learner mastery but reports no demographic or provider-fairness analysis
-     - **Robustness: 6/10** — two educational datasets with consistent wins, but limited domain and backbone coverage
-     - **Impact: 7/10** — AAAI 2027 and a clean diffusion alternative for sequential educational recommendation
-
-4. **Base-Preserving Boundary Calibration for LLM-Enhanced Sequential Recommendation (BPBC)**
-   * Affiliation: The University of British Columbia / Hong Kong Polytechnic University / HKUST / University of Luxembourg / Universiti Malaya / The University of Hong Kong — *(Jinfeng Xu, Zheyu Chen, Ziyue Peng, Zheng Lin, Jing Yang, Zhengru Fang, Shuo Yang, Jinze Li, Wenhao Yuan, Jian Chen, Victor Leung)*
-   * Link: [arxiv.org/abs/2612.08653](https://arxiv.org/abs/2612.08653)
-   * Venue: AAAI 2027; arXiv preprint, cs.IR (submitted 5 Dec 2026)
-   * TL;DR: A bounded, gated correction layer adjusts only uncertain top-K boundaries, preserving the base LLM-enhanced ranker where it is already well calibrated.
-   * Key techniques:
-     - Learns a detached candidate utility under an explicit score budget instead of another representation objective
-     - Validation-selected frequency and margin gates activate the correction only at uncertain decision boundaries
-     - Large-margin base orders are left unchanged by construction, limiting semantic-residual side effects
-     - Evaluated on recurrent, bidirectional and self-attentive sequential backbones under a unified protocol
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 7/10** — github.com/Jinfeng-Xu/BPBC: 39 files / 24 Python modules, README and four data artifacts, pushed 5 Dec 2026; no LICENSE
-     - **Novelty: 7/10** — reframes semantic adaptation as boundary-local calibration with explicit risk control rather than more representation learning
-     - **Fairness: 5/10** — frequency gates protect different user-frequency regions, but there is no formal provider or demographic fairness audit
-     - **Robustness: 8/10** — gains across three backbone families with a unified evaluation protocol and diagnostic ablations
-     - **Impact: 7/10** — AAAI 2027 and a safe plug-in for teams already serving LLM-enhanced sequential rankers
-
-5. **Diagnosing Cross-Domain Gains in LLM-Enhanced Sequential Recommendation (Cross-Domain Diagnosis)**
-   * Affiliation: Xiamen University — *(Ruiying Liu, Dandan Chen, Jingyuan Liu)*
-   * Link: [arxiv.org/abs/2612.09812](https://arxiv.org/abs/2612.09812)
-   * [Also published on 2026-12-15] — re-hit: 1
-   * Venue: arXiv preprint, cs.IR (submitted 6 Dec 2026; announced 8 Dec 2026)
-   * TL;DR: A control-heavy diagnostic shows most apparent cross-domain recommendation gains over an LLM-enhanced baseline survive only as point estimates, not identifiable preference transfer.
-   * Key techniques:
-     - Five controls: identity permutation, semantic permutation, inference-time source removal, auxiliary-only source training and regularization replacement
-     - Covers item adapters, shared user embeddings and mixed behavior sequences with fixed LLM item embeddings
-     - Multiple-comparison correction and confidence intervals on three Amazon domain pairs
-     - Implementation choices change results by amounts comparable to the reported cross-domain increments
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code available (paper reports implementation choices but no repository in abstract, PDF or GitHub search)
-     - **Novelty: 7/10** — the diagnostic-control design is more original than the models it probes, especially the regularization-replacement control
-     - **Fairness: 4/10** — reports long-tail gains and checks semantic correspondence, but fairness is not the object of study
-     - **Robustness: 9/10** — identity and semantic permutations, CIs and multiplicity correction make this unusually robust negative-result evidence
-     - **Impact: 6/10** — important calibration for cross-domain claims, but no new model and only a 25-page preprint
-
-6. **AgentCR: Self-Improving Agentic Recommendation by Evolving Decision Competence (AgentCR)**
-   * Affiliation: Xiaohongshu Inc. / Renmin University of China — *(Wei Yang, Zihan Lin, Yiqun Chen, Xiao Zhang, Rui Zhong, Jiaxin Mao, Cheng Chen, Huan Ren)*
-   * Link: [arxiv.org/abs/2612.11277](https://arxiv.org/abs/2612.11277)
-   * Venue: arXiv preprint, cs.AI (submitted 7 Dec 2026; announced 8 Dec 2026)
-   * TL;DR: AgentCR closes the loop between what a recommender agent knows and how it decides by internalizing behavioral outcomes into a prior-preserving ranking policy.
-   * Key techniques:
-     - Reflective experience retention distills rollout behavior into reusable preference knowledge that evolves personalized cognition
-     - Parametric experience internalization converts outcomes into prior-preserving decision supervision for the ranking policy
-     - Acquired competence is reinjected into collaborative multi-agent decision-making
-     - 105-file official code release with 63 Python modules and 13 data artifacts, pushed 7 Dec 2026
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 8/10** — github.com/llm-ml/AgentCR: 105 files, 63 Python modules, README and 13 data artifacts, pushed 7 Dec 2026; no LICENSE and full industrial data not redistributed
-     - **Novelty: 8/10** — separating preference cognition from decision competence and training both paths is a substantive agentic-rec formulation
-     - **Fairness: 4/10** — reduces harmful ranking revisions, but no fairness metric or protected-group analysis
-     - **Robustness: 8/10** — public and industrial datasets with behavioral analysis showing selective intervention replaces aggressive revision
-     - **Impact: 8/10** — Xiaohongshu-led agentic recommendation with an unusually complete experimental story
-
-7. **DRAFT: Recursive Self-Improvement in Sequential Recommendation via Distribution-Aware Score Adjustment and Rademacher-Sampled Fidelity Testing (DRAFT)**
-   * Affiliation: Kumoh National Institute of Technology / University of Minnesota / Kongju National University — *(Yunje Kang, Zae Myung Kim, Hyunji Jeong, Kwanghee Lee)*
-   * Link: [arxiv.org/abs/2612.11029](https://arxiv.org/abs/2612.11029)
-   * Venue: arXiv preprint, cs.IR (submitted 7 Dec 2026; announced 8 Dec 2026)
-   * TL;DR: Popularity-aware score penalties plus Rademacher-bounded batch fidelity tests stop synthetic self-training loops from drifting into head-item concentration.
-   * Key techniques:
-     - Penalizes items generated more often than their share of the current training distribution
-     - Batch-level sequence fidelity testing with item ranks estimated from a uniform sample sized by a Rademacher error bound
-     - DRAFT-exact computes ranks over the full catalog and wins all 18 comparisons against RSIR
-     - No additional model is trained; up to 7.8x faster generation than per-sequence testing
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — advertised github.com/gangyj071/DRAFT returns 404 and the author account has no DRAFT repository, so no public code is available
-     - **Novelty: 7/10** — distribution-aware penalty and a principled sample-size bound for fidelity testing improve on plain RSIR verification
-     - **Fairness: 6/10** — directly targets popularity concentration in synthetic data, though it is framed as accuracy preservation rather than an exposure audit
-     - **Robustness: 8/10** — 18 win comparisons across three datasets and three backbones, with both approximate and exact variants
-     - **Impact: 7/10** — practical fix for a failure mode of self-improving recommenders; unrefereed preprint without deployment evidence
-
-8. **LTV-GPT: A Generative Framework for Any-Horizon Customer Lifetime Value Prediction (LTV-GPT)**
-   * Affiliation: MBZUAI / Taobao & Tmall Group of Alibaba — *(Hongji Li, Haoran Bai, Putian Zhao, Chang-You Tai, Huoyu Liu, Yue Hu, Junxiong Zhu)*
-   * Link: [arxiv.org/abs/2612.11153](https://arxiv.org/abs/2612.11153)
-   * Venue: WSDM 2027; arXiv preprint, cs.IR (submitted 7 Dec 2026)
-   * TL;DR: An order-preserving autoregressive generator models the whole daily value trajectory once, supporting cumulative LTV at any horizon under a distribution-aware RL objective.
-   * Key techniques:
-     - Order-preserving tokenization uses ordinal boundary losses plus an in-bin offset instead of categorical cross-entropy
-     - Distribution-aware RL optimizes generated trajectories with a reward separating zero occurrence from positive amount
-     - Aggregated value generation supervises consecutive-day block totals to stay invariant to purchase-timing shifts
-     - One public benchmark and two industrial datasets
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code available (no repository in abstract, PDF or GitHub search)
-     - **Novelty: 8/10** — recasting any-horizon LTV as ordinal generative trajectories with timing-invariant block supervision is a notable shift from fixed-horizon regression
-     - **Fairness: 3/10** — no fairness analysis; long-tail spenders are mentioned only as a distribution challenge
-     - **Robustness: 8/10** — best overall accuracy/ranking balance on a public benchmark and two industrial datasets
-     - **Impact: 7/10** — WSDM 2027 with Alibaba industrial validation and direct relevance to value-based recommendation
-      * [Also published on 2026-12-10] [Also published on 2026-12-15] — re-hit: 2
-
-9. **TG-CLEA: A Triplet Graph Attention Network with Contrastive Learning for Next Basket Recommendation (TG-CLEA)**
-   * Affiliation: University of Siegen / Amirkabir University of Technology / University of Amsterdam — *(Somayeh Zamani, Hamed Talebi, Mohammad Aliannejadi, Roman Obermaisser)*
-   * Link: [arxiv.org/abs/2612.08772](https://arxiv.org/abs/2612.08772)
-   * Venue: arXiv preprint, cs.IR (submitted 5 Dec 2026; announced 8 Dec 2026)
-   * TL;DR: Gumbel-Softmax basket denoising feeds positive, negative and anchor sub-basket graphs into a two-stage anchor-guided contrastive graph attention model.
-   * Key techniques:
-     - CLEA denoising generator with Gumbel Softmax filters noisy historical baskets
-     - Target-adaptive extraction of relevant items yields positive and negative sub-basket sequences per basket
-     - Graph attention over positive, negative and anchor sub-basket item graphs
-     - Two-stage anchor-guided contrastive learning for relevance modeling
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 6/10** — github.com/SomayehZamani/TG-CLEA: 29 files with main.py, five Python modules and two datasets, title matches the paper, but no README, no LICENSE and last push 7 Oct 2024
-     - **Novelty: 7/10** — combining denoised triplet sub-baskets with anchor-guided graph contrastive learning is a reasonable extension of CLEA
-     - **Fairness: 3/10** — no bias or fairness evaluation beyond relevance filtering
-     - **Robustness: 6/10** — three real-world datasets and comparisons, but no ablations reported in the abstract and a stale code release
-     - **Impact: 5/10** — solid next-basket contribution without venue acceptance or industrial evidence
-
-10. **ADEPT: Adaptive Dual-Path Evolution with Per-User Tuning for Graph-Based Recommendation (ADEPT)**
-   * Affiliation: City University of Hong Kong / Jilin University / Southwest University / Sichuan University / USTC / CUHK-Shenzhen — *(Xiaolong Luo, Bo Liu, Zihao Huang, Shichao Zhang, Jingqi Ye, Fujun Han)*
-   * Link: [arxiv.org/abs/2612.09496](https://arxiv.org/abs/2612.09496)
-   * Venue: AAAI 2027; arXiv preprint, cs.IR (submitted 6 Dec 2026)
-   * TL;DR: User-specific subgraph granularity, dual-path graph evolution and per-user score calibration adapt graph recommendation to heterogeneous activity levels.
-   * Key techniques:
-     - Adaptive Granularity Subgraph Construction learns per-user subgraph granularity from coverage-based pseudo-labels
-     - Dual-Path Graph Evolution with contrastive learning preserves low-frequency commonality and high-frequency individual distinctions
-     - Per-User Calibrated Multi-Signal Inference fuses structural, collaborative and semantic scores against each user score distribution
-     - 39-file MIT-licensed implementation released 6 Dec 2026
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 8/10** — github.com/frank66884/ADEPT: MIT licensed, 39 files / 21 Python modules with five documentation files, pushed 6 Dec 2026; bundled datasets are not included
-     - **Novelty: 7/10** — per-user granularity and calibration add a useful adaptation layer on top of standard graph propagation
-     - **Fairness: 4/10** — explicitly handles user heterogeneity across activity levels, but without a formal fairness metric
-     - **Robustness: 7/10** — three benchmarks against ten baselines with consistent multi-metric wins
-     - **Impact: 7/10** — AAAI 2027 and a well-packaged graph-recommendation release
-
----
-
 ## Papers Classic Must Read
 
 The list's in no particular order.
@@ -2435,6 +2348,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 - Learning Generative Ranking Policies for Whole-Page Optimization — Meta Platforms, Inc., arXiv 2611.25527 (whole-page policy improvement generator beats prefix-score beam search at every tested width)
 - MaLaCo: Masked Latent Completion for Efficient Generative Recommendation (MaLaCo) — Walmart Global Tech, arXiv 2612.17464 (single bidirectional history completion then trie-constrained SID generation in a small head; 24.9x cheaper at beam 50)
 - Factorizing Sequences for Generative Recommendation (PAIR) — University of California, San Diego, arXiv 2612.17611 (symmetric co-occurrence shapes SID prefixes, directed transition counts re-rank beam survivors)
+- Challenges and Solutions: Scaling LLM-Native Generative Retrieval to Large-scale In-Feed Recommendations — Meta, WSDM 2027, arXiv 2612.27628 (one rationale conditions the entire beam and collapses diversity; reasoning moved to foundation training)
 
 ### RL / Reinforcement Learning
 - GameHook: Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising (GameHook) — USTC / Kuaishou Technology / NUS, arXiv 2612.23903 (two-stage SFT + RL with a reward model trained on 14M real-world user interaction records)
