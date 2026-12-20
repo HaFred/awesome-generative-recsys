@@ -117,6 +117,8 @@
 - AgentApp uses cloud-center and local user-side collaborative LLM agents for app-usage prediction — arXiv 2612.14827 (Agent / LLM Agent)
 - GAPMem applies boundary-first graph constraints to preference memory in personalized LLM agents — arXiv 2612.05422 (Agent / LLM Agent)
 - CHARMED: Coordinating Harnesses and Agentic Retrieval for Medication Recommendation (CHARMED) — UX Factory, Inc., arXiv 2612.17860 (harness-coordinated small-model planner/selector with deterministic execution control)
+- AdLoop Four-Agent Post-Training Loop — arXiv 2612.01814 (agents construct supervision, localize field-level weaknesses and rebuild ad-understanding training data)
+- NGIE Narrative-Guidance Harness — arXiv 2612.19667 (domain-conditioned harness steers LLM narrative planning and style realization for proactive recommendation)
 
 ### Beam Search / Constrained Decoding
 - Beyond Late Fusion: Reciprocal Critique and Revocable Decoding for Multimodal Generative Recommendation (RECAP) — Kuaishou / BUPT, WSDM 2027, arXiv 2612.04884 (reciprocal-critique localization with revocable prefix repair back into the fixed-width beam)
@@ -213,6 +215,7 @@
 - Familiarity-Aware Score Adjustment for Recommendation (Familiarity-Aware) — Tsinghua University, arXiv 2612.07549 (explicit familiar/new candidate split with separate scorers)
 - A Description is Worth a Million Clicks (Description vs CF) — MPI-IS / Tübingen AI Center / University of Copenhagen / Cornell / ELLIS Tübingen, arXiv 2612.27582 (zero-shot description-only LLM matches million-interaction CF)
 - SlimFM: Slim Foundation Models for Latency-Critical Recommendation Serving — Technological University Dublin / FAST-NU, NeurIPS 2026 Workshop, arXiv 2611.11013 (online field-level LLM semantics for cold-start and long-tail CTR)
+- Neighborhood-Based CF Bandits Global Prior — arXiv 2612.22584 (explicit global information prevents pure-neighborhood collapse for new users)
 
 ### Concept Unlearning
 - Neighborhood-Aware Unlearning for Generative Recommendation (NAU) — BIFOLD & TU Berlin / University of Amsterdam, arXiv 2610.27232
@@ -340,6 +343,8 @@
 - LiveCast: Probabilistic Future-State Forecasting for Survival-Based Watch-Time Prediction (LiveCast) — Kuaishou Technology, arXiv 2612.11107 (future-state-conditioned exit hazards)
 - COTTI: Contrastive Training and Time-Aware Inference for Robust Industrial Recommendation under Promotional Drift — Alibaba Group / UCAS / Santa Clara University, arXiv 2611.22597 (cross-period contrastive alignment plus time-aware logit adjustment, +3.14% CVR online)
 - SlimFM: Slim Foundation Models for Latency-Critical Recommendation Serving — Technological University Dublin / FAST-NU, NeurIPS 2026 Workshop, arXiv 2611.11013 (pruned LLaMA3-8B with field-aware LoRA and semantic-guided CTR fusion)
+- RISE for Unified Ranking — arXiv 2612.10205 (amplitude and phase controls add contextual importance to ranking attention across backbones and datasets)
+- Early Offline Evaluation Rejects Better Conversion Models — arXiv 2612.13650 (delayed-feedback logit bias reverses CVR model comparisons one day after a window)
 
 ### Data Generation / Synthetic Data
 - HAFAR: Hallucination-Aware Filtering and Augmentation Refinement for LLM-Augmented Recommender Systems (HAFAR) — HSE University, arXiv 2612.05834 (three-gate filter on user reliability, claim support and cross-seed stability for synthetic profiles)
@@ -363,6 +368,7 @@
 - EvoUSR: Self-Evolving Expert Teachers for Low-Resource User Simulation in Recommender Systems (EvoUSR) — HiThink Research / Beijing Jiaotong University, arXiv 2612.13269 (frozen-teacher rule evolution for 10,000 distilled user scenarios)
 - HabitSim: Habit-Aware LLMs for User Simulation in Short-Video Recommendation (HabitSim) — USTC / Renmin University of China / Kuaishou Technology, arXiv 2612.21573 (habit-formation user simulator with multi-task denoising of click/completion feedback)
 - Language Models as Semantic Augmenters for Sequential Recommenders (LaMAR) — Texas A&M University, LREC 2026, arXiv 2510.18046 (released augmented-signal bundles for semi-automatic training-data creation)
+- AdLoop Supervision Reconstruction — arXiv 2612.01814 (feedback-driven regeneration of domain-specific ad understanding supervision from raw business signals)
 
 ### Denoising
 - Adapting Knowledge Graphs for Behavior Denoising in Sequential Recommendation (AdaptedKG)
@@ -428,6 +434,7 @@
 - Understanding Distribution Structure on Calibrated Recommendation Systems (Calibrated Distribution) — University of Klagenfurt / UFBA, arXiv 2612.27576 (15 labeling models trace preference-to-list group preservation)
 - Structure Before Scale? Formatting User Interaction Histories for LLM-based Generative Retrieval — Meta, WSDM 2027, arXiv 2612.27648 (UIH-serialization ablation at fixed model, SID and recipe)
 - Keep Defeating Defaults? Reproducibility and Progress in Recommender Systems — Politecnico di Milano / University of Klagenfurt, arXiv 2612.20728 (three-way reproduction of seven papers against tuned baselines)
+- Delayed-Feedback Winner Reversal — arXiv 2612.13650 (IPCW and label imputation each fail under realistic conversion-delay regimes)
 
 ### Diffusion
 - HydraLTV: Heterogeneous Behavior-Conditioned Diffusion for Lifetime Value Prediction in Ride-Hailing Platforms (HydraLTV) — HKUST(GZ) / University of Macau, AAAI 2027, arXiv 2612.16191 (hurdle-gated increment diffusion over multi-horizon LTV)
@@ -597,6 +604,8 @@
 - Understanding Distribution Structure on Calibrated Recommendation Systems (Calibrated Distribution) — University of Klagenfurt / UFBA, arXiv 2612.27576 (chance-corrected group-preservation diagnostics across a calibrated pipeline)
 - Consensus-Anchored Expansion for Noise-Resilient Re-ranking (AgreRank) — University of Delaware / Microsoft, SIGIR 2026, arXiv 2612.27849 (TREC DL 21/22 reranking with consensus anchors)
 - Keep Defeating Defaults? Reproducibility and Progress in Recommender Systems — Politecnico di Milano / University of Klagenfurt, arXiv 2612.20728 (relative-error plus significance criterion across original code, ports and repeated runs)
+- Early Offline CVR Evaluation — University of Maine at Presque Isle, arXiv 2612.13650 (agreement-with-margin rule cuts wrong winner decisions from 25.0% to 2.5% on Criteo)
+- NGIE Two-Stage Evaluation — arXiv 2612.19667 (reading-friction extraction plus four-dimension guidance scoring across Books, Movies and Games)
 
 ### Fairness
 - How to Train Your Recommender: Ensuring Long-term Fairness (How to Train Your Recommender) — Deakin University, arXiv 2612.16045 (temporal category-aware constraint on RL recommenders, both consumer and provider sides) [opensource]
@@ -716,6 +725,8 @@
 - CLiF-DyG: Evolving Structural Unfairness Diagnosis in Dynamic Recommendation Graphs (CLiF-DyG) — Nanjing University of Aeronautics and Astronautics, arXiv 2612.22090 (temporal counterfactual diagnosis with responsibility-guided structural intervention)
 - Understanding Distribution Structure on Calibrated Recommendation Systems (Calibrated Distribution) — University of Klagenfurt / UFBA, arXiv 2612.27576 (minority genre preference-group preservation through calibration)
 - FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation (FaithProfile-Bench) — PolyU / LightSpeed / CUHK-Shenzhen / UQ, KDD 2027, arXiv 2612.28814 (faithfulness and temporal distortion audit)
+- AKGC Two-Sided Fairness — arXiv 2612.22270 (user-side and provider-side fairness vary with the LLM-prompt configuration of the generated job graph)
+- Trust-Aware Recommenders in Multi-Armed Bandits — arXiv 2612.21285 (trust-aware policy avoids trust collapse and linear regret from trust-blind recommenders)
 
 ### Feature Selection
 - LeAP: Learnable Adaptive Permutation for Feature Selection in Heterogeneous and Sparse Recommender Systems (LeAP)
@@ -1208,6 +1219,7 @@
 - Revisiting Graph Collaborative Filtering: A Propagator-Conditioned Optimization Perspective (EQUIP) — USTC / NUDT / iFLYTEK, AAAI 2027, arXiv 2612.09108 (PCO kernel view of fixed propagation)
 - SAFIB: Spectral Adaptive Fusion with Information Bottleneck for Incomplete Multimodal Recommendation (SAFIB) — Anhui University, AAAI 2027, arXiv 2612.19560 (graph-enhanced modality-wise spectral bands)
 - CLiF-DyG: Evolving Structural Unfairness Diagnosis in Dynamic Recommendation Graphs (CLiF-DyG) — Nanjing University of Aeronautics and Astronautics, arXiv 2612.22090 (factual/counterfactual structural trajectories with edge responsibility) [opensource]
+- AKGC: Automated Knowledge Graph Construction for Job Recommendation — Maastricht University / IT University of Copenhagen, arXiv 2612.22270 (LLM-built vacancy graphs feed a GNN recommender that beats text-only baselines)
 
 ### Group Recommendation
 - AgentGR: Semantic-aware Agentic Group Decision-Making Simulator for Group Recommendation
@@ -1544,6 +1556,9 @@
 - Challenges and Solutions: Scaling LLM-Native Generative Retrieval to Large-scale In-Feed Recommendations — Meta, WSDM 2027, arXiv 2612.27628 (production LLM-native SID retrieval on In-Feed Recommendations)
 - Structure Before Scale? Formatting User Interaction Histories for LLM-based Generative Retrieval — Meta, WSDM 2027, arXiv 2612.27648 (industrial feed-rec serialization study)
 - COTTI: Contrastive Training and Time-Aware Inference for Robust Industrial Recommendation under Promotional Drift — Alibaba Group / UCAS / Santa Clara University, arXiv 2611.22597 (Fliggy ten-day online A/B with latency accounting)
+- Etsy Search Relevance: Evaluating and Improving Search Relevance in Two-sided Marketplaces with Human-Aligned Multimodal LLMs — Etsy, SIGIR-AP 2026, arXiv 2612.22527 (production LLM labeling, multimodal teacher and three-tower online filter)
+- AdLoop: An Agentic Feedback Loop for Domain-Specific LLMs Post-Training in Local-Life Service Advertising — Kuaishou Technology, arXiv 2612.01814 (Ad Understanding Card and Card-Chain Learning improve Qwen3-8B from 60.24% to 69.67% on LocalAds-Bench)
+- RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce — Taobao & Tmall Group of Alibaba, arXiv 2612.01571 (dual-variable traffic steering with 12.7% target-supply paid-order lift and nine months deployed)
 
 ### Inference
 - CompRank: Efficient LLM Reranking via Token-Level Compression and Decoding-Free Scoring (CompRank)
@@ -1582,6 +1597,7 @@
 - EGHD: Explainability-Guided History Distillation for Efficient Sequential Recommendation — Capital One, LIGHT Workshop @ NeurIPS 2026, arXiv 2611.40045
 - BAD: Backtracking Autoregressive Decoding in Generative Recommendation (BAD) — Zhejiang University / Alibaba Group, arXiv 2612.07775 (plug-and-play inference with marginal overhead)
 - LoRA-generating hypernetworks keep personalization latency low by avoiding prompt extension on mobile devices — arXiv 2609.24979 (Inference)
+- RevANN Candidate Expansion — arXiv 2612.21696 (one SSD page fetch expands tens of candidates for production search and recommendation reranking)
 
 ### Inference Acceleration / Distillation
 - Fill in the Blanks: Efficient Cloze-Based User Profiling (ClozeRec) — Nanyang Technological University, AAAI 2027, arXiv 2612.16498 (tree-attention rollout and slot-only inference cut RL training ~160x)
@@ -1658,6 +1674,7 @@
 - Ranking Beyond Retrieval: Bounded Personalization, LLM Reranking and Exact-Name Resolution for Enterprise MCP Tool Discovery (Ranking Beyond Retrieval) — PayPal, Inc., arXiv 2612.06553 (324 ms median reranking latency, exact-name shortcut)
 - From Relevance to Utility: Yuanbao Search for LLM Agents (Yuanbao Search) — Tencent / Wuhan University, arXiv 2612.29115 (offline FineGist memory and hierarchical KV reuse within production latency)
 - SlimPer: Make Personalization Model Slim and Smart (SlimPer) — Meta Platforms, Inc., arXiv 2607.12281 v2 (request-only token sharing and fixed-size intermediate state)
+- RevANN: Return of the Graph for Large-k ANNS — Sun Yat-sen University / Pengcheng Laboratory, arXiv 2612.21696 (DRAM vectors plus shared SSD adjacency pages raise QPS per dollar 4.8-10x at 90% recall)
 
 ### Knowledge Distillation
 - BAHSD: Bridging the Long-tail Gap via Adaptive Distillation in Black-box Sequential Recommendation (BAHSD)
@@ -1694,6 +1711,7 @@
 - Learning Semantic and Co-engagement Aware Embedding for Item-to-Item Recommendation (Co-engagement MLLM I2I) — Meta, KDD 2027, arXiv 2612.10396 (co-engagement reasoning distilled from a larger teacher MLLM)
 - Generalize or Remember? Rethinking Generative Recommendation from a Data-Centric Perspective (MemOPSD) — HFUT / NUS / SMU, arXiv 2612.28748 (selective on-policy distillation along student SID trajectories)
 - From Relevance to Utility: Yuanbao Search for LLM Agents (Yuanbao Search) — Tencent / Wuhan University, arXiv 2612.29115 (offline selection teacher distilled into online Gist Selector)
+- Etsy Three-Tower Student Distillation — arXiv 2612.22527 (distills an LLM-annotated multimodal relevance teacher into a low-latency retrieval-stage filter)
 
 ### LLM-as-Judge
 - Statistically Reliable LLM-Based Ranking Evaluation via Prediction-Powered Inference (PRECISE)
@@ -1705,6 +1723,7 @@
 - LLM-as-a-Judge for Evaluating System Responses in Conversational Music Recommendation — KAIST / Spotify, arXiv 2607.25640
 - MAREval: A Multi-Agent Framework for Evaluating Natural Language Recommendation Explanations (MAREval) — Walmart Global Tech, arXiv 2610.36389 (Chain-of-Debate planner + Monte Carlo arbitration)
 - WAR-CRAFT: Refining Web API Recommendations through Requirement Auditing (WAR-CRAFT) — UIUC / HUST / MBZUAI, arXiv 2611.00564 (LLM jointly judges candidate APIs for support / subsumption)
+- Etsy Expert-Aligned LLM Annotator — arXiv 2612.22527 (self-consistent reasoning aligns an LLM judge with subjective marketplace relevance labels)
 
 ### LLM-based Recommendation
 - Fill in the Blanks: Efficient Cloze-Based User Profiling for Personalized Recommendation (ClozeRec) — arXiv 2612.16498 (cloze-template profiling with a lightweight GRPO policy)
@@ -2036,6 +2055,8 @@
 - Challenges and Solutions: Scaling LLM-Native Generative Retrieval to Large-scale In-Feed Recommendations — Meta, WSDM 2027, arXiv 2612.27628 (LLM-native SID recommender with reasoning as foundation)
 - Structure Before Scale? Formatting User Interaction Histories for LLM-based Generative Retrieval — Meta, WSDM 2027, arXiv 2612.27648 (UIH formatting for direct LLM fine-tuning)
 - SlimFM: Slim Foundation Models for Latency-Critical Recommendation Serving — Technological University Dublin / FAST-NU, NeurIPS 2026 Workshop, arXiv 2611.11013 (online LLM semantic embeddings for CTR backbones)
+- AKGC Job KG Pipeline — arXiv 2612.22270 (three LLMs and three prompting strategies generate graphs for GNN job recommendation)
+- NGIE: Narratives as Guidance Paths for Interest Elicitation — Fudan University, arXiv 2612.19667 (single personalized narrative replaces long item-bridging chains in proactive recommendation)
 
 ### Memory Augmentation
 - Hierarchical Conditional Transition Memory for Generative Recommendation (HCTM) — USTC / BUPT / Shanxi University, arXiv 2612.03251 (item-internal bigram memory + prefix-conditioned successor memory with gated residual fusion)
@@ -2195,6 +2216,8 @@
 - STOP: Sparse Task-Orthogonal Projections for Controlled Sharing in Multi-Task Recommendation (STOP) — Walmart Global Tech, arXiv 2612.27439 (single orthonormal basis for shared/private task subspaces)
 - SlimPer: Make Personalization Model Slim and Smart (SlimPer) — Meta Platforms, Inc., arXiv 2607.12281 v2 (fixed-size user-item knowledge base refined layer by layer)
 - Injecting Flashback-Style Spatio-Temporal Signals into Self-Attention for POI Recommendation (STARec) — Independent Researcher / Jiangxi Normal University, arXiv 2612.28530 (spatio-temporal attention-score modulation)
+- RISE: More Than a Match, State-Informed Attention for Unified Ranking — HKUST-GZ / Tencent, arXiv 2612.10205 (signed input-dependent attention correction separates matching from predictive usefulness)
+- RADA Dual Variables — arXiv 2612.01571 (residual-aware first-order dual adaptation decouples request-time decisions from platform constraints)
 
 ### MoE
 - CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions — Walmart Global Tech, arXiv 2612.25649 (type-conditioned gate over a shared expert pool with dual value-coverage heads)
@@ -2338,6 +2361,7 @@
 - CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP — Alibaba Group / AMAP, arXiv 2612.18101 (six generative tasks adapt a VLM backbone for note/POI/product alignment)
 - PerVRA: Personalized Visual Representation Alignment for Generative Multimodal Recommendation (PerVRA) — Korea University / KAIST, WACV 2027, arXiv 2612.21787 (dual contrastive PVRL + PMA modules)
 - SAFIB: Spectral Adaptive Fusion with Information Bottleneck for Incomplete Multimodal Recommendation (SAFIB) — Anhui University, AAAI 2027, arXiv 2612.19560 (spectral band masking + frequency-domain information bottleneck)
+- Etsy Search Relevance with Human-Aligned Multimodal LLMs — Etsy, SIGIR-AP 2026, arXiv 2612.22527 (expert-aligned rationale supervision makes multimodal relevance signals useful at retrieval stage)
 
 ### Optimizer
 - MuonRec
@@ -2507,6 +2531,7 @@
 - AgentCR: Self-Improving Agentic Recommendation by Evolving Decision Competence (AgentCR) — Xiaohongshu Inc. / Renmin University of China, arXiv 2612.11277
 - GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search (GRAM-RR) — JD.COM, WSDM 2027, arXiv 2612.12974 (reward-aligned CoT distilled into continuous intents)
 - GAPMem distinguishes explicit dialogue preferences from implicit consolidated tendencies in agent memory — arXiv 2612.05422 (Reasoning)
+- NGIE Progressive Persuasion Planning — arXiv 2612.19667 (plans interest-oriented narrative progression before conversational realization)
 
 ### Reinforcement Learning
 - GameHook: Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising — Kuaishou / USTC / NUS, arXiv 2612.23903 (two-stage SFT + RL with a reward model trained on 14M user interaction records)
@@ -2605,6 +2630,8 @@
 - Lim-PO: Replacing Reinforcement Learning with Fine-Tuning for Generative Recommendation (Lim-PO) — Fudan University, arXiv 2612.19841 (theorem: SFT reproduces GRPO/RLOO in no-thinking GR at lower cost)
 - HabitSim: Habit-Aware LLMs for User Simulation in Short-Video Recommendation (HabitSim) — USTC / Renmin University of China / Kuaishou Technology, arXiv 2612.21573 (GRPO over session watch-time with habit-stock surrogate reward)
 - Cascade-Balanced Optimization: Learning to Interact with Rules for E-commerce Relevance Modeling (CBO) — Beihang University / Dewu, arXiv 2612.22992 (cascade-balanced GRPO over variable-depth rule-interaction trajectories)
+- Trust-Aware Bandit Recommender — arXiv 2612.21285 (regret bounds for UCB, MOSS and Thompson Sampling under evolving human trust)
+- Neighborhood-Based Collaborative Filtering Bandits — arXiv 2612.22584 (similarity-reweighted contextual bandit recommendation with global cold-start information)
 
 ### Retrieval / Representation
 - Beyond the Top-K: Iterative Retrieval Refinement Lets a Weak Retriever Identify Products (IRR) — Harvard University et al., arXiv 2612.26040 (training-free VLM-guided coarse-to-fine retrieval refinement for product identification)
