@@ -121,6 +121,9 @@
 - NGIE Narrative-Guidance Harness — arXiv 2612.19667 (domain-conditioned harness steers LLM narrative planning and style realization for proactive recommendation)
 - MosaicRec: Diagnosing Specification Grounding and Set Construction in Recommendation Agents (MosaicRec) — Harvard University / UIUC / Rutgers University / TikTok Inc., ICLR 2027, arXiv 2612.31020 (splits post-retrieval agent work into spec grounding and set construction)
 - Regional Sandbox for Autonomous RecSys Research (Regional Sandbox) — Google / Google DeepMind, arXiv 2612.30146 (multi-evaluator agent framework coordinates sandbox and production evaluations via a shared journal)
+- MemVista: Domain-Adaptive User Memory Evolution for LLM Recommendation Agents — Institute of Automation, Chinese Academy of Sciences / JD.com, arXiv 2612.34311
+- Search-Budget Parity Auditing for AutoResearch in Recommender Systems — Independent Researcher / Mohamed bin Zayed University of Artificial Intelligence, arXiv 2612.31572
+- Real-Time Adaptive Tour Recommendation with Agentic AI — Singapore University of Social Sciences / Singapore Management University, arXiv 2612.34647
 
 ### Beam Search / Constrained Decoding
 - Beyond Late Fusion: Reciprocal Critique and Revocable Decoding for Multimodal Generative Recommendation (RECAP) — Kuaishou / BUPT, WSDM 2027, arXiv 2612.04884 (reciprocal-critique localization with revocable prefix repair back into the fixed-width beam)
@@ -182,6 +185,8 @@
 - N-best Verifier for Semantic-ID Generative Retrieval (NBV) — Meta, arXiv 2612.27573 (verifier trained on the implemented N-best beam pool; beam decoder stays frozen)
 - Challenges and Solutions: Scaling LLM-Native Generative Retrieval to Large-scale In-Feed Recommendations — Meta, WSDM 2027, arXiv 2612.27628 (one rationale conditions the whole beam and collapses diversity; reasoning moved to foundation training)
 - ReqSteer: Steering Generative Recommenders via Decoupled Reading and Descendant Look-Ahead (ReqSteer) — City University of Hong Kong / Shenzhen Technology University / HK Polytechnic University, arXiv 2612.29876 (cumulative descendant look-ahead over the finite SID trie keeps compliant candidates alive before beam pruning)
+- DG-HCA: Dual-Granularity Hierarchical Credit Assignment for Generative Recommendation — Harbin Institute of Technology, Shenzhen, arXiv 2612.34367
+- Diffusion Generative Retrieval of Ordered Slates — Meta, arXiv 2612.31790
 
 ### Cold-Start
 - Beyond Item IDs: Scaling Short-Form-Video Recommendation via Semantic-Native Long Sequence Modeling
@@ -220,6 +225,8 @@
 - SlimFM: Slim Foundation Models for Latency-Critical Recommendation Serving — Technological University Dublin / FAST-NU, NeurIPS 2026 Workshop, arXiv 2611.11013 (online field-level LLM semantics for cold-start and long-tail CTR)
 - Neighborhood-Based CF Bandits Global Prior — arXiv 2612.22584 (explicit global information prevents pure-neighborhood collapse for new users)
 - GReCF: Generative Recommendation via Continuous-Space Collaborative Filtering (GReCF) — HIT / Tianjin University / Beijing Zhongguancun Academy / ZGC Institute of AI / Tsinghua University, arXiv 2612.30575 (cold-start generation preserves initial interests while enabling CF extrapolation over iterative rounds)
+- Old Histories, New Catalogs: Diagnosing Target Reachability in Dormant Recommendation — Fudan University, arXiv 2612.34130
+- WIRE: Enriching Knowledge-Aware Recommenders with an Externally Sourced LLM Channel — Boğaziçi University, arXiv 2612.31426
 
 ### Concept Unlearning
 - Neighborhood-Aware Unlearning for Generative Recommendation (NAU) — BIFOLD & TU Berlin / University of Amsterdam, arXiv 2610.27232
@@ -243,6 +250,7 @@
 - CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP — Alibaba Group / AMAP, arXiv 2612.18101 (weighted contrastive alignment over session clicks with structured geographic negatives)
 - FedBRIDGE: Dual-Level Graph Expansion for Federated Bundle Recommendation (FedBRIDGE) — National University of Defense Technology / Tsinghua University, arXiv 2612.30311 (bundle-level contrastive alignment preserves semantic consistency during federated graph expansion)
 - Degree-Corrected Motif Closure for Graph Contrastive Recommendation (DNMSC) — Auckland University of Technology / UAEU / Yantai University / NCUT, arXiv 2612.30399 (degree-null motif surprisal builds a sparse graph view for contrastive learning)
+- WIRE: Enriching Knowledge-Aware Recommenders with an Externally Sourced LLM Channel — Boğaziçi University, arXiv 2612.31426
 
 ### Conversational
 - Dialogue Generation for Conversational Recommendation Using User Search Interactions and Knowledge Graphs (SearCl) — KAIST & LG Electronics, arXiv 2610.25182
@@ -352,6 +360,8 @@
 - SlimFM: Slim Foundation Models for Latency-Critical Recommendation Serving — Technological University Dublin / FAST-NU, NeurIPS 2026 Workshop, arXiv 2611.11013 (pruned LLaMA3-8B with field-aware LoRA and semantic-guided CTR fusion)
 - RISE for Unified Ranking — arXiv 2612.10205 (amplitude and phase controls add contextual importance to ranking attention across backbones and datasets)
 - Early Offline Evaluation Rejects Better Conversion Models — arXiv 2612.13650 (delayed-feedback logit bias reverses CVR model comparisons one day after a window)
+- UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders — Kuaishou Technology, arXiv 2612.34300
+- Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction — Meituan, arXiv 2612.33820
 
 ### Data Generation / Synthetic Data
 - HAFAR: Hallucination-Aware Filtering and Augmentation Refinement for LLM-Augmented Recommender Systems (HAFAR) — HSE University, arXiv 2612.05834 (three-gate filter on user reliability, claim support and cross-seed stability for synthetic profiles)
@@ -442,6 +452,9 @@
 - Structure Before Scale? Formatting User Interaction Histories for LLM-based Generative Retrieval — Meta, WSDM 2027, arXiv 2612.27648 (UIH-serialization ablation at fixed model, SID and recipe)
 - Keep Defeating Defaults? Reproducibility and Progress in Recommender Systems — Politecnico di Milano / University of Klagenfurt, arXiv 2612.20728 (three-way reproduction of seven papers against tuned baselines)
 - Delayed-Feedback Winner Reversal — arXiv 2612.13650 (IPCW and label imputation each fail under realistic conversion-delay regimes)
+- Old Histories, New Catalogs: Diagnosing Target Reachability in Dormant Recommendation — Fudan University, arXiv 2612.34130
+- Search-Budget Parity Auditing for AutoResearch in Recommender Systems — Independent Researcher / Mohamed bin Zayed University of Artificial Intelligence, arXiv 2612.31572
+- When Historical Labels Are Still Pending: Auditing Search-Onset Prediction at Feed Impressions — Fudan University, arXiv 2612.33828
 
 ### Diffusion
 - HydraLTV: Heterogeneous Behavior-Conditioned Diffusion for Lifetime Value Prediction in Ride-Hailing Platforms (HydraLTV) — HKUST(GZ) / University of Macau, AAAI 2027, arXiv 2612.16191 (hurdle-gated increment diffusion over multi-horizon LTV)
@@ -490,6 +503,7 @@
 - Learning Path Recommendation via Self-Corrective Discrete Diffusion with Pedagogically Aware Guidance (LPR-Diff) — KAIST / MongooseAI / Omelet, AAAI 2027, arXiv 2612.10336
 - GReCF continuous-space diffusion recommender (GReCF) — HIT / Tianjin University / Beijing Zhongguancun Academy / ZGC Institute of AI / Tsinghua University, arXiv 2612.30575 (residual preference attention injects user/theme conditions into a pretrained diffusion model)
 - PDC: Personalized Content Generation as Preference Distribution Completion (PDC) — Zhongguancun Academy / Tianjin University / HIT / Tsinghua University / ZGC Institute of AI, arXiv 2612.30034 (history-conditioned Riemannian flow matching allocates probability mass in semantic latent space)
+- Diffusion Generative Retrieval of Ordered Slates — Meta, arXiv 2612.31790
 
 ### Distributed Training / Systems
 - Efficient and Robust Online Learning to Rank in Decentralized Systems (RankGuard)
@@ -617,6 +631,10 @@
 - NGIE Two-Stage Evaluation — arXiv 2612.19667 (reading-friction extraction plus four-dimension guidance scoring across Books, Movies and Games)
 - MosaicRec: Diagnosing Specification Grounding and Set Construction in Recommendation Agents (MosaicRec) — Harvard University / UIUC / Rutgers University / TikTok Inc., ICLR 2027, arXiv 2612.31020 (solver-certified specs and counterexample safety checks on Goodreads and Amazon)
 - Regional Sandbox: Fast, Cheap, and Faithful (Regional Sandbox) — Google / Google DeepMind, arXiv 2612.30146 (train the unchanged production ranker on one region to match production quality at a fraction of the cost)
+- Old Histories, New Catalogs: Diagnosing Target Reachability in Dormant Recommendation — Fudan University, arXiv 2612.34130
+- Search-Budget Parity Auditing for AutoResearch in Recommender Systems — Independent Researcher / Mohamed bin Zayed University of Artificial Intelligence, arXiv 2612.31572
+- How Many Training Runs Are Enough? Certifying Group-Disparity Decisions in Stochastic Recommenders — The University of Hong Kong, arXiv 2612.32797
+- When Historical Labels Are Still Pending: Auditing Search-Onset Prediction at Feed Impressions — Fudan University, arXiv 2612.33828
 
 ### Fairness
 - How to Train Your Recommender: Ensuring Long-term Fairness (How to Train Your Recommender) — Deakin University, arXiv 2612.16045 (temporal category-aware constraint on RL recommenders, both consumer and provider sides) [opensource]
@@ -739,6 +757,7 @@
 - AKGC Two-Sided Fairness — arXiv 2612.22270 (user-side and provider-side fairness vary with the LLM-prompt configuration of the generated job graph)
 - Trust-Aware Recommenders in Multi-Armed Bandits — arXiv 2612.21285 (trust-aware policy avoids trust collapse and linear regret from trust-blind recommenders)
 - DNMS popularity-bias-aware motif closure (DNMSC) — Auckland University of Technology / UAEU / Yantai University / NCUT, arXiv 2612.30399 (degree-preserving null expectation filters motif closures that merely reflect item popularity)
+- How Many Training Runs Are Enough? Certifying Group-Disparity Decisions in Stochastic Recommenders — The University of Hong Kong, arXiv 2612.32797
 
 ### Feature Selection
 - LeAP: Learnable Adaptive Permutation for Feature Selection in Heterogeneous and Sparse Recommender Systems (LeAP)
@@ -1015,6 +1034,10 @@
 - GReCF: Generative Recommendation via Continuous-Space Collaborative Filtering (GReCF) — HIT / Tianjin University / Beijing Zhongguancun Academy / ZGC Institute of AI / Tsinghua University, arXiv 2612.30575 (collaborative preference-field completion in continuous item space for beyond-catalog generation) [opensource]
 - MosaicRec: Diagnosing Specification Grounding and Set Construction in Recommendation Agents (MosaicRec) — Harvard University / UIUC / Rutgers University / TikTok Inc., ICLR 2027, arXiv 2612.31020 (evaluates compliance of agent-generated recommendation sets) [opensource]
 - PDC: Personalized Content Generation as Preference Distribution Completion (PDC) — Zhongguancun Academy / Tianjin University / HIT / Tsinghua University / ZGC Institute of AI, arXiv 2612.30034 (cross-user collaborative evidence completes a sparse individual preference distribution before decoding to content)
+- DG-HCA: Dual-Granularity Hierarchical Credit Assignment for Generative Recommendation — Harbin Institute of Technology, Shenzhen, arXiv 2612.34367
+- From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation — City University of Hong Kong / Kuaishou Technology, arXiv 2612.35210
+- Exploiting Complementary Item Information for Generative Recommendation — Central South University / Independent Researcher, arXiv 2612.35385
+- Preference Optimization for LLM-Native Music Recommendation — Meta Platforms, arXiv 2612.34227
 
 ### Generative Retrieval / Ranking
 - GCR: Generative Contextual Ranking — Meta AI, arXiv 2612.25623 (autoregressive request-level slate construction conditioned on already-placed items)
@@ -1193,6 +1216,7 @@
 - ReqSteer: Steering Generative Recommenders via Decoupled Reading and Descendant Look-Ahead (ReqSteer) — City University of Hong Kong / Shenzhen Technology University / HK Polytechnic University, arXiv 2612.29876 (frozen SID decoder steered by Compositional Request Reader scores)
 - CRISP: Decoupling Item Sequences from Discrete Tokens in Generative Retrieval (CRISP) — Meta / Stony Brook University, arXiv 2612.29693 (span-isolated attention, hierarchical history pointer and SID output head)
 - DSOL: Triplet-Level Metrics and Triplet-Driven Semantic IDs for Generative Retrieval (DSOL) — South China University of Technology / Tencent / The University of Hong Kong, EMNLP 2026, arXiv 2612.30455 (Overlap and POR metrics with a differentiable soft-overlap loss)
+- Diffusion Generative Retrieval of Ordered Slates — Meta, arXiv 2612.31790
 
 ### Graph-based Recommendation
 - A Text-Attentive GCN for Scholarly Paper Recommendation on the AMiner Citation Network (Text-Attentive GCN) — BPIT, GGSIPU, arXiv 2612.13931 (citation/co-author GCN fused with TF-IDF text attention and cluster pseudo-labels)
@@ -1242,6 +1266,7 @@
 - AKGC: Automated Knowledge Graph Construction for Job Recommendation — Maastricht University / IT University of Copenhagen, arXiv 2612.22270 (LLM-built vacancy graphs feed a GNN recommender that beats text-only baselines)
 - FedBRIDGE dual-level graph expansion (FedBRIDGE) — National University of Defense Technology / Tsinghua University, arXiv 2612.30311 (collaborative-level and composition-level neighbor discovery across federated clients)
 - DNMSC: Degree-Corrected Motif Closure for Graph Contrastive Recommendation (DNMSC) — Auckland University of Technology / UAEU / Yantai University / NCUT, arXiv 2612.30399 (sparse motif-enhanced view integrated with a LightGCN-style backbone)
+- WIRE: Enriching Knowledge-Aware Recommenders with an Externally Sourced LLM Channel — Boğaziçi University, arXiv 2612.31426
 
 ### Group Recommendation
 - AgentGR: Semantic-aware Agentic Group Decision-Making Simulator for Group Recommendation
@@ -1583,6 +1608,10 @@
 - RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce — Taobao & Tmall Group of Alibaba, arXiv 2612.01571 (dual-variable traffic steering with 12.7% target-supply paid-order lift and nine months deployed)
 - LLM2VM: Constrained Distillation of LLM Recommenders into Value Models (LLM2VM) — Meta, arXiv 2612.30726 (seven-day online A/B on three surfaces serving billions of users, several launches live)
 - Regional Sandbox industrial evaluation (Regional Sandbox) — Google / Google DeepMind, arXiv 2612.30146 (validated on the ranking model of a major short-form video platform)
+- From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation — City University of Hong Kong / Kuaishou Technology, arXiv 2612.35210
+- Preference Optimization for LLM-Native Music Recommendation — Meta Platforms, arXiv 2612.34227
+- UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders — Kuaishou Technology, arXiv 2612.34300
+- Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction — Meituan, arXiv 2612.33820
 
 ### Inference
 - CompRank: Efficient LLM Reranking via Token-Level Compression and Decoding-Free Scoring (CompRank)
@@ -1741,6 +1770,7 @@
 - Etsy Three-Tower Student Distillation — arXiv 2612.22527 (distills an LLM-annotated multimodal relevance teacher into a low-latency retrieval-stage filter)
 - DEGET dense-to-generative transfer (DEGET) — University of Electronic Science and Technology of China, arXiv 2612.29601 (transfers full-catalog dense-matching knowledge into the GR encoder-decoder) [opensource]
 - LLM2VM teacher-to-value-model distillation (LLM2VM) — Meta, arXiv 2612.30726 (RankDAgger/RL teacher distilled with guarded constraints into an online value model)
+- DualSpec: Joint Spectral Inversion and Distillation for LLM-enhanced Sequential Recommendation — University of Chinese Academy of Sciences, arXiv 2612.34193
 
 ### LLM-as-Judge
 - Statistically Reliable LLM-Based Ranking Evaluation via Prediction-Powered Inference (PRECISE)
@@ -2088,6 +2118,10 @@
 - NGIE: Narratives as Guidance Paths for Interest Elicitation — Fudan University, arXiv 2612.19667 (single personalized narrative replaces long item-bridging chains in proactive recommendation)
 - LLM2VM: Constrained Distillation of LLM Recommenders into Value Models (LLM2VM) — Meta, arXiv 2612.30726 (post-trains an LLM recommender then distills holistic ranking judgments into a millisecond value model)
 - SPA: A Structured Preference Attribution Framework for LLM-Based Explainable Recommendation (SPA) — University of Science and Technology of China / Nanjing University of Aeronautics and Astronautics, arXiv 2612.30909 (structured factors plus Shapley attribution drive decision-aligned explanations)
+- MemVista: Domain-Adaptive User Memory Evolution for LLM Recommendation Agents — Institute of Automation, Chinese Academy of Sciences / JD.com, arXiv 2612.34311
+- DualSpec: Joint Spectral Inversion and Distillation for LLM-enhanced Sequential Recommendation — University of Chinese Academy of Sciences, arXiv 2612.34193
+- WIRE: Enriching Knowledge-Aware Recommenders with an Externally Sourced LLM Channel — Boğaziçi University, arXiv 2612.31426
+- Real-Time Adaptive Tour Recommendation with Agentic AI — Singapore University of Social Sciences / Singapore Management University, arXiv 2612.34647
 
 ### Memory Augmentation
 - Hierarchical Conditional Transition Memory for Generative Recommendation (HCTM) — USTC / BUPT / Shanxi University, arXiv 2612.03251 (item-internal bigram memory + prefix-conditioned successor memory with gated residual fusion)
@@ -2125,6 +2159,7 @@
 - AgentApp maintains local habit and intent memories plus a reusable cloud behavioral knowledge base — arXiv 2612.14827 (Memory Augmentation)
 - GAPMem links preferences to evidence and context with typed applicability, exclusion and conflict relations — arXiv 2612.05422 (Memory Augmentation)
 - TMGRec: Enhancing Transition Pattern Memorization and Generalization in Generative Recommendation (TMGRec) — South China University of Technology, arXiv 2612.21865 (plug-and-play collaborative retrieval-augmented generation memory bank)
+- MemVista: Domain-Adaptive User Memory Evolution for LLM Recommendation Agents — Institute of Automation, Chinese Academy of Sciences / JD.com, arXiv 2612.34311
 
 ### Model / Architecture
 - RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving — Tencent, arXiv 2612.26106 (DASE/TASE encoders plus SeqDecoder with Seq Memory Tokens for dense-sequence co-scaling)
@@ -2253,6 +2288,9 @@
 - CRISP isolated semantic-ID prediction head (CRISP) — Meta / Stony Brook University, arXiv 2612.29693 (decouples item-sequence modeling from discrete SID generation)
 - DSOL differentiable codebook optimization (DSOL) — South China University of Technology / Tencent / The University of Hong Kong, EMNLP 2026, arXiv 2612.30455 (directly optimizes the SID codebook against triplet metrics)
 - PDC Riemannian flow-matching decoder (PDC) — Zhongguancun Academy / Tianjin University / HIT / Tsinghua University / ZGC Institute of AI, arXiv 2612.30034 (decodes preference-distribution samples to content without explicit prompts)
+- Scaling Sequential Recommendation to Large Catalogs via Importance-Resampled Negatives — Amazon, arXiv 2612.31943
+- DualSpec: Joint Spectral Inversion and Distillation for LLM-enhanced Sequential Recommendation — University of Chinese Academy of Sciences, arXiv 2612.34193
+- UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders — Kuaishou Technology, arXiv 2612.34300
 
 ### MoE
 - CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions — Walmart Global Tech, arXiv 2612.25649 (type-conditioned gate over a shared expert pool with dual value-coverage heads)
@@ -2494,6 +2532,8 @@
 - Consensus-Anchored Expansion for Noise-Resilient Re-ranking (AgreRank) — University of Delaware / Microsoft, SIGIR 2026, arXiv 2612.27849 (sparse-dense consensus anchors with geometric gating)
 - N-best Verifier for Semantic-ID Generative Retrieval (NBV) — Meta, arXiv 2612.27573 (frozen-beam item-pool verifier as a post-ranking stage)
 - From Relevance to Utility: Yuanbao Search for LLM Agents (Yuanbao Search) — Tencent / Wuhan University, arXiv 2612.29115 (query-specific rubric for document-set utility)
+- Exploiting Complementary Item Information for Generative Recommendation — Central South University / Independent Researcher, arXiv 2612.35385
+- Real-Time Adaptive Tour Recommendation with Agentic AI — Singapore University of Social Sciences / Singapore Management University, arXiv 2612.34647
 
 ### Reasoning
 - Deliberate Latent Reasoning for Sequential Recommendation (DESRec) — Renmin University of China, arXiv 2611.06521
@@ -2670,6 +2710,9 @@
 - Trust-Aware Bandit Recommender — arXiv 2612.21285 (regret bounds for UCB, MOSS and Thompson Sampling under evolving human trust)
 - Neighborhood-Based Collaborative Filtering Bandits — arXiv 2612.22584 (similarity-reweighted contextual bandit recommendation with global cold-start information)
 - LLM2VM RankDAgger and RL-on-feedback teacher (LLM2VM) — Meta, arXiv 2612.30726 (on-policy rollouts teach the LLM ranker states oracle demonstrations never reach)
+- DG-HCA: Dual-Granularity Hierarchical Credit Assignment for Generative Recommendation — Harbin Institute of Technology, Shenzhen, arXiv 2612.34367
+- From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation — City University of Hong Kong / Kuaishou Technology, arXiv 2612.35210
+- Preference Optimization for LLM-Native Music Recommendation — Meta Platforms, arXiv 2612.34227
 
 ### Retrieval / Representation
 - Beyond the Top-K: Iterative Retrieval Refinement Lets a Weak Retriever Identify Products (IRR) — Harvard University et al., arXiv 2612.26040 (training-free VLM-guided coarse-to-fine retrieval refinement for product identification)
@@ -2996,6 +3039,11 @@
 - N-best Verifier for Semantic-ID Generative Retrieval (NBV) — Meta, arXiv 2612.27573 (SID candidate embeddings in a frozen-pool verifier)
 - CRISP output-side SID prediction (CRISP) — Meta / Stony Brook University, arXiv 2612.29693 (keeps ANN-free SID decoding while removing input-side tokenization)
 - DSOL triplet-driven SID codebook (DSOL) — South China University of Technology / Tencent / The University of Hong Kong, EMNLP 2026, arXiv 2612.30455 (Overlap and POR replace global codebook uniformity as design metrics)
+- DG-HCA: Dual-Granularity Hierarchical Credit Assignment for Generative Recommendation — Harbin Institute of Technology, Shenzhen, arXiv 2612.34367
+- From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation — City University of Hong Kong / Kuaishou Technology, arXiv 2612.35210
+- Exploiting Complementary Item Information for Generative Recommendation — Central South University / Independent Researcher, arXiv 2612.35385
+- Diffusion Generative Retrieval of Ordered Slates — Meta, arXiv 2612.31790
+- Preference Optimization for LLM-Native Music Recommendation — Meta Platforms, arXiv 2612.34227
 
 ### Sequential Modeling / RoPE
 - Beyond Asset Recurrence: Transition-Specific Evaluation for Signed Next-Basket Recommendation (Signed Next-Basket) — arXiv 2612.16568 (signed next-basket transition evaluation)
@@ -3139,6 +3187,9 @@
 - Language Models as Semantic Augmenters for Sequential Recommenders (LaMAR) — Texas A&M University, LREC 2026, arXiv 2510.18046 (LLM-generated semantic signals injected into sequential backbones as data-centric enrichment)
 - Injecting Flashback-Style Spatio-Temporal Signals into Self-Attention for POI Recommendation (STARec) — Independent Researcher / Jiangxi Normal University, arXiv 2612.28530 (causal self-attention with temporal decay, periodicity and distance decay)
 - SlimPer: Make Personalization Model Slim and Smart (SlimPer) — Meta Platforms, Inc., arXiv 2607.12281 v2 (depth decoupled from history length for 10k+ events)
+- Scaling Sequential Recommendation to Large Catalogs via Importance-Resampled Negatives — Amazon, arXiv 2612.31943
+- DualSpec: Joint Spectral Inversion and Distillation for LLM-enhanced Sequential Recommendation — University of Chinese Academy of Sciences, arXiv 2612.34193
+- UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders — Kuaishou Technology, arXiv 2612.34300
 
 ### Survey
 - Rethinking Fairness in LLM-Based Recommender Systems: A Survey
