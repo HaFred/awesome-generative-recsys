@@ -189,6 +189,7 @@
 - Diffusion Generative Retrieval of Ordered Slates — Meta, arXiv 2612.31790
 
 ### Cold-Start
+- Community-Grounded Memory: Cold-Start Personalization for LLM Assistants from User Attributes (CGM) — University of Illinois Urbana-Champaign / Amazon.com, arXiv 2612.36431 (predicts cold-start opinions from first-contact attributes via a decoupled community prior injected as short natural-language memory)
 - Beyond Item IDs: Scaling Short-Form-Video Recommendation via Semantic-Native Long Sequence Modeling
 - Bridging the Semantic-Collaborative Gap: An Asymmetric Graph Architecture for Cold-Start Item Recommendation (Shallow-RHS)
 - Cold-Start Personalization via Training-Free Priors from Structured World Models (PEP)
@@ -401,6 +402,7 @@
 - TG-CLEA: A Triplet Graph Attention Network with Contrastive Learning for Next Basket Recommendation (TG-CLEA) — University of Siegen et al., arXiv 2612.08772 (Gumbel-Softmax CLEA basket denoising)
 
 ### Diagnostics / Analysis
+- Large Decision Model and JEV as Recommender System: A Diagnostic Perspective (LDM-as-Rec) — UC San Diego / Adobe Research, arXiv 2612.36042 (diagnoses three Large Decision Models as zero-shot answer-probability rankers in sequential, conversational and generative recommendation, exposing known-title, position and dislike-compliance failures)
 - Beyond Asset Recurrence: Transition-Specific Evaluation for Signed Next-Basket Recommendation (Signed Next-Basket) — National Taiwan University / National Institute of Informatics, arXiv 2612.16568 (sign-switch recall exposes blind spot of all-target metrics)
 - Geometric Signatures of Compounding Error in Sequential Recommendation (Geometric Compounding Error) — Independent Researcher, arXiv 2612.14596 (counterfactual rollouts bend away from clean hidden-state manifolds and show negative trajectory-level Ricci curvature)
 - LIME-Rec: Auditing Semantic Gains in Sequential Recommendation (LIME-Rec)
@@ -457,6 +459,7 @@
 - When Historical Labels Are Still Pending: Auditing Search-Onset Prediction at Feed Impressions — Fudan University, arXiv 2612.33828
 
 ### Diffusion
+- Personalized Flow Matching with Dual Preference Dynamics for Sequential Recommendation (PMFlow) — Texas A&M University, arXiv 2612.37739 (history-derived personalized flow prior with separate Global Preference Flow and Instant Interest Flow)
 - HydraLTV: Heterogeneous Behavior-Conditioned Diffusion for Lifetime Value Prediction in Ride-Hailing Platforms (HydraLTV) — HKUST(GZ) / University of Macau, AAAI 2027, arXiv 2612.16191 (hurdle-gated increment diffusion over multi-horizon LTV)
 - Anatomy of a Decision: Uncertainty-aware Hierarchical Intent Learning via Flow Matching for Multimodal Recommendation (UHIFlow) — Northeastern University, China, arXiv 2609.29609
 - X-Rec Technical Report (X-Rec) — TikTok, arXiv 2609.29180
@@ -521,6 +524,7 @@
 - G-W-L Cascade formalizes gradient-to-weight-to-loss divergence in billion-interaction recommenders — arXiv 2610.14394 (Distributed Training / Systems)
 
 ### Evaluation / Benchmark
+- B2B-Parts-Rec: A Novel Dataset to Study Business-to-Business Recommendation Problems (B2B-Parts-Rec) — University of Parma / University of Klagenfurt, KDD 2027 Datasets and Benchmarks, arXiv 2612.36801 (first public large-scale B2B procurement dataset with repeat-aware baseline, two protocols and nine sequential-rec baselines)
 - Beyond the Top-K: Iterative Retrieval Refinement Lets a Weak Retriever Identify Products (IRR) — Harvard University et al., FrontierIR @ AAAI 2027, arXiv 2612.26040 (two benchmarks with break-even-coverage analysis and bundled data manifests) [opensource]
 - Beyond Asset Recurrence: Transition-Specific Evaluation for Signed Next-Basket Recommendation (Signed Next-Basket) — arXiv 2612.16568 (report all-target, continuation and switch recall with conditional direction accuracy)
 - Do Re-ranking Weights Selected on Interaction Logs Respect an Accuracy Budget? Evidence from KuaiRec (KuaiRec Re-ranking Audit) — University of Maine at Presque Isle, arXiv 2612.13864 (100 held-out splits show log-tuned MMR/calibration weights break a 2% NDCG@10 budget in 38% of checks)
@@ -801,6 +805,8 @@
 - AlignGPR: Progressive Category-Collaborative Semantics Aligned Generative POI Recommendation — UESTC, KDD 2027, arXiv 2611.41578
 
 ### Generative Recommendation / VAE
+- SIGER: Scale-aware Identifiers for Generative Recommendation (SIGER) — University at Buffalo / Amazon, arXiv 2612.36146 (scale-aware residual quantization with quantile magnitude tokens cuts SID collision from 5.26% to 0.04%)
+- PMFlow: Personalized Flow Matching with Dual Preference Dynamics for Sequential Recommendation (PMFlow) — Texas A&M University, arXiv 2612.37739 (personalized-prior dual-flow matching for sequential recommendation)
 - Hierarchical Conditional Transition Memory for Generative Recommendation (HCTM) — USTC / BUPT / Shanxi University, arXiv 2612.03251 (retrieval-augmented transition lookup decoupled from context-dependent preference inference)
 - Decision-Native Recommendation with Large Language Models (DICE) — USTC / Independent Researcher, arXiv 2610.34124
 - TransX Technical Report: Scaling Sequence Transduction for Recommendation (TransX) — LinkedIn, arXiv 2610.20913
@@ -1278,6 +1284,7 @@
 - Who Chooses How Preferences Are Aggregated? Auditing Aggregation-Rule Authority in LLM-Based Group Recommendation — Independent Researcher, arXiv 2608.23966
 
 ### Industrial
+- MINT: Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling (MINT) — Etsy Inc., WSDM 2027, arXiv 2612.35836 (lightweight DIN-based mission-aware interest network deployed at Etsy for active and new shopping missions)
 - RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving — Tencent, arXiv 2612.26106 (full-traffic Weixin Video Ads pCVR, +2.16%/+3.12% GMV)
 - CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions — Walmart Global Tech, arXiv 2612.25649 (comparable-value MoE for mixed binary/count/dollar conversions, +0.48% 30-day revenue)
 - Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search — Apple, ECIR 2027 Industry Day, arXiv 2612.26242 (worldwide music-search personalization, +0.26% conversion)
@@ -1785,6 +1792,8 @@
 - Etsy Expert-Aligned LLM Annotator — arXiv 2612.22527 (self-consistent reasoning aligns an LLM judge with subjective marketplace relevance labels)
 
 ### LLM-based Recommendation
+- Large Decision Model and JEV as Recommender System: A Diagnostic Perspective (LDM-as-Rec) — UC San Diego / Adobe Research, arXiv 2612.36042 (Large Decision Models as fast zero-shot probability-scoring recommenders)
+- Community-Grounded Memory: Cold-Start Personalization for LLM Assistants from User Attributes (CGM) — University of Illinois Urbana-Champaign / Amazon.com, arXiv 2612.36431 (community-grounded cold-start opinion prior injected as natural-language memory)
 - Fill in the Blanks: Efficient Cloze-Based User Profiling for Personalized Recommendation (ClozeRec) — arXiv 2612.16498 (cloze-template profiling with a lightweight GRPO policy)
 - One Model, Two Query Worlds (OneModel) — arXiv 2612.16518 (self-hosted Qwen3.5-4B generative query model with music-domain CPT)
 - Intent-guided Semantic Regularization for LLM-enhanced Sequential Recommendation (IntReg) — Sungkyunkwan University / HUFS, WSDM 2027 Findings, arXiv 2612.03208 (frozen LLM intent-mixture as adaptive KL regularization)
@@ -2444,6 +2453,7 @@
 - CC-Gittins: Cost-Efficient Pareto Recommendation for LLM Agentic Workflows — Columbia University / Microsoft, arXiv 2610.26676 [opensource]
 
 ### Re-ranking
+- B2B-Parts-Rec: A Novel Dataset to Study Business-to-Business Recommendation Problems (FASER) — University of Parma / University of Klagenfurt, KDD 2027, arXiv 2612.36801 (SASRec + LightGBM two-stage hybrid re-ranking with machine compatibility and purchase recency)
 - GCR: Generative Contextual Ranking — Meta AI, arXiv 2612.25623 (replaces independent pair scoring with contextual slate decoding, deployed on short-form video)
 - Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search — Apple, ECIR 2027 Industry Day, arXiv 2612.26242 (relevance gate blends a mean-pooled user embedding into the base ranker)
 - Let the Weak Judge: Annotation-Free Process Rewards for Multimodal E-commerce Relevance (WISE-GRPO) — arXiv 2612.16666 (evidence-grounded relevance judgements across four e-commerce benchmarks)
@@ -2825,6 +2835,7 @@
 - RecScale: Stack Less, Loop More for Parameter-Efficient Scaling in Sequential Recommendation (RecScale) — University of Illinois Chicago / Amazon / Stanford University, arXiv 2612.12107 (87.5% encoder parameter reduction at matched depth 16)
 
 ### Security / Adversarial
+- CoRePo: Co-optimized Refinement Poisoning Attacks on Sequential Recommenders (CoRePo) — Zhejiang University of Technology / RMIT University, arXiv 2612.36097 (co-optimized generator and controlled candidate refinement for realistic, diverse poisoning profiles)
 - Algorithmic Harms Associated with Generative Model-Augmented Recommendation Systems — Pinterest, arXiv 2609.33073
 - CoSimRec: Measuring Coordinated-Content Penetration in Recommender Feedback Loops (CoSimRec)
 - VENOMREC: Cross-Modal Interactive Poisoning for Targeted Promotion in Multimodal LLM Recommender Systems (VENOMREC)
@@ -2844,6 +2855,7 @@
 - FUSE: From Discrete to Continuous Attribute Unlearning in Recommender Systems (FUSE) — Hangzhou Dianzi University / Zhejiang University, AAAI 2027, arXiv 2612.12929 (continuous attribute-inference defense)
 
 ### Semantic / Structured IDs
+- SIGER: Scale-aware Identifiers for Generative Recommendation (SIGER) — University at Buffalo / Amazon, arXiv 2612.36146 (scale-aware residual quantization subtracting projection magnitudes for orthogonal minimum-norm residuals plus quantile magnitude tokens)
 - Objective vs. Subjective Content Understanding: semantic-ID cold start under frozen multimodal encoders (Objective vs. Subjective) — Meta, WSDM 2027, arXiv 2612.14174 (measures the semantic-versus-behavioural similarity gap that generative retrieval inherits)
 - BRIDGE: Bridging the Semantic Quantization Gap for Generative Recommendation (BRIDGE) — Kuaishou Technology, arXiv 2611.07425
 - OptST: Optimizing Semantic Tokenization for LLM-Enhanced Recommendation (OptST) — Shenzhen Technology University, arXiv 2611.07523 [opensource]
@@ -3046,6 +3058,8 @@
 - Preference Optimization for LLM-Native Music Recommendation — Meta Platforms, arXiv 2612.34227
 
 ### Sequential Modeling / RoPE
+- PMFlow: Personalized Flow Matching with Dual Preference Dynamics for Sequential Recommendation (PMFlow) — Texas A&M University, arXiv 2612.37739 (personalized prior plus dual long-term/short-term preference flows)
+- CoRePo: Co-optimized Refinement Poisoning Attacks on Sequential Recommenders (CoRePo) — Zhejiang University of Technology / RMIT University, arXiv 2612.36097 (poisoning attack on sequential recommenders with preference-constrained generation and diversity refinement)
 - Beyond Asset Recurrence: Transition-Specific Evaluation for Signed Next-Basket Recommendation (Signed Next-Basket) — arXiv 2612.16568 (signed next-basket transition evaluation)
 - Geometric Signatures of Compounding Error in Sequential Recommendation: trajectory-level Ollivier–Ricci curvature (Geometric Compounding Error) — Independent Researcher, arXiv 2612.14596 (autoregressive feedback amplifies nearby-context divergence across three Amazon domains)
 - Intent-guided Semantic Regularization for LLM-enhanced Sequential Recommendation (IntReg) — Sungkyunkwan University / HUFS, WSDM 2027 Findings, arXiv 2612.03208
