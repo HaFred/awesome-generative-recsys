@@ -378,6 +378,7 @@
 - Evidence Before Sampling: Interpretable Implicit Negative Candidate Discovery for Recommendation (Neg-Cand-ID) — Michigan State University / Intuit, WSDM 2027, arXiv 2610.07708 (support/informativeness/product-relevance scored symbolic rules interpreted by an LLM; 42-file official code, 7/10 opensource)
 - From Head to Tail: LLM-Augmented Sequential Recommendation and Trade-off Optimization (From Head to Tail) — Applied AI Research, Comcast / Carnegie Mellon University — GRAIL 2026, arXiv 2611.31052
 - FA-BUHS: Fairness-Aware Biased User History Synthesis (FA-BUHS) — IIT Patna / Sony Research India, arXiv 2611.35573 (fairness-constrained synthetic interaction histories before representation learning)
+- SARAF: Review-guided Sequence Augmentation with Reasoning and AI Feedback (SARAF) — National University of Singapore / Singapore Management University, arXiv 2612.40880 (LLM reasoning-based pseudo-interaction generation with DPO-tuned candidate ranking)
 
 - RecipeADQA: A User-aware Question-Answering Dataset for Multi-Constraint Recipe Recommendation (RecipeADQA) — Hiroshima University, ADMA 2026, arXiv 2611.31259 (behavior-driven LLM preference extraction into KG-schema multi-constraint QA pairs)
 - OneQuery: Unified Sequence-to-Structure Generation for Multilingual E-commerce Query Understanding — Xiamen University / Alibaba Group / Harbin Institute of Technology, Shenzhen, WSDM 2027 Findings, arXiv 2611.33653 (synthetic-data augmented joint SFT plus RL alignment)
@@ -400,6 +401,7 @@
 - Codebook-Based Semantic IDs in Generative Recommendation: Enabling Interface, Emerging Bottleneck (Codebook-SID Survey) — AI Center / HSE University, RecSys 2026 PPF Track, arXiv 2611.40864
 - Explainability-Guided History Distillation for Efficient Sequential Recommendation (EGHD) — Capital One, LIGHT Workshop @ NeurIPS 2026, arXiv 2611.40045
 - TG-CLEA: A Triplet Graph Attention Network with Contrastive Learning for Next Basket Recommendation (TG-CLEA) — University of Siegen et al., arXiv 2612.08772 (Gumbel-Softmax CLEA basket denoising)
+- Addressing Missing Data Issue for Diffusion-based Recommendation (TDM) — University of Science and Technology of China / The Hong Kong Polytechnic University, SIGIR 2025, arXiv 2505.12283 (dual-side Thompson sampling simulates extra missing data for consistency-regularized diffusion guidance) [opensource]
 
 ### Diagnostics / Analysis
 - Large Decision Model and JEV as Recommender System: A Diagnostic Perspective (LDM-as-Rec) — UC San Diego / Adobe Research, arXiv 2612.36042 (diagnoses three Large Decision Models as zero-shot answer-probability rankers in sequential, conversational and generative recommendation, exposing known-title, position and dislike-compliance failures)
@@ -507,6 +509,7 @@
 - GReCF continuous-space diffusion recommender (GReCF) — HIT / Tianjin University / Beijing Zhongguancun Academy / ZGC Institute of AI / Tsinghua University, arXiv 2612.30575 (residual preference attention injects user/theme conditions into a pretrained diffusion model)
 - PDC: Personalized Content Generation as Preference Distribution Completion (PDC) — Zhongguancun Academy / Tianjin University / HIT / Tsinghua University / ZGC Institute of AI, arXiv 2612.30034 (history-conditioned Riemannian flow matching allocates probability mass in semantic latent space)
 - Diffusion Generative Retrieval of Ordered Slates — Meta, arXiv 2612.31790
+- Addressing Missing Data Issue for Diffusion-based Recommendation (TDM) — University of Science and Technology of China / The Hong Kong Polytechnic University, SIGIR 2025, arXiv 2505.12283 (DDIM-accelerated diffusion recommender robust to missing interactions via dual-side Thompson sampling) [opensource]
 
 ### Distributed Training / Systems
 - Efficient and Robust Online Learning to Rank in Decentralized Systems (RankGuard)
@@ -605,6 +608,7 @@
 - Deal With It: On Better Schedules for Listwise Reranking (DealRank) — Mixedbread / National Institute of Informatics, arXiv 2611.22392 [opensource]
 - MLE Agents: Autonomous ML Engineering in Large-scale Recommendation Systems (MLE Agents) — Meta Platforms, NeurIPS 2026 AutoMLR Workshop oral, arXiv 2611.23910 (objective calibrated to match online impact across 1,097 experiments)
 - User Embeddings are Superpositions of Interpretable Behavioral Modes (User Embeddings SAE) — Amazon, arXiv 2611.08487 (synthetic ground-truth mode recovery plus two real-world datasets, model-agnostic post-hoc audit of rec embeddings)
+- RSE: Reasoning-Snapshot Multi-Embedding for E-Commerce Ad Video Representation (RSE) — Zhejiang University / Alimama Tech, Alibaba, arXiv 2612.39830 (EAV-Bench: four capability axes, nine sub-tasks and eleven dimensions for e-commerce ad video retrieval)
 
 - Towards Realistic Evaluation of Uncertainty Quantification for LLM-Based Recommender Systems (RecUQ) — University of Wisconsin-Madison / UCLA / Northwestern University, TMLR 2026, arXiv 2611.33036 (eight UQ signals compared on identical issued rankings)
 - RecipeADQA: A User-aware Question-Answering Dataset for Multi-Constraint Recipe Recommendation (RecipeADQA) — Hiroshima University, ADMA 2026, arXiv 2611.31259 (128,465 natural-language multi-constraint recipe recommendation questions)
@@ -1018,6 +1022,8 @@
 - RoBlock: Wide and Deep Scaling of Recommender Systems via Embedding Collapse Mitigation (RoBlock) — Hong Kong University of Science and Technology (Guangzhou) / Tencent Inc., AAAI 2027, arXiv 2612.04890
 - Scalable Tokenization of Transactional Payment Data for Generative AI Modeling (Payment Sub-tokens) — Mastercard Ireland, arXiv 2612.03736
 - PALATE: Pretrained Autoregressive LATent Embeddings (PALATE) — DoorDash, GRAIL @ CIKM 2026, arXiv 2610.39090
+- Generalizable Generative Recommendation with Relationship-Aware Code Indices (GenGR) — Leiden University / National University of Singapore, arXiv 2612.40566 (geometry-guided code reindexing with neighborhood supervision and adaptive decoding)
+- Shared Sparse Semantic IDs for Autoregressive and Parallel Generative Recommendation (LARS-NTB) — East China Normal University / Anhui Normal University, arXiv 2612.41137 (Lasso sparse shared-codebook tokenizer plus near-tie branch balancing)
 
 - Speculative Decoding for Semantic-ID-Based Generative Recommendations (SIDECAR) — Etsy Inc., arXiv 2611.32855 (certified speculative decoding for semantic-ID generative recommendation)
 - Omni-SID: Preserving Cross-Modal Retrieval Through Semantic Tokenization for Generative Recommendation (Omni-SID) — ByteDance / Tencent / UCAS / BUPT, arXiv 2611.40810
@@ -1223,6 +1229,7 @@
 - CRISP: Decoupling Item Sequences from Discrete Tokens in Generative Retrieval (CRISP) — Meta / Stony Brook University, arXiv 2612.29693 (span-isolated attention, hierarchical history pointer and SID output head)
 - DSOL: Triplet-Level Metrics and Triplet-Driven Semantic IDs for Generative Retrieval (DSOL) — South China University of Technology / Tencent / The University of Hong Kong, EMNLP 2026, arXiv 2612.30455 (Overlap and POR metrics with a differentiable soft-overlap loss)
 - Diffusion Generative Retrieval of Ordered Slates — Meta, arXiv 2612.31790
+- The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search (Scalpel Edit) — Yuanbao Team, Tencent, arXiv 2612.40698 (regularized least-squares margin editing of selected ranker weights for vertical specialization)
 
 ### Graph-based Recommendation
 - A Text-Attentive GCN for Scholarly Paper Recommendation on the AMiner Citation Network (Text-Attentive GCN) — BPIT, GGSIPU, arXiv 2612.13931 (citation/co-author GCN fused with TF-IDF text attention and cluster pseudo-labels)
@@ -1572,6 +1579,8 @@
 - PALATE: Pretrained Autoregressive LATent Embeddings (PALATE) — DoorDash, GRAIL @ CIKM 2026, arXiv 2610.39090
 - Embedding Subspace Partitioning for Dynamic Multi-Objective Retrieval (ESP) — LinkedIn, RecSys 2026, arXiv 2609.30601
 - From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search (VLM Exact-Match Ranking) — Taobao & Tmall Group of Alibaba, WSDM 2027, arXiv 2611.35508
+- The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search (Scalpel Edit) — Yuanbao Team, Tencent, arXiv 2612.40698 (0.158% weight edit with 87.5% fewer GPU-hours and +14.4% online GSB)
+- RSE: Reasoning-Snapshot Multi-Embedding for E-Commerce Ad Video Representation (RSE) — Zhejiang University / Alimama Tech, Alibaba, arXiv 2612.39830 (+4.6% search-tag HitRate@5 and +14.3% clicks on new tags in short-video advertising)
 
 - LazUnirec: Unifying Retrieval and Ranking in Multi-scenario Industrial Recommendation (LazUnirec) — Alibaba International Digital Commerce Group, arXiv 2611.32590 (deployed unified retrieval-ranking Transformer with shared/private parameters)
 - MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan's Local-Life Services (MT-STAR) — Meituan, arXiv 2611.36946 (fully deployed in Meituan hotel business)
@@ -2090,6 +2099,8 @@
 - Aligning Where It Matters: Critical-Branch Preference Optimization for LLM-based Generative Recommendation (CB-DPO) — Renmin University of China / Tencent PCG, arXiv 2612.01649
 - Agent-R: Making More Evidence Matter in Agentic Multi-Path Recommendation (Agent-R) — Xiaohongshu / Renmin University of China, arXiv 2612.01134
 - Personalized Query Suggestion via Reinforcement Learning with a Production Search Engine in the Loop (QuerySuggestion-RL) — Emory University / Roblox Corporation, arXiv 2612.02013
+- SARAF: Review-guided Sequence Augmentation with Reasoning and AI Feedback (SARAF) — National University of Singapore / Singapore Management University, arXiv 2612.40880 (LLM reasoning augmentation of short behavior sequences aligned by DPO)
+- Fusion and Alignment Enhancement with Large Language Models for Tail-item Sequential Recommendation (FAERec) — Northeastern University, China / HKUST / SUTD, SIGIR 2026, arXiv 2604.03688 (adaptive ID/LLM gating plus item- and feature-level alignment) [opensource]
 
 - Towards Realistic Evaluation of Uncertainty Quantification for LLM-Based Recommender Systems (RecUQ) — University of Wisconsin-Madison / UCLA / Northwestern University, TMLR 2026, arXiv 2611.33036 (record-level uncertainty monitors on frozen LLM rankings)
 - C3H: Compression-to-Consensus Criteria Hijacking in Multimodal LLM Recommender Systems (C3H) — Nanyang Technological University, NeurIPS 2026, arXiv 2611.32780 (zero-query inference-time item promotion attack)
@@ -2251,6 +2262,8 @@
 - CC-RankMixer: View-Centered Training of Per-Token FFNs for Industrial Ranking (CC-RankMixer) — China Mobile / Migu Music / Nankai University, arXiv 2611.40710
 - OmniPreRank: Progressive Computation Reuse for Pre-Ranking as a Step towards Unified Ranking (OmniPreRank) — Taobao & Tmall Group of Alibaba, arXiv 2611.40289
 - Embedding Subspace Partitioning for Dynamic Multi-Objective Retrieval (ESP) — LinkedIn, RecSys 2026, arXiv 2609.30601
+- Shared Sparse Semantic IDs for Autoregressive and Parallel Generative Recommendation (LARS-NTB) — East China Normal University / Anhui Normal University, arXiv 2612.41137 (single shared codebook with Lasso coefficient estimation and token reordering)
+- The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search (Scalpel Edit) — Yuanbao Team, Tencent, arXiv 2612.40698 (inference-preserving targeted weight update on an LLM ranker)
 
 - LazUnirec: Unifying Retrieval and Ranking in Multi-scenario Industrial Recommendation (LazUnirec) — Alibaba International Digital Commerce Group, arXiv 2611.32590 (LoRA-modulated shared attention and task-adaptive sparse MoE)
 - User-Adaptive Fusion of Multiple Foundation Models for Recommender Systems (UF2O) — KAIST, WSDM 2027, arXiv 2611.31951 (separate recommendation views with user-specific fusion weights)
@@ -2431,6 +2444,7 @@
 - CONCORD-Rec: Catalog-Conditioned Modality Utility for Semantic-ID Diffusion Recommendation (CONCORD-Rec) — Tencent / UCAS / BUPT, arXiv 2611.23710 (audiovisual / visual / textual streams under controlled missingness and semantic conflict)
 - Beyond Relevance: An Empirical Study of Multimodal LLMs for Diversity-Aware Recommendation Reranking (Beyond Relevance) — Amazon — arXiv 2611.28379
 - From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search (VLM Exact-Match Ranking) — Taobao & Tmall Group of Alibaba, WSDM 2027, arXiv 2611.35508
+- RSE: Reasoning-Snapshot Multi-Embedding for E-Commerce Ad Video Representation (RSE) — Zhejiang University / Alimama Tech, Alibaba, arXiv 2612.39830 (reasoning-snapshot multi-embedding with an instruction-only router for ad videos)
 
 - C3H: Compression-to-Consensus Criteria Hijacking in Multimodal LLM Recommender Systems (C3H) — Nanyang Technological University, NeurIPS 2026, arXiv 2611.32780 (cross-modal cue selection and constrained text/image edits)
 - MKGE: Grounding User Preferences in Shared Multimodal Concepts for Recommendation — Fudan University, WSDM 2027, arXiv 2611.34436 [opensource; canonical concepts induced from item images and titles]
@@ -2723,6 +2737,7 @@
 - DG-HCA: Dual-Granularity Hierarchical Credit Assignment for Generative Recommendation — Harbin Institute of Technology, Shenzhen, arXiv 2612.34367
 - From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation — City University of Hong Kong / Kuaishou Technology, arXiv 2612.35210
 - Preference Optimization for LLM-Native Music Recommendation — Meta Platforms, arXiv 2612.34227
+- SARAF: Review-guided Sequence Augmentation with Reasoning and AI Feedback (SARAF) — National University of Singapore / Singapore Management University, arXiv 2612.40880 (Direct Preference Optimization over LLM-generated augmentation candidates)
 
 ### Retrieval / Representation
 - Beyond the Top-K: Iterative Retrieval Refinement Lets a Weak Retriever Identify Products (IRR) — Harvard University et al., arXiv 2612.26040 (training-free VLM-guided coarse-to-fine retrieval refinement for product identification)
@@ -2804,6 +2819,8 @@
 - What If Recommender Systems Were Circuits? (CiRe) — Politecnico di Bari / Sapienza, arXiv 2612.22996 (tractable circuit distribution over user-item interactions enabling probabilistic queries)
 - Distinct Semantic IDs for Generative Retrieval via Collision Separation with Stage-Aware Quantized Residuals (DSCS/SAQR) — Amazon, arXiv 2612.27569 (collision-aware RQ-VAE representation learning)
 - Consensus-Anchored Expansion for Noise-Resilient Re-ranking (AgreRank) — University of Delaware / Microsoft, SIGIR 2026, arXiv 2612.27849 (sparse-dense agreement as a retrieval-quality signal)
+- RSE: Reasoning-Snapshot Multi-Embedding for E-Commerce Ad Video Representation (RSE) — Zhejiang University / Alimama Tech, Alibaba, arXiv 2612.39830 (retrieval-reward alignment of routed reasoning-snapshot embeddings)
+- Fusion and Alignment Enhancement with Large Language Models for Tail-item Sequential Recommendation (FAERec) — Northeastern University, China / HKUST / SUTD, SIGIR 2026, arXiv 2604.03688 (curriculum-scheduled dual-level ID/LLM embedding alignment) [opensource]
 
 ### Scaling Laws
 - Farewell to Item IDs: Unlocking the Scaling Potential of Large Ranking Models via Semantic Tokens (TRM)
@@ -3034,6 +3051,8 @@
 - BASIS: Bridging Hard and Soft Semantic IDs for Graph-based Recommendation (BASIS) — East China Normal University / Shanghai Innovation Institute, arXiv 2612.01761
 - Scalable Tokenization of Transactional Payment Data for Generative AI Modeling (Payment Sub-tokens) — Mastercard Ireland, arXiv 2612.03736
 - PALATE: Pretrained Autoregressive LATent Embeddings (PALATE) — DoorDash, GRAIL @ CIKM 2026, arXiv 2610.39090 (next-engagement latent token state as user embedding)
+- Generalizable Generative Recommendation with Relationship-Aware Code Indices (GenGR) — Leiden University / National University of Singapore, arXiv 2612.40566 (relationship-aware code indices with distance-based neighborhood supervision)
+- Shared Sparse Semantic IDs for Autoregressive and Parallel Generative Recommendation (LARS-NTB) — East China Normal University / Anhui Normal University, arXiv 2612.41137 (sparse shared-codebook SIDs with near-tie branch balancing)
 
 - Speculative Decoding for Semantic-ID-Based Generative Recommendations (SIDECAR) — Etsy Inc., arXiv 2611.32855 (prefix probability bounds over the semantic-ID trie)
 - CAMAR: Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation — Hangzhou Dianzi University / NetEase Cloud Music, arXiv 2611.33628 (trainable semantic IDs via multimodal residual quantization)
@@ -3177,6 +3196,9 @@
 - MoR4Rec: Mixture-of-Recursion for Sequential Recommendation (MoR4Rec) — University of Delhi / K.R. Mangalam University / NIT Warangal — arXiv 2611.29462
 - From Head to Tail: LLM-Augmented Sequential Recommendation and Trade-off Optimization (From Head to Tail) — Applied AI Research, Comcast / Carnegie Mellon University — GRAIL 2026, arXiv 2611.31052
 - PALATE: Pretrained Autoregressive LATent Embeddings (PALATE) — DoorDash, GRAIL @ CIKM 2026, arXiv 2610.39090 (GPT-style engagement-sequence pretraining with daily refreshed embedding)
+- SARAF: Review-guided Sequence Augmentation with Reasoning and AI Feedback (SARAF) — National University of Singapore / Singapore Management University, arXiv 2612.40880 (model-agnostic augmentation for short sequential recommendation histories)
+- Addressing Missing Data Issue for Diffusion-based Recommendation (TDM) — University of Science and Technology of China / The Hong Kong Polytechnic University, SIGIR 2025, arXiv 2505.12283 (diffusion generation under missing interaction sequences) [opensource]
+- Fusion and Alignment Enhancement with Large Language Models for Tail-item Sequential Recommendation (FAERec) — Northeastern University, China / HKUST / SUTD, SIGIR 2026, arXiv 2604.03688 (tail-item sequential recommendation via fused ID/LLM embeddings) [opensource]
 
 - User-Adaptive Fusion of Multiple Foundation Models for Recommender Systems (UF2O) — KAIST, WSDM 2027, arXiv 2611.31951 (user-adaptive fusion evaluated in static and sequential recommendation)
 - CAMAR: Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation — Hangzhou Dianzi University / NetEase Cloud Music, arXiv 2611.33628 (multi-domain sequential rec with invariant / specific preference disentanglement)
