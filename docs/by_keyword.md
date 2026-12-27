@@ -645,6 +645,7 @@
 - When Historical Labels Are Still Pending: Auditing Search-Onset Prediction at Feed Impressions — Fudan University, arXiv 2612.33828
 
 ### Fairness
+- Do Recommender Systems Serve Users with Accessibility Needs? Introducing the AccessRec Benchmark (AccessRec) — The University of Queensland, arXiv 2612.38365 (human-annotated POI benchmark of 5,522 accessibility-need users; 17 CF/sequential/generative models show persistent accuracy gap despite longer histories; 5 debiasing methods fail to balance utility and parity) [opensource]
 - How to Train Your Recommender: Ensuring Long-term Fairness (How to Train Your Recommender) — Deakin University, arXiv 2612.16045 (temporal category-aware constraint on RL recommenders, both consumer and provider sides) [opensource]
 - Auditing Title-Style Exposure Shifts in LLM Recommenders with Item Title Generation (Title-Style Exposure) — Chang’an University / Xidian University, AAAI 2027, arXiv 2612.14249 (POS, syntactic and learned style groups reveal persistent exposure shifts not explained by popularity)
 - HAFAR: Hallucination-Aware Filtering and Augmentation Refinement for LLM-Augmented Recommender Systems (HAFAR) — HSE University, arXiv 2612.05834 (removes 91.3% of LLM-augmentation popularity inflation and restores long-tail coverage)
@@ -1291,6 +1292,7 @@
 - Who Chooses How Preferences Are Aggregated? Auditing Aggregation-Rule Authority in LLM-Based Group Recommendation — Independent Researcher, arXiv 2608.23966
 
 ### Industrial
+- Robust Causal Predict-Then-Optimize: Linking Short-Term and Long-Term Metrics in E-Commerce for Cost-Aware Impression Allocation (RC-PTO) — Walmart Global Tech, arXiv 2612.38114 (doubly robust segment-level dose-response curves into a mean-CVaR knapsack LP whose budget dual becomes a serving-time arbitration score, +54% long-term GMV uplift)
 - MINT: Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling (MINT) — Etsy Inc., WSDM 2027, arXiv 2612.35836 (lightweight DIN-based mission-aware interest network deployed at Etsy for active and new shopping missions)
 - RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving — Tencent, arXiv 2612.26106 (full-traffic Weixin Video Ads pCVR, +2.16%/+3.12% GMV)
 - CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions — Walmart Global Tech, arXiv 2612.25649 (comparable-value MoE for mixed binary/count/dollar conversions, +0.48% 30-day revenue)
@@ -1715,6 +1717,7 @@
 - LLM2VM microseconds-on-CPU student (LLM2VM) — Meta, arXiv 2612.30726 (guarded distillation into a lightweight value model recovering over 90% of teacher ranking gain)
 
 ### Infrastructure / Serving
+- REFORGE: Rethinking KV Management for Efficient Generative Recommendation Serving (REFORGE) — Shanghai Jiao Tong University / Huawei Technologies Co., Ltd., arXiv 2612.40988 (separates action-KV intra-user reuse from hybrid item-KV caching/recomputation with cost-guided selective recomputation and NPU config co-search, 3.035x serving throughput)
 - FlashVector: Agent for Hierarchical Model Serving Stack Optimization (FlashVector) — Stanford University / Unity
 - GRACE: Generative Recommender Acceleration Engine for Real-Time Ads Retrieval (GRACE)
 - Enabling High-Bandwidth Flash for Generative Recommendation Serving with Write-Aware KV Cache Policy
@@ -1789,6 +1792,7 @@
 - DualSpec: Joint Spectral Inversion and Distillation for LLM-enhanced Sequential Recommendation — University of Chinese Academy of Sciences, arXiv 2612.34193
 
 ### LLM-as-Judge
+- RevLLM: Training LLMs as Judges for Web-Scale Search Relevance (RevLLM) — Microsoft AI, arXiv 2612.37843 (two-stage curriculum from large-scale LLM-generated supervision to guideline-grounded human annotations for industrial relevance judging)
 - Statistically Reliable LLM-Based Ranking Evaluation via Prediction-Powered Inference (PRECISE)
 - The Utility of LLMs in Recommender Systems Explanation Evaluation
 - Should I Be Polite to My LLM Relevance Judge? Tone as a Severity Operating-Point Shift
@@ -2467,6 +2471,7 @@
 - CC-Gittins: Cost-Efficient Pareto Recommendation for LLM Agentic Workflows — Columbia University / Microsoft, arXiv 2610.26676 [opensource]
 
 ### Re-ranking
+- BandRank: Interval-Anchored ListMLE for Threshold-Transferable Pointwise Reranking (BandRank) — Tencent PCG / The University of Hong Kong / Tencent CSIG, ICLR 2027, arXiv 2612.36574 (couples ListMLE with a query-shared softplus score-band anchor so O(N) pointwise rerankers keep cross-query threshold transferability) [opensource]
 - B2B-Parts-Rec: A Novel Dataset to Study Business-to-Business Recommendation Problems (FASER) — University of Parma / University of Klagenfurt, KDD 2027, arXiv 2612.36801 (SASRec + LightGBM two-stage hybrid re-ranking with machine compatibility and purchase recency)
 - GCR: Generative Contextual Ranking — Meta AI, arXiv 2612.25623 (replaces independent pair scoring with contextual slate decoding, deployed on short-form video)
 - Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search — Apple, ECIR 2027 Industry Day, arXiv 2612.26242 (relevance gate blends a mean-pooled user embedding into the base ranker)
@@ -2635,6 +2640,7 @@
 - SPA Shapley attribution over preference factors (SPA) — University of Science and Technology of China / Nanjing University of Aeronautics and Astronautics, arXiv 2612.30909 (quantifies interaction-specific factor support for decision-aligned explanation)
 
 ### Reinforcement Learning
+- Optimal Spend Perturbation for Campaign Budget Allocation (OSP) — NAVER Corporation, arXiv 2612.38547 (zero-sum random spend perturbations with convexly optimized variances balance exploration cost against marginal-return estimation error; 19-35% lower steady-state regret than Thompson sampling)
 - GameHook: Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising — Kuaishou / USTC / NUS, arXiv 2612.23903 (two-stage SFT + RL with a reward model trained on 14M user interaction records)
 - How to Train Your Recommender: Ensuring Long-term Fairness (How to Train Your Recommender) — arXiv 2612.16045 (fairness constraint in RL recommenders) [opensource]
 - Fill in the Blanks: Efficient Cloze-Based User Profiling (ClozeRec) — arXiv 2612.16498 (GRPO mask selection over cloze templates)
@@ -3234,6 +3240,7 @@
 - IDs That Mean Something: A Hands-On Tutorial on Semantic IDs for Recommender Systems (Semantic-ID-Tutorial) — Huawei Ireland Research Center / UCD, CIKM 2026, arXiv 2611.04140 [opensource]
 
 ### Temporal Stability / Feature Pruning
+- Adaptive Calibration for Reliable Recommendations (CARE) — University of Technology Sydney / The Education University of Hong Kong / Wuhan University, ICML 2026, arXiv 2612.38501 (loss-based drift monitor triggers threshold recalibration plus online aggregation with finite-sample utility-risk guarantees)
 - Decomposing Staleness in Recommender Systems: A Dual-Filter Framework for Supersession and Decay (SDF)
 - Fortress: A Case Study in Stabilizing Search Recommendations
 - FI-ITEP: Intelligent Embedding Pruning for Large-Scale Recommendation Models (FI-ITEP) — Meta, arXiv 2611.25288
