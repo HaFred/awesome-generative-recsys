@@ -1,6 +1,7 @@
 # Papers by Keyword
 
 ### Agent / LLM Agent
+- MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters (MAG) — DeepLethe / HKUST-GZ / SJTU / Tsinghua University / Beihang University, arXiv 2612.37124 (one 4B model's weights specialize by depth and input into retrieval, early-exit reranking and multi-hop search planning) [opensource]
 - GameHook: Hook First, Play Real — Kuaishou / USTC / NUS, arXiv 2612.23903 (hook-centric multi-agent framework coordinating narrative planning, hook refinement and audiovisual composition)
 - RECTHRY: Open-Ended Autonomous Model Research for Recommendation Systems (RECTHRY) — Google, NeurIPS 2026 AMLR, arXiv 2612.16576 (hypothesis-tier autonomous agent with batch-parallel trials and a lineage graph)
 - RecSys Factory: Bounding LLM Agent Autonomy to Decision Points in the Industrial Recommender Lifecycle (RecSys Factory) — Tencent, arXiv 2608.11241
@@ -404,6 +405,8 @@
 - Addressing Missing Data Issue for Diffusion-based Recommendation (TDM) — University of Science and Technology of China / The Hong Kong Polytechnic University, SIGIR 2025, arXiv 2505.12283 (dual-side Thompson sampling simulates extra missing data for consistency-regularized diffusion guidance) [opensource]
 
 ### Diagnostics / Analysis
+- Does a Class Weight Pay? A Matched-Twin Audit of Weighted Configurations in Boosted One-vs-Rest Top-$K$ Ranking (Does a Class Weight Pay?) — Shiga University, arXiv 2612.20772 (pre-registered matched-twin audit finds class weights usually dropped once start/leaf-step cap/tree count are tuned alike) [opensource]
+- Does Reinforcement-Learned Reasoning Make LLM Rerankers Generalise? A Reproducibility Study of Rank-R1 (Rank-R1 Repro) — Independent Researcher, arXiv 2612.36112 (replicates GRPO vs SFT with seed/code-revision sensitivity audit and new TEMPO/RECOR benchmarks)
 - Large Decision Model and JEV as Recommender System: A Diagnostic Perspective (LDM-as-Rec) — UC San Diego / Adobe Research, arXiv 2612.36042 (diagnoses three Large Decision Models as zero-shot answer-probability rankers in sequential, conversational and generative recommendation, exposing known-title, position and dislike-compliance failures)
 - Beyond Asset Recurrence: Transition-Specific Evaluation for Signed Next-Basket Recommendation (Signed Next-Basket) — National Taiwan University / National Institute of Informatics, arXiv 2612.16568 (sign-switch recall exposes blind spot of all-target metrics)
 - Geometric Signatures of Compounding Error in Sequential Recommendation (Geometric Compounding Error) — Independent Researcher, arXiv 2612.14596 (counterfactual rollouts bend away from clean hidden-state manifolds and show negative trajectory-level Ricci curvature)
@@ -527,6 +530,8 @@
 - G-W-L Cascade formalizes gradient-to-weight-to-loss divergence in billion-interaction recommenders — arXiv 2610.14394 (Distributed Training / Systems)
 
 ### Evaluation / Benchmark
+- Does Reinforcement-Learned Reasoning Make LLM Rerankers Generalise? A Reproducibility Study of Rank-R1 (Rank-R1 Repro) — Independent Researcher, ECIR 2027, arXiv 2612.36112 (reproducibility audit of GRPO-trained setwise rerankers on one 24 GB consumer GPU)
+- "I Don't Like That, Show Me Less": Why Adolescent's Attempts to Manage Personalization on Social Media Backfire (Adolescent Personalization Controls) — University of St. Gallen / University of Lausanne, CHI 2027, arXiv 2612.30589 (mixed-methods workshop evaluating practical usability of platform personalization controls)
 - B2B-Parts-Rec: A Novel Dataset to Study Business-to-Business Recommendation Problems (B2B-Parts-Rec) — University of Parma / University of Klagenfurt, KDD 2027 Datasets and Benchmarks, arXiv 2612.36801 (first public large-scale B2B procurement dataset with repeat-aware baseline, two protocols and nine sequential-rec baselines)
 - Beyond the Top-K: Iterative Retrieval Refinement Lets a Weak Retriever Identify Products (IRR) — Harvard University et al., FrontierIR @ AAAI 2027, arXiv 2612.26040 (two benchmarks with break-even-coverage analysis and bundled data manifests) [opensource]
 - Beyond Asset Recurrence: Transition-Specific Evaluation for Signed Next-Basket Recommendation (Signed Next-Basket) — arXiv 2612.16568 (report all-target, continuation and switch recall with conditional direction accuracy)
@@ -645,6 +650,9 @@
 - When Historical Labels Are Still Pending: Auditing Search-Onset Prediction at Feed Impressions — Fudan University, arXiv 2612.33828
 
 ### Fairness
+- "I Don't Like That, Show Me Less": Why Adolescent's Attempts to Manage Personalization on Social Media Backfire (Adolescent Personalization Controls) — University of St. Gallen / University of Lausanne, CHI 2027, arXiv 2612.30589 (awareness rises but minors' attempts to diversify feeds are read as engagement, reinforcing filter bubbles)
+- Does a Class Weight Pay? A Matched-Twin Audit of Weighted Configurations in Boosted One-vs-Rest Top-$K$ Ranking (Does a Class Weight Pay?) — Shiga University, arXiv 2612.20772 (rare-tercile recall@7 paired with MAP@7 in a registered class-imbalance audit) [opensource]
+- Is it Explanation or Control? An Experimental Study of Counterfactual Explanations and User Control in News Recommender Systems (Explanation or Control) — Jheronimus Academy of Data Science / Eindhoven University of Technology / University of Amsterdam, IUI 2027, arXiv 2612.17106 (2×2 user study isolating agency effects of counterfactual explanations vs reading-history control)
 - Do Recommender Systems Serve Users with Accessibility Needs? Introducing the AccessRec Benchmark (AccessRec) — The University of Queensland, arXiv 2612.38365 (human-annotated POI benchmark of 5,522 accessibility-need users; 17 CF/sequential/generative models show persistent accuracy gap despite longer histories; 5 debiasing methods fail to balance utility and parity) [opensource]
 - How to Train Your Recommender: Ensuring Long-term Fairness (How to Train Your Recommender) — Deakin University, arXiv 2612.16045 (temporal category-aware constraint on RL recommenders, both consumer and provider sides) [opensource]
 - Auditing Title-Style Exposure Shifts in LLM Recommenders with Item Title Generation (Title-Style Exposure) — Chang’an University / Xidian University, AAAI 2027, arXiv 2612.14249 (POS, syntactic and learned style groups reveal persistent exposure shifts not explained by popularity)
@@ -1632,6 +1640,7 @@
 - Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction — Meituan, arXiv 2612.33820
 
 ### Inference
+- Quantize, Repair, Check: How Far LLM Embedders and Rerankers Can Go Below 16 Bits (Quantize, Repair, Check) — TH Deggendorf / Universität Passau, WSDM 2027, arXiv 2612.39298 (GGUF equivalence testing of 16 rerankers/embedders with imatrix and low-rank adapter repairs plus a label-free check) [opensource]
 - CompRank: Efficient LLM Reranking via Token-Level Compression and Decoding-Free Scoring (CompRank)
 - Asymmetric Generative Recommendation via Multi-Expert Projection and Multi-Faceted Hierarchical Quantization (AsymRec) 
 - Gated Bidirectional Linear Attention for Generative Retrieval (GBLA)
@@ -1805,6 +1814,8 @@
 - Etsy Expert-Aligned LLM Annotator — arXiv 2612.22527 (self-consistent reasoning aligns an LLM judge with subjective marketplace relevance labels)
 
 ### LLM-based Recommendation
+- Knowing How to Profile: Difficulty-Adaptive Inference for Reliable User Profiling (DAUPI) — University of Chinese Academy of Sciences / ICT CAS, arXiv 2612.36552 (routes each user attribute by evidence state to direct extraction, aggregation or conflict verification with calibrated acceptance)
+- Is it Explanation or Control? An Experimental Study of Counterfactual Explanations and User Control in News Recommender Systems (Explanation or Control) — Jheronimus Academy of Data Science / Eindhoven University of Technology / University of Amsterdam, IUI 2027, arXiv 2612.17106 (NewsFlow 2×2 study of counterfactual explanations and reading-history control)
 - Large Decision Model and JEV as Recommender System: A Diagnostic Perspective (LDM-as-Rec) — UC San Diego / Adobe Research, arXiv 2612.36042 (Large Decision Models as fast zero-shot probability-scoring recommenders)
 - Community-Grounded Memory: Cold-Start Personalization for LLM Assistants from User Attributes (CGM) — University of Illinois Urbana-Champaign / Amazon.com, arXiv 2612.36431 (community-grounded cold-start opinion prior injected as natural-language memory)
 - Fill in the Blanks: Efficient Cloze-Based User Profiling for Personalized Recommendation (ClozeRec) — arXiv 2612.16498 (cloze-template profiling with a lightweight GRPO policy)
@@ -2471,6 +2482,11 @@
 - CC-Gittins: Cost-Efficient Pareto Recommendation for LLM Agentic Workflows — Columbia University / Microsoft, arXiv 2610.26676 [opensource]
 
 ### Re-ranking
+- Quantize, Repair, Check: How Far LLM Embedders and Rerankers Can Go Below 16 Bits (Quantize, Repair, Check) — TH Deggendorf / Universität Passau, WSDM 2027, arXiv 2612.39298 (safe GGUF quantization levels and imatrix/adapter repairs for LLM rerankers within ±0.01 nDCG@10) [opensource]
+- MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters (MAG) — DeepLethe / HKUST-GZ / SJTU / Tsinghua University / Beihang University, arXiv 2612.37124 (12-layer early-exit reranker conditioned on bridging-entity query beats a 32-layer question-only reranker) [opensource]
+- Does Reinforcement-Learned Reasoning Make LLM Rerankers Generalise? A Reproducibility Study of Rank-R1 (Rank-R1 Repro) — Independent Researcher, ECIR 2027, arXiv 2612.36112 (reproduces GRPO setwise reranker gains and tests TEMPO/RECOR generalization)
+- J2List: Two-Level Listwise Scoring with JEV for Long-Document Reranking (J2List) — Soochow University / Univ. Grenoble Alpes, ECIR 2027, arXiv 2612.29110 (training-free two-level JEV expected-relevance scoring cutting requests by 97.4%)
+- JevRerank: Typed Decision Models as Reranking Agents in Information Retrieval (JevRerank) — University of Toronto, arXiv 2612.33328 (pointwise, pairwise and windowed-listwise formulations of Jev 1.13 answer probabilities as relevance scores)
 - BandRank: Interval-Anchored ListMLE for Threshold-Transferable Pointwise Reranking (BandRank) — Tencent PCG / The University of Hong Kong / Tencent CSIG, ICLR 2027, arXiv 2612.36574 (couples ListMLE with a query-shared softplus score-band anchor so O(N) pointwise rerankers keep cross-query threshold transferability) [opensource]
 - B2B-Parts-Rec: A Novel Dataset to Study Business-to-Business Recommendation Problems (FASER) — University of Parma / University of Klagenfurt, KDD 2027, arXiv 2612.36801 (SASRec + LightGBM two-stage hybrid re-ranking with machine compatibility and purchase recency)
 - GCR: Generative Contextual Ranking — Meta AI, arXiv 2612.25623 (replaces independent pair scoring with contextual slate decoding, deployed on short-form video)
@@ -2640,6 +2656,7 @@
 - SPA Shapley attribution over preference factors (SPA) — University of Science and Technology of China / Nanjing University of Aeronautics and Astronautics, arXiv 2612.30909 (quantifies interaction-specific factor support for decision-aligned explanation)
 
 ### Reinforcement Learning
+- Does Reinforcement-Learned Reasoning Make LLM Rerankers Generalise? A Reproducibility Study of Rank-R1 (Rank-R1 Repro) — Independent Researcher, ECIR 2027, arXiv 2612.36112 (GRPO vs SFT replication showing seed/version sensitivity and no generalization gain on new benchmarks)
 - Optimal Spend Perturbation for Campaign Budget Allocation (OSP) — NAVER Corporation, arXiv 2612.38547 (zero-sum random spend perturbations with convexly optimized variances balance exploration cost against marginal-return estimation error; 19-35% lower steady-state regret than Thompson sampling)
 - GameHook: Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising — Kuaishou / USTC / NUS, arXiv 2612.23903 (two-stage SFT + RL with a reward model trained on 14M user interaction records)
 - How to Train Your Recommender: Ensuring Long-term Fairness (How to Train Your Recommender) — arXiv 2612.16045 (fairness constraint in RL recommenders) [opensource]

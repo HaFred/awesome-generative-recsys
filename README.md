@@ -40,7 +40,7 @@ mindmap
         InvariRank -- RMIT
         DealRank -- Mixedbread / NII
         Yuanbao-Reranker -- Yuanbao Search, Tencent
-        BandRank -- Tencent PCG / The University of Hong Kong
+        MAG -- DeepLethe
         Agentic Waterfall -- 2012 Laboratories, Huawei
         Familiarity-Aware -- Tsinghua University
         AGLET -- UESTC / A*STAR
@@ -62,14 +62,14 @@ mindmap
         DualSpec -- University of Chinese Academy of Sciences
         Tencent Advertising -- Tencent
         RecScale -- University of Illinois Chicago / Amazon
+        Quantize, Repair, Check -- TH Deggendorf
     Feature Layer: Item Representation & Tokenization
       Semantic ID & Tokenization
-        CVGR2 -- Central South University
         Latte -- UCSD
         FORGE SID -- Zhejiang U / Alibaba
       Feature Quality & Safety
         Search-Onset Label Audit -- Fudan University
-        AccessRec -- The University of Queensland
+        Does a Class Weight Pay -- Shiga University
 
 ```
 
@@ -206,6 +206,152 @@ We only keep the last 10 days summary below, for the past records before these, 
      - **Fairness: 2/10** — coverage and stability are discussed, but no explicit group-fairness or bias audit.
      - **Robustness: 8/10** — extensive in-production accuracy, stability and discriminative-power analyses over heterogeneous web content and strong baselines.
      - **Impact: 7/10** — directly relevant to web-scale search relevance monitoring from Microsoft AI, where online A/B testing is impractical.
+
+*Second pass, Monday, December 28, 2026 at 23:05 HKT: all five `/list/<cat>/new` pages still read "Showing new listings for Friday, 25 December 2026" (cs.IR 10 new / 5 cross / 18 replacement; 771 unique IDs across cs.IR/AI/LG/CL/MM; arXiv API confirms the latest cs.IR submission is 2612.41137 on 24 Dec, with no new announcement since the 00:16 pass), so the strict 24-hour window remained closed and identical to the earlier run. The full fallback chain was disclosed: (1) `date_list = [2026-12-16, 2026-12-24, 2026-12-25, 2026-12-27, 2026-12-28]` (missing date sections inside the current README); (2) papers from the second date-section title (`### Papers December 23`) through today cross-checked against the cs.IR API (300 most recent entries), WebSearch and paper-daily personalization digests; (3) a last-three-month title-filtered arXiv API pool plus WebSearch supplied nine on-topic, genuinely-new recommendation/ranking papers absent from the 1,418-ID master dedup set. **3 are open-source**: MAG / 2612.37124 (9/10, Apache-2.0 116-file repo with Rust gateway, vLLM engine, MuSiQue eval data/scripts and Hugging Face MAG-4B weights), Quantize, Repair, Check / 2612.39298 (8/10, MIT 165-file end-to-end quantization artifact with configs, scoring/stats/plot scripts and stored per-query results) and Does a Class Weight Pay? / 2612.20772 (8/10, 801-file repo with `oddslip` library, registered plans, canonical JSON results, bootstrap draws, CI and Zenodo DOI), so By Opensource goes 337 -> 340. The 30-leaf mindmap adds MAG under Decision / Ranking & Reranking, Quantize, Repair, Check under Representation / Optimization & Scaling and Does a Class Weight Pay? under Feature / Feature Quality & Safety, and drops AccessRec (7/10), BandRank (8/10) and CVGR2 (8/10), keeping all three layers (Decision 11 / Representation 15 / Feature 4). Rank-R1 Repro joins the README RL / Reinforcement Learning subsection. No re-hits: no previously-indexed paper resurfaced in the closed window. Housekeeping needs no archive move (README still holds the last 10 date sections, Dec 15 - Dec 28).*
+
+8. **Quantize, Repair, Check: How Far LLM Embedders and Rerankers Can Go Below 16 Bits (Quantize, Repair, Check)**
+   * Affiliation: TH Deggendorf / Universität Passau — *(Lorenz Wendlinger, Wissal Messikh, Michael Dinzinger, Florian Wahl)*
+   * Link: [arxiv.org/abs/2612.39298](https://arxiv.org/abs/2612.39298)
+   * Venue: WSDM 2027 (short paper)
+   * TL;DR: Stress-tests GGUF weight quantization across 16 LLM embedders and rerankers on deeply judged TREC DL pools, mapping safe levels, cheap repairs and a judgment-free equivalence check.
+   * Key techniques:
+     - Equivalence-tests 16 rerankers and embedders from Q8_0 to Q2_K against 16-bit baselines within ±0.01 nDCG@10 on deeply judged lists, with full-corpus and out-of-domain checks, finding safe levels from Q8_0 down to Q3_K_M (median 61% smaller file)
+     - Uses llama.cpp's importance matrix (imatrix) computed from MS MARCO text as a free repair removing up to nine tenths of the Q3_K_M loss, plus a small low-rank adapter where needed so 12 models hold at Q3_K_M
+     - Validates a label-free top-10 overlap check against the 16-bit model on 87 calibration and 133 unseen configurations, and transfers it to TREC-COVID, BEIR, NeuCLIR and MIRACL-de
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 8/10** — MIT-licensed 165-file `github.com/wendli01/p2026-retrieval-quant` with configs, GGUF/imatrix/adapter build pipeline, llama.cpp scoring scripts, statistics and figure/table generators, stored per-query results and a README mapping every artifact to a paper number; complete and reproducible.
+     - **Novelty: 7/10** — first systematic equivalence study of GGUF quantization levels and repairs for LLM embedders/rerankers on deeply judged pools rather than shallow benchmarks.
+     - **Fairness: 1/10** — retrieval efficiency/quality focus with no group-fairness or exposure analysis.
+     - **Robustness: 9/10** — 16 models, deeply judged TREC DL pools, out-of-domain imatrix and transfer tests across five additional collections.
+     - **Impact: 7/10** — WSDM 2027 short paper giving deployment-ready quantization guidance for retrieval pipelines combining embedders, rerankers and generators.
+
+9. **MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters (MAG)**
+   * Affiliation: DeepLethe / The Hong Kong University of Science and Technology (Guangzhou) / Shanghai Jiao Tong University / Tsinghua University / Beihang University — *(Dongxu Yang, Yuyu Luo, Youmin Chen, Ying Zhao, Xiaojian Liao)*
+   * Link: [arxiv.org/abs/2612.37124](https://arxiv.org/abs/2612.37124)
+   * Venue: arXiv preprint, cs.CL (submitted 22 Dec 2026)
+   * TL;DR: Shows a single 4B model's weights can specialize by depth and input into retrieval, early-exit reranking and multi-hop search planning, replacing a three-model RAG stack.
+   * Key techniques:
+     - Specializes one weight set across stages via computational depth and input context: early layers retrieve, a middle-layer exit reranks given both question and current query, and the full model plans subsequent search steps
+     - On identical MuSiQue later-hop candidate sets, a 12-layer reranker conditioned on question plus bridging-entity query beats a 32-layer question-only reranker (54.0% vs 50.0% recall@10 on previously uncited evidence); masking the entity drops it to 43.5%
+     - A shallow early-exit filter lets the reranker rescore just 20 of 100 passages; released as MAG-4B running on one 24 GB GPU with a Rust gateway and vLLM engine, tested up to a 3.7M-passage company collection
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 9/10** — Apache-2.0 116-file `github.com/deeplethe/mag` with API.md, MODEL_CARD.md, MuSiQue evaluation scripts/records/questions/corpus, examples, Rust gateway, quick-start and Hugging Face weights `DeepLethe/MAG-4B` built on Qwen3.5-4B; complete and runnable.
+     - **Novelty: 8/10** — clean demonstration that shared weights can specialize into retrieval, reranking and planning by depth and query conditioning rather than separate models.
+     - **Fairness: 2/10** — efficiency/effectiveness focus with no demographic or exposure-fairness audit.
+     - **Robustness: 7/10** — entity-masking ablations and transfer from Wikipedia training to news, legal and company documents, though mainly evaluated on multi-hop QA.
+     - **Impact: 7/10** — one-model, one-GPU RAG stack with full code and weights release, directly relevant to industrial retrieval/reranking serving.
+
+10. **Does a Class Weight Pay? A Matched-Twin Audit of Weighted Configurations in Boosted One-vs-Rest Top-K Ranking (Does a Class Weight Pay?)**
+   * Affiliation: Shiga University — *(Akifumi Goto)*
+   * Link: [arxiv.org/abs/2612.20772](https://arxiv.org/abs/2612.20772)
+   * Venue: arXiv preprint, cs.IR (submitted 13 Dec 2026)
+   * TL;DR: A pre-registered matched-twin audit finds per-label class weights usually fail to improve boosted one-vs-rest top-K ranking once start, leaf-step cap and tree count are tuned equally.
+   * Key techniques:
+     - Decomposes a class weight's configuration into start (default prior log-odds vs weighted prior adding ln w_j), leaf-step cap and tree count, comparing each weighted ranker to an unweighted twin tuned and calibrated alike
+     - Applies a pre-registered keep rule across MAP@7 and rare-tercile recall@7 in seven settings plus an untuned Instacart cell: from the default start the weight is dropped in all eight settings (twin median MAP@7 lead 0.0102–0.0234, Instacart 0.0315); from the weighted prior it is kept only on bibtex and Instacart yet still loses to a same-start unweighted control
+     - Releases canonical results, draws and a 54-page supplement documenting the registered plan and post-results analyses, distinguishing stability from significance
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 8/10** — 801-file `github.com/souldrive7/odds-shift-slippage` (Zenodo concept DOI 10.5281/zenodo.22719148) with `oddslip` library, pre-registration files, canonical JSON results, bootstrap draws, `.zenodo.json`, CITATION.cff, CI workflow and LaTeX sources; README is centered on the companion paper so paper-2 reproduction is less turnkey.
+     - **Novelty: 6/10** — careful configuration-matched audit of a textbook imbalance remedy rather than a new algorithm.
+     - **Fairness: 6/10** — targets rare-label utility and class imbalance in top-K ranking, with rare-tercile recall as a registered criterion.
+     - **Robustness: 8/10** — pre-registered rule, matched twins, five overlapping subsamples, bootstrap draws and full supplementary analyses.
+     - **Impact: 5/10** — practical negative result discouraging reflexive class weighting in imbalanced top-K rankers, from a single-author study.
+
+11. **Does Reinforcement-Learned Reasoning Make LLM Rerankers Generalise? A Reproducibility Study of Rank-R1 (Rank-R1 Repro)**
+   * Affiliation: Independent Researcher, United States — *(Anpu Li, Wenlan Wei, Wenhe Li)*
+   * Link: [arxiv.org/abs/2612.36112](https://arxiv.org/abs/2612.36112)
+   * Venue: ECIR 2027 (Reproducibility Track)
+   * TL;DR: Reproduces Rank-R1's GRPO-vs-SFT setwise LLM reranker comparisons on one 24 GB GPU and finds the claimed RL generalization advantage vanishes on new temporal and conversational benchmarks.
+   * Key techniques:
+     - Replicates released Rank-R1 code and checkpoints while auditing undocumented variation: document order inside comparisons, code revisions, inference-server defaults and first-stage settings
+     - Reproduces the in-domain parity (within 0.03 nDCG@10) and BRIGHT 14B GRPO gain (+0.040 vs reported +0.038), but notes the original zero-shot results attribute only a third of that gap to RL training
+     - At 7B the leader flips with shuffle seed and between paper versions (43 and 54 test queries unresolved over ten seeds); on TEMPO and RECOR's new conversational domains GRPO shows no advantage over SFT
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — reproducibility study built on Rank-R1's released code and checkpoints; no new repository released.
+     - **Novelty: 5/10** — replication and variance audit rather than a new method, but surfaces seed/revision sensitivity the original omitted.
+     - **Fairness: 2/10** — no group-fairness or exposure analysis.
+     - **Robustness: 9/10** — multi-seed, multi-version, multi-benchmark replication on a single consumer GPU with explicit sensitivity diagnostics.
+     - **Impact: 7/10** — ECIR 2027 reproducibility-track negative result tempering claims of GRPO superiority for reasoning-intensive reranking.
+
+12. **Knowing How to Profile: Difficulty-Adaptive Inference for Reliable User Profiling (DAUPI)**
+   * Affiliation: University of Chinese Academy of Sciences / Institute of Computing Technology, Chinese Academy of Sciences — *(Xinchi Wei, Yinghan Shen, Huawei Shen)*
+   * Link: [arxiv.org/abs/2612.36552](https://arxiv.org/abs/2612.36552)
+   * Venue: arXiv preprint, cs.CL (submitted 22 Dec 2026)
+   * TL;DR: DAUPI diagnoses per-attribute evidence states and routes each to direct extraction, evidence aggregation or conflict verification, accepting only traceable, calibrated predictions and leaving the rest Unknown.
+   * Key techniques:
+     - Classifies evidence for each user attribute as direct, distributed, conflicting or insufficient instead of applying a single terminal confidence threshold that trades away coverage
+     - Routes each attribute to direct extraction, multi-message evidence aggregation or conflict verification; unresolved attributes are abstained as Unknown
+     - Requires both traceable evidence support and calibrated confidence for final acceptance, achieving the highest harmonic mean of selective accuracy and coverage (78.75%) and highest effective correct rate among evaluated systems
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available.
+     - **Novelty: 7/10** — evidence-state diagnosis and per-attribute routing replaces post-hoc confidence thresholding for LLM user profiling.
+     - **Fairness: 3/10** — reduces plausible-but-unsupported profile attributions, but no demographic fairness analysis.
+     - **Robustness: 8/10** — 26-page study with 31 tables covering conflicting, distributed and insufficient evidence states, with selective-prediction coverage/risk evaluation.
+     - **Impact: 6/10** — reliability layer relevant to personalized systems that consume LLM-inferred user profiles.
+
+13. **JevRerank: Typed Decision Models as Reranking Agents in Information Retrieval (JevRerank)**
+   * Affiliation: University of Toronto — *(Yifan Simon Liu, Qianfeng Wen, Zexi Jin, Xin Liu, Difan Jiao, Zhenwei Tang)*
+   * Link: [arxiv.org/abs/2612.33328](https://arxiv.org/abs/2612.33328)
+   * Venue: arXiv preprint, cs.IR (submitted 20 Dec 2026)
+   * TL;DR: Formalizes pointwise, pairwise and windowed-listwise formulations that turn a typed decision model's answer probabilities into reranking scores, showing Jev 1.13 beats BM25/BGE baselines at lower API cost.
+   * Key techniques:
+     - Maps probability distributions over a specified answer set into three ranking formulations: pointwise relevance scoring, pairwise document comparison and listwise ranking through windowed candidate selection
+     - Pointwise Jev shows a clear advantage over evaluated proprietary pointwise LLMs on reasoning-intensive retrieval tasks
+     - Achieves competitive ranking quality at substantially lower standardized reranking API cost than proprietary LLMs, with effectiveness shown to depend on both formulation and retrieval scenario
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available; uses the proprietary Jev 1.13 decision model via API.
+     - **Novelty: 6/10** — systematic formulation of typed decision models as rerankers, building on the emergent JEV-as-ranker line.
+     - **Fairness: 2/10** — no fairness or exposure analysis.
+     - **Robustness: 7/10** — evaluates multiple formulations against BM25 and BGE-base-en-v1.5 baselines with standardized cost accounting, though limited to one decision model.
+     - **Impact: 6/10** — practical low-cost reranking alternative for reasoning-intensive retrieval from University of Toronto.
+
+14. **J2List: Two-Level Listwise Scoring with JEV for Long-Document Reranking (J2List)**
+   * Affiliation: Soochow University / Univ. Grenoble Alpes, CNRS, Grenoble INP, LIG — *(Minghan Li, Eric Gaussier)*
+   * Link: [arxiv.org/abs/2612.29110](https://arxiv.org/abs/2612.29110)
+   * Venue: ECIR 2027
+   * TL;DR: Training-free two-level listwise reranker uses the JEV decision model's expected relevance to score blocks within each document and then compare documents through their selected evidence.
+   * Key techniques:
+     - Inner stage jointly scores blocks within a document and selects original evidence by expected relevance (ER); outer stage uses the same model to compare documents via their evidence without propagating inner scores
+     - Reaches nDCG@10 of 0.759 and 0.481 on TREC DL19 and DL23 document ranking, significantly beating leading-block and Qwen3-based selection
+     - Cuts requests by 97.4% and input tokens by 57.3% on DL19 versus independent block scoring; ablations identify outer listwise comparison as the larger gain and support ER over most-likely-grade scoring
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available (training-free method using the JEV decision model).
+     - **Novelty: 7/10** — two-level listwise evidence selection and document comparison via expected relevance under a decision model.
+     - **Fairness: 2/10** — no group-fairness or exposure analysis.
+     - **Robustness: 7/10** — significant gains on two TREC DL collections with ablations, but relies on JEV API availability.
+     - **Impact: 6/10** — ECIR 2027 training-free reranker with a 97.4% request reduction over independent block scoring.
+
+15. **"I Don't Like That, Show Me Less": Why Adolescent's Attempts to Manage Personalization on Social Media Backfire, and How Design and Policy Can Support Them Better (Adolescent Personalization Controls)**
+   * Affiliation: University of St. Gallen / University of Lausanne — *(Luka Bekavac, Alice Palmieri, Jannis Strecker-Bischoff, Simon Mayer, Aurelia Tamò-Larrieux)*
+   * Link: [arxiv.org/abs/2612.30589](https://arxiv.org/abs/2612.30589)
+   * Venue: CHI 2027
+   * TL;DR: A mixed-methods workshop with 30 Swiss adolescents shows that raising algorithmic awareness does not yield effective feed diversification because explicit controls are hard to find and ordinary actions are read as engagement.
+   * Key techniques:
+     - 18 children (10–14) and 12 older adolescents (16–20) drew and discussed their filter bubbles, attempted to diversify preconfigured Instagram feeds, and took an algorithmic awareness scale before and after
+     - Finds awareness rises on all dimensions yet children cannot locate explicit personalization controls and use actions such as commenting that recommenders read as engagement, inadvertently reinforcing the patterns they try to remove
+     - Derives five design requirements and policy implications, arguing platforms should assess the practical usability of controls rather than mere availability
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code or dataset release; qualitative human-subjects study.
+     - **Novelty: 7/10** — links increased algorithmic awareness to counterproductive control behavior in minors on live feeds.
+     - **Fairness: 8/10** — centers user agency, filter bubbles and harmful exposure for a vulnerable minor group.
+     - **Robustness: 6/10** — mixed-methods design with 30 participants, limited to one country and platform.
+     - **Impact: 7/10** — CHI 2027 paper with direct implications for regulator-mandated personalization controls.
+
+16. **Is it Explanation or Control? An Experimental Study of Counterfactual Explanations and User Control in News Recommender Systems (Explanation or Control)**
+   * Affiliation: Jheronimus Academy of Data Science / Eindhoven University of Technology / University of Amsterdam — *(Fehmican Aydemir, Jasmin Kareem, Martijn C. Willemsen)*
+   * Link: [arxiv.org/abs/2612.17106](https://arxiv.org/abs/2612.17106)
+   * Venue: IUI 2027 (conditionally accepted)
+   * TL;DR: A 2×2 user study with a custom NewsFlow news recommender disentangles counterfactual explanations from reading-history control to identify which drives user agency and satisfaction.
+   * Key techniques:
+     - Builds NewsFlow, a custom news recommender interface varying counterfactual explanations and reading-history control in a 2×2 between-subjects design
+     - Evaluates individual and joint effects on user satisfaction, agency and perceived understanding with structural equation modelling
+     - Isolates whether transparency or control drives better user outcomes and whether counterfactual explanations specifically support agency
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code or data available.
+     - **Novelty: 6/10** — clean factorial separation of explanation and control mechanisms in a news recommender.
+     - **Fairness: 5/10** — addresses transparency, user agency and filter-bubble concerns, but no demographic fairness audit.
+     - **Robustness: 6/10** — controlled between-subjects user study with 18 pages plus 14-page appendix, bounded to a custom interface and one domain.
+     - **Impact: 6/10** — IUI 2027 design guidance for explainable and controllable recommenders.
 
 ---
 
@@ -2041,6 +2187,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 10/10 | Expressiveness Limits of Autoregressive Semantic ID Generation in Generative Recommendation (Latte) |
 | 10/10 | MiniOneRec: An Open-Source Framework for Scaling Generative Recommendation |
 | 10/10 | RecRM-Bench: Benchmarking Multidimensional Reward Modeling for Agentic Recommender Systems |
+| 9/10 | MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters (MAG) — DeepLethe / HKUST-GZ / SJTU / Tsinghua University / Beihang University, arXiv 2612.37124 — [github.com/deeplethe/mag](https://github.com/deeplethe/mag) |
 | 9/10 | B2B-Parts-Rec: A Novel Dataset to Study Business-to-Business Recommendation Problems (B2B-Parts-Rec) — University of Parma / University of Klagenfurt, KDD 2027, arXiv 2612.36801 — [github.com/Infraste03/B2B-Parts-Rec](https://github.com/Infraste03/B2B-Parts-Rec) |
 | 9/10 | FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation (FaithProfile-Bench) — Hong Kong Polytechnic University / LightSpeed / CUHK-Shenzhen / The University of Queensland, KDD 2027, arXiv 2612.28814 — [github.com/ShawnChenn/FaithProfileBench](https://github.com/ShawnChenn/FaithProfileBench) |
 | 9/10 | Latent Readouts for LLM-Based Recommendation (ReadRec) — University of Chinese Academy of Sciences, arXiv 2612.21451 — [github.com/LIZESHENG13/ReadRec](https://github.com/LIZESHENG13/ReadRec) |
@@ -2072,6 +2219,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 9/10 | Yuanbao-Reranker v1.5: Joint Pruning of FFN Width, Attention Heads, and Layer (Yuanbao-Reranker v1.5) — Yuanbao Search / Tencent, arXiv 2612.01429 — [github.com/Tencent/Tencent-Yuanbao-Reranker-v1.5](https://github.com/Tencent/Tencent-Yuanbao-Reranker-v1.5) |
 | 9/10 | DualSpec: Joint Spectral Inversion and Distillation for LLM-enhanced Sequential Recommendation (DualSpec) — University of Chinese Academy of Sciences, arXiv 2612.34193 — [github.com/LIZESHENG13/DualSpec](https://github.com/LIZESHENG13/DualSpec) |
 | 8.5/10 | Factorized Latent Reasoning for LLM-based Recommendation (FLR) |
+| 8/10 | Quantize, Repair, Check: How Far LLM Embedders and Rerankers Can Go Below 16 Bits (Quantize, Repair, Check) — TH Deggendorf / Universität Passau, WSDM 2027, arXiv 2612.39298 — [github.com/wendli01/p2026-retrieval-quant](https://github.com/wendli01/p2026-retrieval-quant) |
 | 8/10 | BandRank: Interval-Anchored ListMLE for Threshold-Transferable Pointwise Reranking (BandRank) — Tencent PCG / The University of Hong Kong / Tencent CSIG, ICLR 2027, arXiv 2612.36574 — [github.com/qyx1121/BandRank](https://github.com/qyx1121/BandRank) |
 | 8/10 | Fusion and Alignment Enhancement with Large Language Models for Tail-item Sequential Recommendation (FAERec) — Northeastern University, China / The Hong Kong University of Science and Technology / Singapore University of Technology and Design, SIGIR 2026, arXiv 2604.03688 — [github.com/ZhifuWei/FAERec](https://github.com/ZhifuWei/FAERec) |
 | 8/10 | Automated Knowledge Graph Construction for Job Recommendation (AKGC) — Maastricht University / IT University of Copenhagen, arXiv 2612.22270 — [github.com/Roan-Schellingerhout/AKGC_WSDM](https://github.com/Roan-Schellingerhout/AKGC_WSDM) |
@@ -2156,6 +2304,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 8/10 | Old Histories, New Catalogs: Diagnosing Target Reachability in Dormant Recommendation — Fudan University, WSDM 2027 Short Paper, arXiv 2612.34130 — [github.com/jdding/old-histories-new-catalogs](https://github.com/jdding/old-histories-new-catalogs) |
 | 8/10 | When Historical Labels Are Still Pending: Auditing Search-Onset Prediction at Feed Impressions — Fudan University, WSDM 2027 Short Paper, arXiv 2612.33828 — [github.com/jdding/onsetprediction](https://github.com/jdding/onsetprediction) |
 | 8/10 | Real-Time Adaptive Tour Recommendation with Agentic AI (AdaptTour) — Singapore University of Social Sciences / Singapore Management University, CIKM 2026 Demonstration Track, arXiv 2612.34647 — [github.com/kwanhui/public-adaptiveTourAgent-CIKM2026](https://github.com/kwanhui/public-adaptiveTourAgent-CIKM2026) |
+| 8/10 | Does a Class Weight Pay? A Matched-Twin Audit of Weighted Configurations in Boosted One-vs-Rest Top-$K$ Ranking (Does a Class Weight Pay?) — Shiga University, arXiv 2612.20772 — [github.com/souldrive7/odds-shift-slippage](https://github.com/souldrive7/odds-shift-slippage) |
 | 7/10 | Do Recommender Systems Serve Users with Accessibility Needs? Introducing the AccessRec Benchmark (AccessRec) — The University of Queensland, arXiv 2612.38365 — [anonymous.4open.science/r/AccessRec](https://anonymous.4open.science/r/AccessRec/) |
 | 7/10 | Addressing Missing Data Issue for Diffusion-based Recommendation (TDM) — University of Science and Technology of China / The Hong Kong Polytechnic University, SIGIR 2025, arXiv 2505.12283 — [github.com/maowenyu-11/TDM](https://github.com/maowenyu-11/TDM) |
 | 7/10 | DEGET: Internalizing Dense Recommendation Knowledge for Generative Recommendation via Progressive Transfer — UESTC, arXiv 2612.29601 — [github.com/yxhuang-Jade/DEGET](https://github.com/yxhuang-Jade/DEGET) |
@@ -2573,6 +2722,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 - ReqSteer: Say What You Want, Skip What You Don't: Steering Generative Recommenders via Decoupled Reading and Descendant Look-Ahead — City University of Hong Kong / Shenzhen Technology University / HK Polytechnic University, arXiv 2612.29876 (cumulative descendant look-ahead over the finite SID catalog trie before beam pruning)
 
 ### RL / Reinforcement Learning
+- Does Reinforcement-Learned Reasoning Make LLM Rerankers Generalise? A Reproducibility Study of Rank-R1 (Rank-R1 Repro) — Independent Researcher, United States, ECIR 2027, arXiv 2612.36112 (replicates GRPO vs SFT setwise rerankers on one 24 GB GPU and shows GRPO's generalization gain vanishes on new temporal/conversational benchmarks)
 - Optimal Spend Perturbation for Campaign Budget Allocation (OSP) — NAVER Corporation, arXiv 2612.38547 (zero-sum random spend perturbations with convexly optimized variances balance exploration cost against marginal-return estimation error for drifting campaign curves)
 - SARAF: Review-guided Sequence Augmentation with Reasoning and AI Feedback (SARAF) — National University of Singapore / Singapore Management University, arXiv 2612.40880 (AI labeler preference dataset tunes LLM reasoning augmentation via DPO)
 - Preference Optimization for LLM-Native Music Recommendation — Meta Platforms, arXiv 2612.34227 (DPO outperforms GRPO and SDPO from a shared SFT anchor under sparse reward, with rollout-diversity diagnosis)
