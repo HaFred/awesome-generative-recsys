@@ -127,6 +127,8 @@
 - Real-Time Adaptive Tour Recommendation with Agentic AI — Singapore University of Social Sciences / Singapore Management University, arXiv 2612.34647
 
 ### Beam Search / Constrained Decoding
+- Blocking Is Not Enough: Real-Time Item Filtering for Generative Recommendation (BADGER) — Independent Researcher / University of Southern Queensland / RMIT University, arXiv 2612.44000 (demand-aligned SID codebook + purchase-frequency table rescales surviving beam branches without retraining)
+- DriftSID-Bench: Measuring Semantic-ID Codebook Drift, Head-vs-Cold Trade-Offs, and Serving Physics in Generative Recommendation (DriftSID-Bench) — Atlassian / Afterdays, arXiv 2612.42339 (compares 3-step Trie Beam Search against parallel MTP-Rank on single-query GPU P99 decode latency and Day-0 cold recall) [opensource]
 - Beyond Late Fusion: Reciprocal Critique and Revocable Decoding for Multimodal Generative Recommendation (RECAP) — Kuaishou / BUPT, WSDM 2027, arXiv 2612.04884 (reciprocal-critique localization with revocable prefix repair back into the fixed-width beam)
 - ReGen: Controllable Generative Recommendation via Guided Token Refinement (ReGen) — XJTLU / U Liverpool / PolyU, arXiv 2610.28642 [opensource]
 - Generative Recommenders Forget the Long Tail: Restoring Memorization in Retrieval and Ranking (CAPE) — USTC & Ant Group, arXiv 2610.29298
@@ -530,6 +532,9 @@
 - G-W-L Cascade formalizes gradient-to-weight-to-loss divergence in billion-interaction recommenders — arXiv 2610.14394 (Distributed Training / Systems)
 
 ### Evaluation / Benchmark
+- DriftSID-Bench: Measuring Semantic-ID Codebook Drift, Head-vs-Cold Trade-Offs, and Serving Physics in Generative Recommendation (DriftSID-Bench) — Atlassian / Afterdays, arXiv 2612.42339 (strictly causal 12-window, 396k-interaction benchmark freezing tokenizers at T4 to eliminate future-catalog leakage) [opensource]
+- Beyond Two-Tower, Back to Local: Reproducing and Benchmarking ContextGNN for Top-K Recommendation — Politecnico di Bari / LUISS Guido Carli University / University of Barcelona, ECIR 2027, arXiv 2612.43341 (reproduces static Top-K evaluation and isolates the local branch as the source of gains) [opensource]
+- Guaranteed Adaptive-K in Recommendations (K-Adapt) — University of Technology Sydney / The Education University of Hong Kong, arXiv 2612.45122 (utility-based risk control with greedy threshold learning and expected-risk upper bounds for personalized list length)
 - Does Reinforcement-Learned Reasoning Make LLM Rerankers Generalise? A Reproducibility Study of Rank-R1 (Rank-R1 Repro) — Independent Researcher, ECIR 2027, arXiv 2612.36112 (reproducibility audit of GRPO-trained setwise rerankers on one 24 GB consumer GPU)
 - "I Don't Like That, Show Me Less": Why Adolescent's Attempts to Manage Personalization on Social Media Backfire (Adolescent Personalization Controls) — University of St. Gallen / University of Lausanne, CHI 2027, arXiv 2612.30589 (mixed-methods workshop evaluating practical usability of platform personalization controls)
 - B2B-Parts-Rec: A Novel Dataset to Study Business-to-Business Recommendation Problems (B2B-Parts-Rec) — University of Parma / University of Klagenfurt, KDD 2027 Datasets and Benchmarks, arXiv 2612.36801 (first public large-scale B2B procurement dataset with repeat-aware baseline, two protocols and nine sequential-rec baselines)
@@ -650,6 +655,9 @@
 - When Historical Labels Are Still Pending: Auditing Search-Onset Prediction at Feed Impressions — Fudan University, arXiv 2612.33828
 
 ### Fairness
+- Exposure-Aware Generative Creator Ranking (REDS) — Toronto Metropolitan University, arXiv 2612.42165 (KL-based exposure distribution shaping over visibility-aware creator groups and individual creators) [opensource]
+- Who Gets Seen? Creator Visibility from Ranking to Generation (EAR) — Toronto Metropolitan University, arXiv 2612.42157 (prominence-relative pairwise Exposure-Aware Ranking traced through downstream generation)
+- GR-MARC: Group-Robust Multi-Attribution Reward Calibration for Long-Term User Retention in Short-Video Recommendation (GR-MARC) — Harbin Institute of Technology, Shenzhen, arXiv 2612.41843 (group χ²-DRO emphasizes under-optimized behavioral groups)
 - "I Don't Like That, Show Me Less": Why Adolescent's Attempts to Manage Personalization on Social Media Backfire (Adolescent Personalization Controls) — University of St. Gallen / University of Lausanne, CHI 2027, arXiv 2612.30589 (awareness rises but minors' attempts to diversify feeds are read as engagement, reinforcing filter bubbles)
 - Does a Class Weight Pay? A Matched-Twin Audit of Weighted Configurations in Boosted One-vs-Rest Top-$K$ Ranking (Does a Class Weight Pay?) — Shiga University, arXiv 2612.20772 (rare-tercile recall@7 paired with MAP@7 in a registered class-imbalance audit) [opensource]
 - Is it Explanation or Control? An Experimental Study of Counterfactual Explanations and User Control in News Recommender Systems (Explanation or Control) — Jheronimus Academy of Data Science / Eindhoven University of Technology / University of Amsterdam, IUI 2027, arXiv 2612.17106 (2×2 user study isolating agency effects of counterfactual explanations vs reading-history control)
@@ -818,6 +826,8 @@
 - AlignGPR: Progressive Category-Collaborative Semantics Aligned Generative POI Recommendation — UESTC, KDD 2027, arXiv 2611.41578
 
 ### Generative Recommendation / VAE
+- Blocking Is Not Enough: Real-Time Item Filtering for Generative Recommendation (BADGER) — Independent Researcher / University of Southern Queensland / RMIT University, arXiv 2612.44000 (builds a demand-group SID codebook and reads the last digit from a purchase-frequency table)
+- DriftSID-Bench: Measuring Semantic-ID Codebook Drift, Head-vs-Cold Trade-Offs, and Serving Physics in Generative Recommendation (DriftSID-Bench) — Atlassian / Afterdays, arXiv 2612.42339 (12-window longitudinal SID codebook drift benchmark with SRQ-VAE vs RQ-VAE collision analysis) [opensource]
 - SIGER: Scale-aware Identifiers for Generative Recommendation (SIGER) — University at Buffalo / Amazon, arXiv 2612.36146 (scale-aware residual quantization with quantile magnitude tokens cuts SID collision from 5.26% to 0.04%)
 - PMFlow: Personalized Flow Matching with Dual Preference Dynamics for Sequential Recommendation (PMFlow) — Texas A&M University, arXiv 2612.37739 (personalized-prior dual-flow matching for sequential recommendation)
 - Hierarchical Conditional Transition Memory for Generative Recommendation (HCTM) — USTC / BUPT / Shanxi University, arXiv 2612.03251 (retrieval-augmented transition lookup decoupled from context-dependent preference inference)
@@ -1061,6 +1071,8 @@
 - Preference Optimization for LLM-Native Music Recommendation — Meta Platforms, arXiv 2612.34227
 
 ### Generative Retrieval / Ranking
+- Exposure-Aware Generative Creator Ranking (REDS) — Toronto Metropolitan University, arXiv 2612.42165 (exposure-aware KL regularizers over the project-local creator-token distribution) [opensource]
+- Who Gets Seen? Creator Visibility from Ranking to Generation (EAR) — Toronto Metropolitan University, arXiv 2612.42157 (exposure-aware pairwise creator ranker evaluated across ranking-to-generation pipeline)
 - GCR: Generative Contextual Ranking — Meta AI, arXiv 2612.25623 (autoregressive request-level slate construction conditioned on already-placed items)
 - One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music (OneModel) — arXiv 2612.16518 (4B generative query parsing plus retrieval-aligned expansion)
 - Generative Retrieval under Real-Time Supply Constraints in Local Commerce (RTP-LLM) — Tsinghua University, arXiv 2611.06323
@@ -1300,6 +1312,9 @@
 - Who Chooses How Preferences Are Aggregated? Auditing Aggregation-Rule Authority in LLM-Based Group Recommendation — Independent Researcher, arXiv 2608.23966
 
 ### Industrial
+- AMScale-D Technical Report — Tencent, arXiv 2612.41739 (three-axis teacher scaling + debiased multi-teacher A-JSD and hidden-state distillation, 0.6-4.3% online GMV lift across five ad scenarios)
+- GR-MARC: Group-Robust Multi-Attribution Reward Calibration for Long-Term User Retention in Short-Video Recommendation (GR-MARC) — Harbin Institute of Technology, Shenzhen, arXiv 2612.41843 (delayed seven-day revisit labels + GRPO calibration in a production short-video system)
+- Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter — Meta, arXiv 2612.44087 (randomized holdout quantifies within-burst click substitution and a recency/type signal cuts offline click loss 44%)
 - Robust Causal Predict-Then-Optimize: Linking Short-Term and Long-Term Metrics in E-Commerce for Cost-Aware Impression Allocation (RC-PTO) — Walmart Global Tech, arXiv 2612.38114 (doubly robust segment-level dose-response curves into a mean-CVaR knapsack LP whose budget dual becomes a serving-time arbitration score, +54% long-term GMV uplift)
 - MINT: Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling (MINT) — Etsy Inc., WSDM 2027, arXiv 2612.35836 (lightweight DIN-based mission-aware interest network deployed at Etsy for active and new shopping missions)
 - RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving — Tencent, arXiv 2612.26106 (full-traffic Weixin Video Ads pCVR, +2.16%/+3.12% GMV)
@@ -1424,6 +1439,7 @@
 - RGD: Reward Guided Decoding for Generative Recommendation (RGD)
 - RankUp: Towards High-rank Representations for Large Scale Advertising Recommender Systems (RankUp)
 - SIGMA: A Semantic-Grounded Instruction-Driven Generative Multi-Task Recommender at AliExpress (SIGMA)
+- Mitigating Reward Hacking in LLM-based Recommendation: A Preference Optimization Approach (SIRIUS) — University of Science and Technology of China, ICML 2026, arXiv 2612.43339 (ε-insensitive region analysis with pseudo-negative regularization for DPO/SimPO) [opensource]
 - ShopX: A Foundation Model for Intent-to-Item Fulfillment in Agentic Shopping (ShopX)
 - SSR: Beyond Dense Connectivity: Explicit Sparsity for Scalable Recommendation (SSR)
 - SIREN: Unified Multi-Granularity Semantic Interaction for Multi-Modal Lifelong User Interest Modeling
@@ -1761,6 +1777,8 @@
 - Regional Sandbox streaming and snapshot training (Regional Sandbox) — Google / Google DeepMind, arXiv 2612.30146 (an order of magnitude faster streaming, nearly two orders on a materialized snapshot)
 
 ### Knowledge Distillation
+- AMScale-D Technical Report — Tencent, arXiv 2612.41739 (decoupled multi-teacher auxiliary towers, adaptive JSD and hidden-state distillation for online advertising models)
+- Noise-tolerant Interest-Chain Distillation from Heterogeneous Evidence for LLM-based Recommendation Systems (NICD) — Beijing University of Technology, arXiv 2612.42006 (distills teacher LLM interest-chain reasoning into compact state and edge generators) [opensource]
 - BAHSD: Bridging the Long-tail Gap via Adaptive Distillation in Black-box Sequential Recommendation (BAHSD)
 - SCoRD: Semantic-Assisted Continual Retriever-Reranker Distillation for LLM-Based Recommendation (SCoRD)
 - SmartGR: Hierarchy and Beam-Aware Knowledge Distillation for Generative Recommendation (SmartGR)
@@ -1814,6 +1832,7 @@
 - Etsy Expert-Aligned LLM Annotator — arXiv 2612.22527 (self-consistent reasoning aligns an LLM judge with subjective marketplace relevance labels)
 
 ### LLM-based Recommendation
+- Noise-tolerant Interest-Chain Distillation from Heterogeneous Evidence for LLM-based Recommendation Systems (NICD) — Beijing University of Technology, arXiv 2612.42006 (heterogeneous evidence profiling + uncertainty-aware interest-chain distillation) [opensource]
 - Knowing How to Profile: Difficulty-Adaptive Inference for Reliable User Profiling (DAUPI) — University of Chinese Academy of Sciences / ICT CAS, arXiv 2612.36552 (routes each user attribute by evidence state to direct extraction, aggregation or conflict verification with calibrated acceptance)
 - Is it Explanation or Control? An Experimental Study of Counterfactual Explanations and User Control in News Recommender Systems (Explanation or Control) — Jheronimus Academy of Data Science / Eindhoven University of Technology / University of Amsterdam, IUI 2027, arXiv 2612.17106 (NewsFlow 2×2 study of counterfactual explanations and reading-history control)
 - Large Decision Model and JEV as Recommender System: A Diagnostic Perspective (LDM-as-Rec) — UC San Diego / Adobe Research, arXiv 2612.36042 (Large Decision Models as fast zero-shot probability-scoring recommenders)
@@ -1960,7 +1979,6 @@
 - Scaling Dense Retrieval with LLM-Annotated Training Data: Structured Mining and Progressive Curriculum for E-Commerce Sponsored Search
 - SAILRec: Steering LLM Attention to Dual-Side Semantically Aligned Collaborative Embeddings for Recommendation (SAILRec)
 - SIGMA: A Semantic-Grounded Instruction-Driven Generative Multi-Task Recommender at AliExpress (SIGMA)
-- Mitigating Reward Hacking in LLM-based Recommendation: A Preference Optimization Approach (SIRIUS)
 - ShopX: A Foundation Model for Intent-to-Item Fulfillment in Agentic Shopping (ShopX)
 - SimGR: Escaping the Pitfalls of Generative Decoding in LLM-based Recommendation (SimGR)
 - Taiji: Pareto Optimal Policy Optimization with Semantics-IDs Trade-off for Industrial LLM-Enhanced Recommendation (Taiji)
@@ -2352,6 +2370,7 @@
 - FatsMB: From Agnostic to Specific: Latent Preference Diffusion for Multi-Behavior Sequential Recommendation (FatsMB) — CAS / Kuaishou, arXiv 2602.23132
 
 ### Multimodal
+- Geo-Scenic Affect Coding: A Music Recommendation Method That Estimates the Atmosphere of a Scene from Location and Time — Musashino University, arXiv 2612.41899 (maps landscape/weather/time/season to a pleasure-arousal affect point and Hevner musical-element target)
 - Let the Weak Judge: Annotation-Free Process Rewards for Multimodal E-commerce Relevance (WISE-GRPO) — Shanghai Jiao Tong University / Xiaohongshu, arXiv 2612.16666 (answer-first policy, think-first weak committee)
 - Beyond Late Fusion: Reciprocal Critique and Revocable Decoding for Multimodal Generative Recommendation (RECAP) — Kuaishou / BUPT, WSDM 2027, arXiv 2612.04884 (frozen-backbone reciprocal critique plug-in for textual/visual SID beams)
 - Anatomy of a Decision: Uncertainty-aware Hierarchical Intent Learning via Flow Matching for Multimodal Recommendation (UHIFlow) — Northeastern University, China, arXiv 2609.29609
@@ -2482,6 +2501,8 @@
 - CC-Gittins: Cost-Efficient Pareto Recommendation for LLM Agentic Workflows — Columbia University / Microsoft, arXiv 2610.26676 [opensource]
 
 ### Re-ranking
+- Exposure-Aware Generative Creator Ranking (REDS) — Toronto Metropolitan University, arXiv 2612.42165 (exposure-aware distribution shaping for generative creator ranking) [opensource]
+- Guaranteed Adaptive-K in Recommendations (K-Adapt) — University of Technology Sydney / The Education University of Hong Kong, arXiv 2612.45122 (calibrated utility-risk threshold determines dynamic per-user recommendation-set size)
 - Quantize, Repair, Check: How Far LLM Embedders and Rerankers Can Go Below 16 Bits (Quantize, Repair, Check) — TH Deggendorf / Universität Passau, WSDM 2027, arXiv 2612.39298 (safe GGUF quantization levels and imatrix/adapter repairs for LLM rerankers within ±0.01 nDCG@10) [opensource]
 - MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters (MAG) — DeepLethe / HKUST-GZ / SJTU / Tsinghua University / Beihang University, arXiv 2612.37124 (12-layer early-exit reranker conditioned on bridging-entity query beats a 32-layer question-only reranker) [opensource]
 - Does Reinforcement-Learned Reasoning Make LLM Rerankers Generalise? A Reproducibility Study of Rank-R1 (Rank-R1 Repro) — Independent Researcher, ECIR 2027, arXiv 2612.36112 (reproduces GRPO setwise reranker gains and tests TEMPO/RECOR generalization)
@@ -2656,6 +2677,8 @@
 - SPA Shapley attribution over preference factors (SPA) — University of Science and Technology of China / Nanjing University of Aeronautics and Astronautics, arXiv 2612.30909 (quantifies interaction-specific factor support for decision-aligned explanation)
 
 ### Reinforcement Learning
+- GR-MARC: Group-Robust Multi-Attribution Reward Calibration for Long-Term User Retention in Short-Video Recommendation (GR-MARC) — Harbin Institute of Technology, Shenzhen, arXiv 2612.41843 (GRPO-based calibration of the online policy with offline delayed long-term rewards)
+- Mitigating Reward Hacking in LLM-based Recommendation: A Preference Optimization Approach (SIRIUS) — University of Science and Technology of China, ICML 2026, arXiv 2612.43339 (pseudo-negatives mitigate DPO/SimPO reward hacking from ε-insensitive preference regions) [opensource]
 - Does Reinforcement-Learned Reasoning Make LLM Rerankers Generalise? A Reproducibility Study of Rank-R1 (Rank-R1 Repro) — Independent Researcher, ECIR 2027, arXiv 2612.36112 (GRPO vs SFT replication showing seed/version sensitivity and no generalization gain on new benchmarks)
 - Optimal Spend Perturbation for Campaign Budget Allocation (OSP) — NAVER Corporation, arXiv 2612.38547 (zero-sum random spend perturbations with convexly optimized variances balance exploration cost against marginal-return estimation error; 19-35% lower steady-state regret than Thompson sampling)
 - GameHook: Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising — Kuaishou / USTC / NUS, arXiv 2612.23903 (two-stage SFT + RL with a reward model trained on 14M user interaction records)
@@ -2895,6 +2918,8 @@
 - FUSE: From Discrete to Continuous Attribute Unlearning in Recommender Systems (FUSE) — Hangzhou Dianzi University / Zhejiang University, AAAI 2027, arXiv 2612.12929 (continuous attribute-inference defense)
 
 ### Semantic / Structured IDs
+- DriftSID-Bench: Measuring Semantic-ID Codebook Drift, Head-vs-Cold Trade-Offs, and Serving Physics in Generative Recommendation (DriftSID-Bench) — Atlassian / Afterdays, arXiv 2612.42339 (causal 12-window benchmark of SID codebook collision drift and T8 codebook-mutation breakage) [opensource]
+- Blocking Is Not Enough: Real-Time Item Filtering for Generative Recommendation (BADGER) — Independent Researcher / University of Southern Queensland / RMIT University, arXiv 2612.44000 (demand-group SID codebook with table-read last digit for real-time filtering)
 - SIGER: Scale-aware Identifiers for Generative Recommendation (SIGER) — University at Buffalo / Amazon, arXiv 2612.36146 (scale-aware residual quantization subtracting projection magnitudes for orthogonal minimum-norm residuals plus quantile magnitude tokens)
 - Objective vs. Subjective Content Understanding: semantic-ID cold start under frozen multimodal encoders (Objective vs. Subjective) — Meta, WSDM 2027, arXiv 2612.14174 (measures the semantic-versus-behavioural similarity gap that generative retrieval inherits)
 - BRIDGE: Bridging the Semantic Quantization Gap for Generative Recommendation (BRIDGE) — Kuaishou Technology, arXiv 2611.07425
