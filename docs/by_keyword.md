@@ -1,6 +1,7 @@
 # Papers by Keyword
 
 ### Agent / LLM Agent
+- The Closed-World Fallacy in User Simulation: What Chat-Only Evaluation Misses — Scrunch AI, arXiv 2612.45938 (chat-only scoring hides LLM user-simulator errors in off-chat web activity)
 - MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters (MAG) — DeepLethe / HKUST-GZ / SJTU / Tsinghua University / Beihang University, arXiv 2612.37124 (one 4B model's weights specialize by depth and input into retrieval, early-exit reranking and multi-hop search planning) [opensource]
 - GameHook: Hook First, Play Real — Kuaishou / USTC / NUS, arXiv 2612.23903 (hook-centric multi-agent framework coordinating narrative planning, hook refinement and audiovisual composition)
 - RECTHRY: Open-Ended Autonomous Model Research for Recommendation Systems (RECTHRY) — Google, NeurIPS 2026 AMLR, arXiv 2612.16576 (hypothesis-tier autonomous agent with batch-parallel trials and a lineage graph)
@@ -192,6 +193,9 @@
 - Diffusion Generative Retrieval of Ordered Slates — Meta, arXiv 2612.31790
 
 ### Cold-Start
+- ColdCast: Building and Operating a Generative Audience Index for Cold-Start Commerce Videos — ByteDance, arXiv 2612.46318 (inverts hourly LLM audience-code predictions into a lookup index for zero-feedback videos)
+- After Cold Start: Why Post-Cutoff Items Still Miss the Candidate List — Tongji University / Hunan University, arXiv 2612.45997 (six-domain replay tracing why well-supported post-cutoff items miss the candidate list)
+- A Comparative Study of Recommendation Algorithms for E-commerce Under Data Sparsity — Vietnam National University, Hanoi / Foreign Trade University, arXiv 2612.46741 (controlled-sparsification benchmark of seven Top-K recommenders) [opensource]
 - Community-Grounded Memory: Cold-Start Personalization for LLM Assistants from User Attributes (CGM) — University of Illinois Urbana-Champaign / Amazon.com, arXiv 2612.36431 (predicts cold-start opinions from first-contact attributes via a decoupled community prior injected as short natural-language memory)
 - Beyond Item IDs: Scaling Short-Form-Video Recommendation via Semantic-Native Long Sequence Modeling
 - Bridging the Semantic-Collaborative Gap: An Asymmetric Graph Architecture for Cold-Start Item Recommendation (Shallow-RHS)
@@ -407,6 +411,9 @@
 - Addressing Missing Data Issue for Diffusion-based Recommendation (TDM) — University of Science and Technology of China / The Hong Kong Polytechnic University, SIGIR 2025, arXiv 2505.12283 (dual-side Thompson sampling simulates extra missing data for consistency-regularized diffusion guidance) [opensource]
 
 ### Diagnostics / Analysis
+- After Cold Start: Why Post-Cutoff Items Still Miss the Candidate List — Tongji University / Hunan University, arXiv 2612.45997 (decomposes fresh-item candidate misses across streams, graph hops and the ranker)
+- The Closed-World Fallacy in User Simulation: What Chat-Only Evaluation Misses — Scrunch AI, arXiv 2612.45938 (linked panel web activity exposes off-chat search errors hidden by chat-only evaluation)
+- A Second Look at System One: What Reranking Benchmarks Miss — Scrunch AI, arXiv 2612.45640 (audits unjudged-passage bias and separates correction sensitivity from accuracy)
 - Does a Class Weight Pay? A Matched-Twin Audit of Weighted Configurations in Boosted One-vs-Rest Top-$K$ Ranking (Does a Class Weight Pay?) — Shiga University, arXiv 2612.20772 (pre-registered matched-twin audit finds class weights usually dropped once start/leaf-step cap/tree count are tuned alike) [opensource]
 - Does Reinforcement-Learned Reasoning Make LLM Rerankers Generalise? A Reproducibility Study of Rank-R1 (Rank-R1 Repro) — Independent Researcher, arXiv 2612.36112 (replicates GRPO vs SFT with seed/code-revision sensitivity audit and new TEMPO/RECOR benchmarks)
 - Large Decision Model and JEV as Recommender System: A Diagnostic Perspective (LDM-as-Rec) — UC San Diego / Adobe Research, arXiv 2612.36042 (diagnoses three Large Decision Models as zero-shot answer-probability rankers in sequential, conversational and generative recommendation, exposing known-title, position and dislike-compliance failures)
@@ -532,6 +539,10 @@
 - G-W-L Cascade formalizes gradient-to-weight-to-loss divergence in billion-interaction recommenders — arXiv 2610.14394 (Distributed Training / Systems)
 
 ### Evaluation / Benchmark
+- The Closed-World Fallacy in User Simulation: What Chat-Only Evaluation Misses — Scrunch AI, arXiv 2612.45938 (validation checklist for LLM user simulators beyond chat-only logs)
+- A Second Look at System One: What Reranking Benchmarks Miss — Scrunch AI, arXiv 2612.45640 (calibrated panel and placebo audit of missing-judgment effects in reranking benchmarks)
+- A Comparative Study of Recommendation Algorithms for E-commerce Under Data Sparsity — Vietnam National University, Hanoi / Foreign Trade University, arXiv 2612.46741 (five-replicate controlled-sparsification benchmark with Holm-corrected paired t-tests) [opensource]
+- Screening tables as supervision: a contemporary reaction benchmark and data-efficient condition recommendation (RxnScope / SCORank) — SJTU / Shanghai AI Laboratory / HIT / Wuhan University, arXiv 2612.45937 (four-task 2026 screening-table benchmark)
 - DriftSID-Bench: Measuring Semantic-ID Codebook Drift, Head-vs-Cold Trade-Offs, and Serving Physics in Generative Recommendation (DriftSID-Bench) — Atlassian / Afterdays, arXiv 2612.42339 (strictly causal 12-window, 396k-interaction benchmark freezing tokenizers at T4 to eliminate future-catalog leakage) [opensource]
 - Beyond Two-Tower, Back to Local: Reproducing and Benchmarking ContextGNN for Top-K Recommendation — Politecnico di Bari / LUISS Guido Carli University / University of Barcelona, ECIR 2027, arXiv 2612.43341 (reproduces static Top-K evaluation and isolates the local branch as the source of gains) [opensource]
 - Guaranteed Adaptive-K in Recommendations (K-Adapt) — University of Technology Sydney / The Education University of Hong Kong, arXiv 2612.45122 (utility-based risk control with greedy threshold learning and expected-risk upper bounds for personalized list length)
@@ -805,6 +816,7 @@
 - FedBRIDGE: Multi-Relational Dependency Recovery for Federated Bundle Recommendation (FedBRIDGE) — National University of Defense Technology / Tsinghua University, arXiv 2612.30311 (preference proxies and fuzzy membership matching recover cross-client dependencies without raw interactions)
 
 ### Foundation Models
+- TFM-Rank: Efficient In-Context Learning to Rank with Tabular Foundation Models (TFM-Rank) — The Hong Kong Polytechnic University, arXiv 2612.46070 (clustered reusable contexts plus a shared pairwise adapter over frozen tabular foundation models) [opensource]
 - Objective vs. Subjective Content Understanding: Quantifying the Gap Between World Knowledge in Foundation Models And User Behavior For Short-Video Engagement Forecast (Objective vs. Subjective) — Meta, WSDM 2027, arXiv 2612.14174 (end-to-end behavioural tuning beats frozen-encoder engagement features until about one hour of early traffic)
 - Principled Synthetic Data Enables the First Scaling Laws for LLMs in Recommendation (Scaling Laws)
 - Scaling Laws for Behavioral Foundation Models over User Event Sequences
@@ -1071,6 +1083,8 @@
 - Preference Optimization for LLM-Native Music Recommendation — Meta Platforms, arXiv 2612.34227
 
 ### Generative Retrieval / Ranking
+- ColdCast: Building and Operating a Generative Audience Index for Cold-Start Commerce Videos — ByteDance, arXiv 2612.46318 (hourly inverted generative audience-code index for serving-time-free cold-start retrieval)
+- TFM-Rank: Efficient In-Context Learning to Rank with Tabular Foundation Models — The Hong Kong Polytechnic University, arXiv 2612.46070 (adaptive query clustering and anchored context compression scale TFM ICL-to-rank) [opensource]
 - Exposure-Aware Generative Creator Ranking (REDS) — Toronto Metropolitan University, arXiv 2612.42165 (exposure-aware KL regularizers over the project-local creator-token distribution) [opensource]
 - Who Gets Seen? Creator Visibility from Ranking to Generation (EAR) — Toronto Metropolitan University, arXiv 2612.42157 (exposure-aware pairwise creator ranker evaluated across ranking-to-generation pipeline)
 - GCR: Generative Contextual Ranking — Meta AI, arXiv 2612.25623 (autoregressive request-level slate construction conditioned on already-placed items)
@@ -1312,6 +1326,7 @@
 - Who Chooses How Preferences Are Aggregated? Auditing Aggregation-Rule Authority in LLM-Based Group Recommendation — Independent Researcher, arXiv 2608.23966
 
 ### Industrial
+- ColdCast: Building and Operating a Generative Audience Index for Cold-Start Commerce Videos — ByteDance, arXiv 2612.46318 (deployed audience index with 20-day two-sided channel experiment)
 - AMScale-D Technical Report — Tencent, arXiv 2612.41739 (three-axis teacher scaling + debiased multi-teacher A-JSD and hidden-state distillation, 0.6-4.3% online GMV lift across five ad scenarios)
 - GR-MARC: Group-Robust Multi-Attribution Reward Calibration for Long-Term User Retention in Short-Video Recommendation (GR-MARC) — Harbin Institute of Technology, Shenzhen, arXiv 2612.41843 (delayed seven-day revisit labels + GRPO calibration in a production short-video system)
 - Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter — Meta, arXiv 2612.44087 (randomized holdout quantifies within-burst click substitution and a recency/type signal cuts offline click loss 44%)
@@ -1819,6 +1834,7 @@
 - DualSpec: Joint Spectral Inversion and Distillation for LLM-enhanced Sequential Recommendation — University of Chinese Academy of Sciences, arXiv 2612.34193
 
 ### LLM-as-Judge
+- A Second Look at System One: What Reranking Benchmarks Miss — Scrunch AI, arXiv 2612.45640 (calibrated two-LLM judge panel vs text-free placebo for imputing unjudged passages)
 - RevLLM: Training LLMs as Judges for Web-Scale Search Relevance (RevLLM) — Microsoft AI, arXiv 2612.37843 (two-stage curriculum from large-scale LLM-generated supervision to guideline-grounded human annotations for industrial relevance judging)
 - Statistically Reliable LLM-Based Ranking Evaluation via Prediction-Powered Inference (PRECISE)
 - The Utility of LLMs in Recommender Systems Explanation Evaluation
@@ -2501,6 +2517,8 @@
 - CC-Gittins: Cost-Efficient Pareto Recommendation for LLM Agentic Workflows — Columbia University / Microsoft, arXiv 2610.26676 [opensource]
 
 ### Re-ranking
+- A Second Look at System One: What Reranking Benchmarks Miss — Scrunch AI, arXiv 2612.45640 (unjudged-passage audit of the reranker-vs-decision-model gap)
+- Screening tables as supervision: a contemporary reaction benchmark and data-efficient condition recommendation (SCORank) — SJTU / Shanghai AI Laboratory / HIT / Wuhan University, arXiv 2612.45937 (open-ended contextual ranking of reaction conditions)
 - Exposure-Aware Generative Creator Ranking (REDS) — Toronto Metropolitan University, arXiv 2612.42165 (exposure-aware distribution shaping for generative creator ranking) [opensource]
 - Guaranteed Adaptive-K in Recommendations (K-Adapt) — University of Technology Sydney / The Education University of Hong Kong, arXiv 2612.45122 (calibrated utility-risk threshold determines dynamic per-user recommendation-set size)
 - Quantize, Repair, Check: How Far LLM Embedders and Rerankers Can Go Below 16 Bits (Quantize, Repair, Check) — TH Deggendorf / Universität Passau, WSDM 2027, arXiv 2612.39298 (safe GGUF quantization levels and imatrix/adapter repairs for LLM rerankers within ±0.01 nDCG@10) [opensource]
@@ -2677,6 +2695,8 @@
 - SPA Shapley attribution over preference factors (SPA) — University of Science and Technology of China / Nanjing University of Aeronautics and Astronautics, arXiv 2612.30909 (quantifies interaction-specific factor support for decision-aligned explanation)
 
 ### Reinforcement Learning
+- Neurodegenerative Medication Recommendation via Knowledge-Guided Stepwise Optimization (SCORE) — Shanghai Jiao Tong University / Fudan University, arXiv 2612.46991 (Stepwise GRPO with edit-level credit for longitudinal prescription revision)
+- Learning spatiotemporal preferences from online travelogues for tourist itinerary planning (SA-MEIRL) — HKUST-GZ / University of Hong Kong, arXiv 2612.45916 (spatially aware max-entropy inverse reinforcement learning with route morphology features)
 - GR-MARC: Group-Robust Multi-Attribution Reward Calibration for Long-Term User Retention in Short-Video Recommendation (GR-MARC) — Harbin Institute of Technology, Shenzhen, arXiv 2612.41843 (GRPO-based calibration of the online policy with offline delayed long-term rewards)
 - Mitigating Reward Hacking in LLM-based Recommendation: A Preference Optimization Approach (SIRIUS) — University of Science and Technology of China, ICML 2026, arXiv 2612.43339 (pseudo-negatives mitigate DPO/SimPO reward hacking from ε-insensitive preference regions) [opensource]
 - Does Reinforcement-Learned Reasoning Make LLM Rerankers Generalise? A Reproducibility Study of Rank-R1 (Rank-R1 Repro) — Independent Researcher, ECIR 2027, arXiv 2612.36112 (GRPO vs SFT replication showing seed/version sensitivity and no generalization gain on new benchmarks)
@@ -2786,6 +2806,7 @@
 - SARAF: Review-guided Sequence Augmentation with Reasoning and AI Feedback (SARAF) — National University of Singapore / Singapore Management University, arXiv 2612.40880 (Direct Preference Optimization over LLM-generated augmentation candidates)
 
 ### Retrieval / Representation
+- After Cold Start: Why Post-Cutoff Items Still Miss the Candidate List — Tongji University / Hunan University, arXiv 2612.45997 (selective post-cutoff neighbor expansion at ranks 33-64 recovers fresh-item coverage)
 - Beyond the Top-K: Iterative Retrieval Refinement Lets a Weak Retriever Identify Products (IRR) — Harvard University et al., arXiv 2612.26040 (training-free VLM-guided coarse-to-fine retrieval refinement for product identification)
 - ARMED: Adaptive Retrieval-Augmented Medication Recommendation (ARMED) — UX Factory / KAIST, ICTAI 2026, arXiv 2610.16440
 - CompRank: Efficient LLM Reranking via Token-Level Compression and Decoding-Free Scoring (CompRank)
@@ -3125,6 +3146,8 @@
 - Preference Optimization for LLM-Native Music Recommendation — Meta Platforms, arXiv 2612.34227
 
 ### Sequential Modeling / RoPE
+- A Comparative Study of Recommendation Algorithms for E-commerce Under Data Sparsity — Vietnam National University, Hanoi / Foreign Trade University, arXiv 2612.46741 (SASRec and LightGCN lead at AIU 9+, NeuMF and SASRec excel for short histories) [opensource]
+- Learning spatiotemporal preferences from online travelogues for tourist itinerary planning (SA-MEIRL) — HKUST-GZ / University of Hong Kong, arXiv 2612.45916 (multi-day route sequence generation)
 - PMFlow: Personalized Flow Matching with Dual Preference Dynamics for Sequential Recommendation (PMFlow) — Texas A&M University, arXiv 2612.37739 (personalized prior plus dual long-term/short-term preference flows)
 - CoRePo: Co-optimized Refinement Poisoning Attacks on Sequential Recommenders (CoRePo) — Zhejiang University of Technology / RMIT University, arXiv 2612.36097 (poisoning attack on sequential recommenders with preference-constrained generation and diversity refinement)
 - Beyond Asset Recurrence: Transition-Specific Evaluation for Signed Next-Basket Recommendation (Signed Next-Basket) — arXiv 2612.16568 (signed next-basket transition evaluation)
