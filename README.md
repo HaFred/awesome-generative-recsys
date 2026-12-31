@@ -45,7 +45,6 @@ mindmap
         Agentic Waterfall -- 2012 Laboratories, Huawei
         Familiarity-Aware -- Tsinghua University
         AGLET -- UESTC / A*STAR
-        TFM-Rank -- The Hong Kong Polytechnic University
     Representation Layer: Model Training & Optimization
       Frameworks & Benchmarks
         B2B-Parts-Rec -- University of Parma
@@ -57,14 +56,15 @@ mindmap
         ReadRec -- University of Chinese Academy of Sciences
         FaithProfileBench -- Hong Kong Polytechnic University / LightSpeed
         DriftSID-Bench -- Atlassian / Afterdays
-        E-commerce Data Sparsity -- Vietnam National University / Foreign Trade University
+        PKU Food Recommendation -- Kean University
       Efficient Decoding
         STATIC -- Google
       Optimization & Scaling
         DualSpec -- University of Chinese Academy of Sciences
         Tencent Advertising -- Tencent
         RecScale -- University of Illinois Chicago / Amazon
-        NICD -- Beijing University of Technology
+        KAD -- Kuaishou Technology
+        CMR -- Zhejiang University of Technology
     Feature Layer: Item Representation & Tokenization
       Semantic ID & Tokenization
         Latte -- UCSD
@@ -88,6 +88,106 @@ We manage to achieve 22% and 32% boosting for the end-to-end training efficienci
 We only keep the last 10 days summary below, for the past records before these, please see [the archive](docs/archive_by_month).
 
 ---
+
+### Papers December 31
+
+*Thursday, December 31, 2026. At 23:05 HKT all five `/list/<cat>/new` pages read "Showing new listings for Thursday, 31 December 2026" (cs.IR 8 new / 6 cross / 22 replacement; cs.AI 85/103/145, cs.LG 121/118/130, cs.CL 81/61/78, cs.MM 1/2/5; 738 unique IDs across the five categories), so the strict 24-hour window was live and on-topic. Six genuinely new, strictly on-topic recommendation/ranking papers cleared the 5-paper floor with NO fallback / `date_list`; all were verified absent from the 1,439-ID master dedup set (README + both docs indexes + every monthly archive). WebSearch corroborated the gen-rec set; generic RAG, dense-retrieval, agent-memory, document-reranking and non-recommendation ranking work were excluded. **3 are open-source**: KAD / 2612.48404 (9/10, MIT 374-file release with `src/kadllm` widetuning/grbeam/ops/adapters/kernels, benchmarks, tests, reproduction workflow and bilingual README), CMR / 2612.48366 (8/10, MIT 158-file repo with `mlmemory/` core modules, requirements, README and extensive ablation scripts, minor `__pycache__` clutter) and PKU Food Recommendation / 2612.43045 (8/10, MIT 89-file Streamlit app plus complete evaluation pipeline with bundled cuisine/nutrition/processed CSVs and results), so By Opensource goes 346 -> 349. The 30-leaf mindmap adds KAD and CMR under Representation / Optimization & Scaling and PKU Food Recommendation under Representation / Frameworks & Benchmarks, and drops E-commerce Data Sparsity (7/10), NICD (8/10) and TFM-Rank (8/10), keeping all three layers (Decision 12 / Representation 16 / Feature 2). SwiftDiff and KAD join the README Beam Search keyword section (parallel-mixture one-pass decoding and GRBeam wide-beam SID generation); ECommerceToM (BDI-enhanced RFT) joins RL. Three replacement submissions already present in README date sections — DriftSID-Bench / 2612.42339, GR-MARC / 2612.41843 and PDC / 2612.30034 — got `[Also published on 2026-12-31]` side notes with `re-hit: 1` instead of duplicates; other on-topic replacements already archived or indexed only in the docs indexes were skipped. Housekeeping archives `### Papers December 18` to `docs/archive_by_month/2026_12.md`, leaving Dec 19 - Dec 31 date sections in reverse chronological order.*
+
+1. **SwiftDiff: Replacing Serial Denoising with Parallel Mixtures for Generative Recommendation**
+   * Affiliation: Tencent / Nanjing University / The Hong Kong Polytechnic University — *(Siran Chen, Songming Zhang, Yunqi Mi, Yuxiao Luo, Beibei Kong, Lei Cheng, Chengxiang Zhuo, Zang Li)*
+   * Link: [arxiv.org/abs/2612.48268](https://arxiv.org/abs/2612.48268)
+   * Venue: arXiv preprint, cs.IR (submitted 30 Dec 2026)
+   * TL;DR: One-pass discrete diffusion generative recommender that shifts cross-position SID dependence from serial denoising depth to parallel mixture width, with fused GPU full-catalog scoring.
+   * Key techniques:
+     - Joint User-Conditioned Mixture Prediction (JUMP) models the joint SID distribution as a user-conditioned mixture of parallel branches sharing a single backbone evaluation; proves at most k branches suffice to realize any prescribed top-k ranking independently of codebook size
+     - SIDs are constructed by spherical quantization in orthogonal subspaces to avoid residual-quantization sequential coupling, and History-Aware Tilting (HAT) exponentially tilts the joint distribution using learned historical preferences and position-wise SID matches
+     - FlashJUMP fuses code lookup, position-wise accumulation, branch reduction and tilting into one GPU scan for exact full-catalog ranking; across six Amazon benchmarks JUMP accelerates three diffusion backbones by 23-140x without accuracy loss (0.35 ms on Amazon Industrial's 25,848 items)
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code available.
+     - **Novelty: 9/10** — reframes cross-position SID dependence as parallel mixture width in a single forward pass, backed by a clean width-vs-top-k separation result.
+     - **Fairness: 1/10** — no fairness or exposure analysis.
+     - **Robustness: 8/10** — six Amazon datasets and three diffusion backbones with a plug-and-play decoder, though no production test and unclear training-compute alignment.
+     - **Impact: 8/10** — orders-of-magnitude inference speedup with exact full-catalog scoring directly targets the generative-rec serving bottleneck.
+
+2. **From Pretrained LLMs to Industrial Generative Retrieval: Adaptation, Personalization, and Efficiency (KAD)**
+   * Affiliation: Kuaishou Technology — *(Zida Liang, Shuhang Chen, Wencai Ye, Chaoyi Wang, Wenbin Luo, Wenjin Wu, Peng Jiang)*
+   * Link: [arxiv.org/abs/2612.48404](https://arxiv.org/abs/2612.48404)
+   * Venue: arXiv preprint, cs.IR/cs.AI/cs.CL (submitted 30 Dec 2026)
+   * TL;DR: Deployed Kuaishou framework adapting pretrained LLMs to industrial SID generative retrieval via WideTuning, InterGate soft-token user-profile fusion and GRBeam wide-beam decoding, lifting e-commerce advertising revenue by 2.23%.
+   * Key techniques:
+     - WideTuning expands pretrained feed-forward networks with trainable channels; combined with multi-task continued pretraining and retrieval supervised fine-tuning it grounds SIDs and acquires domain knowledge while aiming to limit degradation of general-purpose abilities
+     - InterGate compresses long global user profiles into a small set of soft tokens and dynamically weights them via interaction-driven gating with intermediate-layer residual fusion; dynamic prefix weighting lifts full-SID Hit@128 by +0.8pp over static fusion at a 3.65% single-card throughput cost
+     - GRBeam exploits stateless suffix replay for memory-efficient wide-beam SID generation on hybrid-attention LLMs (5.57 GiB peak, 95.61 req/s after tiling); a multi-week 10%-traffic A/B on 40M+ users reports +2.23% revenue and +2.68% order-payment rate, and KAD now serves 400M+ users daily without disclosing the control architecture or significance
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 9/10** — [github.com/Greek-Guardian/KADllm](https://github.com/Greek-Guardian/KADllm): MIT-licensed 374-file release with `src/kadllm` (`widetuning.py`, `grbeam.py`, `ops.py`, `adapters/`, `kernels/`), `benchmarks/grbeam.py` + kernels, `tests/test_grbeam.py`, `.github/workflows/reproduction.yml`, bilingual README and NOTICE; matches the paper's three components, 2 stars, pushed 31 Dec 2026.
+     - **Novelty: 8/10** — co-designs FFN-channel adaptation, soft-token profile gating and stateless-suffix wide-beam decoding for production LLM generative retrieval.
+     - **Fairness: 2/10** — activity-segment A/B breakdown shows larger gains for low-activity users, but no protected-group fairness audit.
+     - **Robustness: 8/10** — multi-week 40M+-user online A/B plus memory/latency profiling and ablations, with control architecture and significance undisclosed.
+     - **Impact: 9/10** — fully deployed across Kuaishou e-commerce advertising scenarios serving 400M+ daily users with measured revenue lift.
+
+3. **CMR: Content-Anchored Selective Memory Retrieval for Long-Sequence Recommendation**
+   * Affiliation: Zhejiang University of Technology — *(Pinbo Wang, Zhijie Lai, Yimei Zhang, Ruiji Xu, Linan Zhu, Zhi Liu, Guojiang Shen, Xiangjie Kong, Xiao Han)*
+   * Link: [arxiv.org/abs/2612.48366](https://arxiv.org/abs/2612.48366)
+   * Venue: arXiv preprint, cs.IR (submitted 30 Dec 2026)
+   * TL;DR: Fixed-budget selective memory readout for long-sequence next-item prediction that anchors the most selective readout on frozen offline content keys so gains are attributable and survive a catalog change.
+   * Key techniques:
+     - Organizes readout over a fixed budget B as a controlled comparison so gain is attributable to reading versus selection, with content keys frozen and built offline from interaction data so a catalog change costs only key rebuilding
+     - Content anchoring keeps the readout stable where learned identifier keys degenerate; compresses old behaviors into a single vector compatible with an approximate-nearest-neighbor index
+     - Outperforms all baselines on Amazon Books and Yelp18 check-in under exact full-catalog ranking; approximate-retrieval loss and training-compute alignment are not reported
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 8/10** — [github.com/wpb2007/CMR](https://github.com/wpb2007/CMR): MIT-licensed 158-file repo with `mlmemory/` core modules (`model.py`, `model_v2.py`, `baselines.py`, `content.py`, `data.py`, `retrieval.py`, `metrics.py`), `requirements.txt`, README and extensive ablation/eval scripts; minor clutter from committed `__pycache__` artifacts.
+     - **Novelty: 8/10** — controlled-comparison readout with frozen offline content keys makes long-history gains attributable and catalog-transferable.
+     - **Fairness: 1/10** — no fairness analysis.
+     - **Robustness: 7/10** — two datasets under exact full-catalog ranking, but no production test, approximate-retrieval evaluation or compute-alignment check.
+     - **Impact: 7/10** — clean attribution and catalog-transfer story for long-history sequential recommendation.
+
+4. **From Mind to Action: Reinforcement Fine-Tuning based E-commerce Customer Behavior Prediction with Theory of Mind (ECommerceToM)**
+   * Affiliation: Amazon Inc. / Hong Kong University of Science and Technology / University of Illinois Chicago — *(Chunkit Chan, Yifan Gao, Xin Liu, Xiaoman Pan, Jianshu Chen, Weizhi Zhang, Xinyang Zhang, Binxuan Huang, Jingguo Liu, Nasser Zalmout, Xian Li, Yangqiu Song)*
+   * Link: [arxiv.org/abs/2612.48600](https://arxiv.org/abs/2612.48600)
+   * Venue: arXiv preprint, cs.AI/cs.CL (submitted 30 Dec 2026)
+   * TL;DR: Introduces ECommerceToM, a Belief-Desire-Intention annotated Theory-of-Mind benchmark for e-commerce customer behavior, plus a BDI-enhanced reinforcement fine-tuning framework that improves recommendation and sentiment tasks.
+   * Key techniques:
+     - Annotates customer mental states using a Belief-Desire-Intention (BDI) framework and evaluates across six diverse tasks derived from ECInstruct
+     - BDI-enhanced reinforcement fine-tuning (RFT) injects structured mental-state supervision to improve reasoning and transferability across e-commerce tasks, particularly in-domain and out-of-distribution settings with unseen products and instructions
+     - Consistently outperforms state-of-the-art baselines across diverse ECInstruct tasks, supporting recommendation and sentiment analysis via latent mental-state reasoning
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no public code for ECommerceToM / BDI-RFT (paper references public `amazon-science/esci-data` and `amazonqa/amazonqa` datasets only).
+     - **Novelty: 8/10** — BDI-annotated Theory-of-Mind benchmark plus structured mental-state RFT for e-commerce customer-behavior modeling.
+     - **Fairness: 2/10** — no demographic fairness audit.
+     - **Robustness: 7/10** — six ECInstruct tasks with in-domain and out-of-distribution unseen-product/instruction evaluation.
+     - **Impact: 7/10** — structured mental-state supervision is broadly relevant to recommendation and customer-behavior understanding.
+
+5. **Preference-Based Food Recommendation Under Phenylketonuria Dietary Limits: An Offline Evaluation with Portion-Level Feasibility Checks**
+   * Affiliation: Kean University — *(Malihe Aliasgari, Mardhiat Ajetunmobi, Yousef Nejatbakhsh, Roya Nejatbakhsh)*
+   * Link: [arxiv.org/abs/2612.43045](https://arxiv.org/abs/2612.43045)
+   * Venue: arXiv preprint, cs.LG/q-bio.QM (extended study of earlier work presented at IEEE HealthCom 2024)
+   * TL;DR: Offline evaluation of CF, content-based and hybrid food recommenders on a PKU-adapted 638-dish catalog with deterministic per-meal portion feasibility checks and a nutrient-table audit.
+   * Key techniques:
+     - 3,193 ratings from 102 users across a 638-dish, ten-cuisine catalog; compares CF, TF-IDF CBF, an adaptive hybrid, popularity and random with/without a cuisine filter using an 80/20 user split, 5-fold CV and paired t-tests
+     - Cuisine-filtered CF and hybrid reach the highest F1@10 (13.0% and 12.8%; random 0.5%) with no significant difference (p=0.854); hybrid does not significantly beat cuisine-filtered popularity (p=0.120); cuisine filtering lifts CBF by 5.3pp (p<0.001)
+     - Auditing the nutrient table uncovers USDA phenylalanine unit-conversion errors and mis-matched low-protein products; after correction 98-99% of dishes have a feasible 30-500 g portion per profile versus 54-57% before; explicitly does not establish clinical validity
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 8/10** — [github.com/mardhiat/PKU_RECOMMENDER_APP](https://github.com/mardhiat/PKU_RECOMMENDER_APP): MIT-licensed 89-file release with a Streamlit `app.py`, `pipeline/` evaluation scripts, bundled cuisine/nutrition/processed CSVs, `DATA.md`, `docs/results`, requirements and devcontainer; matches the paper.
+     - **Novelty: 5/10** — incremental application of standard CF/CBF/hybrid to a constrained diet catalog with a portion-feasibility layer and nutrient-data audit.
+     - **Fairness: 5/10** — health-constrained safety for a vulnerable dietary group, though a small 102-user university sample and no demographic fairness metrics.
+     - **Robustness: 7/10** — 5-fold CV, paired t-tests, deterministic portion check and explicit nutrient-table error correction, but no clinical validation.
+     - **Impact: 5/10** — niche health-recommendation setting with a transferable lesson on nutrient-data quality.
+
+6. **Reproducing Three Knowledge Tracing Models**
+   * Affiliation: Duke University — *(Haiwei Yu)*
+   * Link: [arxiv.org/abs/2612.48888](https://arxiv.org/abs/2612.48888)
+   * Venue: arXiv preprint, cs.IR/cs.LG (submitted 30 Dec 2026)
+   * TL;DR: Reproduces KeenKT, FINER and DenoiseKT and traces three answer-leakage routes that inflate offline AUC, giving checks applicable to knowledge tracing and cached-feature recommenders.
+   * Key techniques:
+     - Network route: two paths in KeenKT read the current and later answers; retrained with both closed, KeenKT loses its lead over AKT on ASSISTments 2015 (9.32 points published, 19.92 in our runs, -0.64 after repair) and on ASSISTments 2009; the maintainers have since closed both paths
+     - Lookup route: FINER's precomputed lookup depends on the current answer; retrained without it FINER falls from 8.44 points above DKT to 0.19 below on bundled data, with the matching pattern on five of six datasets
+     - Sibling-rows route: on EdNet, scoring every concept row instead of each question once raises AUC by 26.61-28.31 points; 13 of 16 published gains match in direction and five of eight score checks lie within one point; provides one check per route for KT and recommenders with cached features
+   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
+     - **Opensource?: 0/10** — no standalone reproduction artifact (points to upstream `HubuKG/KeenKT` issue #4).
+     - **Novelty: 6/10** — three-route answer-leakage audit taxonomy with checks transferable to cached-feature recommenders.
+     - **Fairness: 1/10** — no fairness analysis.
+     - **Robustness: 9/10** — reruns three models from released code, retrains with leakage paths closed, prefix audit of untrained networks and explicit direction-versus-score protocol checks.
+     - **Impact: 7/10** — exposes inflated AUC claims in IR-venue KT models and gives concrete audit checks for recommender evaluation.
 
 ### Papers December 30
 
@@ -261,6 +361,7 @@ We only keep the last 10 days summary below, for the past records before these, 
 2. **DriftSID-Bench: Measuring Semantic-ID Codebook Drift, Head-vs-Cold Trade-Offs, and Serving Physics in Generative Recommendation**
    * Affiliation: Atlassian / Afterdays — *(Rishabh Misra)*
    * Link: [arxiv.org/abs/2612.42339](https://arxiv.org/abs/2612.42339)
+   * [Also published on 2026-12-31] — re-hit: 1
    * Venue: arXiv preprint, cs.IR (submitted 26 Dec 2026)
    * TL;DR: A strictly causal 12-window, 396k-interaction benchmark exposing tokenizer leakage and longitudinal Semantic-ID codebook drift, head-vs-cold trade-offs and decode latency in generative recommendation.
    * Key techniques:
@@ -325,6 +426,7 @@ We only keep the last 10 days summary below, for the past records before these, 
 6. **GR-MARC: Group-Robust Multi-Attribution Reward Calibration for Long-Term User Retention in Short-Video Recommendation**
    * Affiliation: Harbin Institute of Technology, Shenzhen — *(Dezhao Yang, Jingnan Bai, Xiping Ni, Yinxiao Yu, Xiaoshuang Chen)*
    * Link: [arxiv.org/abs/2612.41843](https://arxiv.org/abs/2612.41843)
+   * [Also published on 2026-12-31] — re-hit: 1
    * Venue: arXiv preprint, cs.IR (submitted 25 Dec 2026)
    * TL;DR: Bridges delayed seven-day revisit labels and real-time short-video policy via multi-attribution reward modeling, group-robust DRO and GRPO-based calibration, with a +0.048% online retention lift.
    * Key techniques:
@@ -1376,6 +1478,7 @@ We only keep the last 10 days summary below, for the past records before these, 
 11. **Personalized Content Generation as Preference Distribution Completion (PDC)**
    * Affiliation: Zhongguancun Academy / Tianjin University / Harbin Institute of Technology / Tsinghua University / Zhongguancun Institute of AI — *(Zhewei Li, Zhongzheng Wang, Jun Feng, Quanming Yao, Yuanhe Tian, Shuxin Zheng)*
    * Link: [arxiv.org/abs/2612.30034](https://arxiv.org/abs/2612.30034)
+   * [Also published on 2026-12-31] — re-hit: 1
    * Venue: arXiv preprint, cs.LG (submitted 18 Dec 2026; announced 21 Dec 2026)
    * TL;DR: Formulates personalized content generation as preference distribution completion, combining cross-user collaborative evidence with history-conditioned Riemannian flow matching to generate content without explicit prompts.
    * Key techniques:
@@ -1677,202 +1780,6 @@ We only keep the last 10 days summary below, for the past records before these, 
 
 ---
 
-### Papers December 18
-
-*Friday, December 18, 2026. At 23:05 HKT all five `/list/<cat>/new` pages read "Showing new listings for Friday, 18 December 2026" (cs.IR 29 new / 13 cross / 13 replacement; cs.AI 129/197/154, cs.LG 157/138/185, cs.CL 89/53/50, cs.MM 1/9/3; 916 unique IDs across the five categories), so the strict 24-hour window was live and on-topic. Eleven genuinely new, strictly on-topic recommendation papers cleared the 5-paper floor with NO fallback / `date_list`; all were verified absent from the 1,334-ID master dedup set (README + both docs indexes + every monthly archive). WebSearch corroborated the gen-rec set; generic RAG, dense-retrieval, agent-memory and non-recommendation ranking work were excluded. **4 are open-source**: FaithProfile-Bench / 2612.28814 (9/10, 29-file KDD 2027 benchmark with 1,021 claim-annotated profiles, 20 Python baselines and a data card, no LICENSE, pushed today), AgreRank / 2612.27849 (8/10, 124-file SIGIR 2026 extension with 53 Python sources, TREC data and analysis scripts, no LICENSE), MemOPSD / 2612.28748 (8/10, Apache-2.0 82-file implementation with 62 Python sources, per-dataset configs and four GR backbones) and the calibrated-recommendation study / 2612.27576 (7/10, 341-file companion repo with 78 Python sources, 226 result/config files and docs), so By Opensource goes 316 -> 320. The 30-leaf mindmap adds FaithProfile-Bench, AgreRank, MemOPSD and Calibrated Distribution and drops the four lowest-scored leaves (CiRe 7/10, CRAFT / Beyond the Top-K / W3alpha all 8/10), with all three layers surviving (Decision 11 / Representation 16 / Feature 4). N-best Verifier / 2612.27573 joins the README Beam Search keyword section. One replacement submission — Text-Attentive GCN / 2612.13931 — got a `[Also published on 2026-12-18]` side note with `re-hit: 1` instead of a duplicate; on-topic replacements already archived (2511.03155, 2610.13989) were skipped. Housekeeping archives `### Papers December 7`, leaving Dec 8 - Dec 18 date sections in reverse chronological order.*
-
-1. **Distinct Semantic IDs for Generative Retrieval via Collision Separation with Stage-Aware Quantized Residuals (DSCS/SAQR)**
-   * Affiliation: Amazon — *(Anjie Fang, Alexandros Karatzoglou, Bhoomit Vasani, et al.)*
-   * Link: [arxiv.org/abs/2612.27569](https://arxiv.org/abs/2612.27569)
-   * Venue: arXiv preprint, cs.IR/cs.AI/cs.CL (submitted 14 Dec 2026; announced 18 Dec 2026)
-   * TL;DR: Amazon fixes RQ-VAE Semantic ID collisions by pushing colliding item encodings apart while letting each codebook learn from its own residual, lifting strict recall@10 by 20% on average.
-   * Key techniques:
-     - Direct SID Collision Separation (DSCS) adds a training objective that separates encodings of items assigned the same SID, including unseen items
-     - Stage-Aware Quantized Residuals (SAQR) let each codebook receive gradients from its own residual instead of staying fixed between refits, preserving reconstruction quality
-     - Low-strength DSCS combined with SAQR avoids the retrieval regression caused by high-strength collision loss on the original RQ-VAE path
-     - Evaluated on five public datasets spanning four retrieval task types with strict recall@10 as the collision-sensitive metric
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code available (no repository in abstract, PDF or GitHub search)
-     - **Novelty: 8/10** — identifies codebook immobility as the reason collision separation hurts retrieval and makes codebooks stage-wise trainable
-     - **Fairness: 3/10** — no bias or group-fairness analysis; collision reduction can indirectly help frequently collided tail items
-     - **Robustness: 8/10** — five datasets, four retrieval task types, ablation over DSCS strength and backed by reconstruction diagnostics
-     - **Impact: 8/10** — directly applicable SID-tokenizer fix from Amazon for production generative retrieval and recommendation
-
-2. **N-best Verifier for Semantic-ID Generative Retrieval (NBV)**
-   * Affiliation: Meta — *(Benyu Zhang, Qiang Zhang, Huiying Li, et al.)*
-   * Link: [arxiv.org/abs/2612.27573](https://arxiv.org/abs/2612.27573)
-   * [Also published on 2026-12-21] — re-hit: 1
-   * Venue: arXiv preprint, cs.IR (submitted 13 Dec 2026; announced 18 Dec 2026)
-   * TL;DR: Meta trains a tiny verifier on the generator's own implemented N-best beam pool, aligning post-training with the multi-positive item ranking that serving actually performs.
-   * Key techniques:
-     - Frozen generator produces the implemented N-best item pool; NBV only trains a 3.23-4.82M-parameter ranker, 0.06-0.19% of generator size
-     - Uses frozen history states, candidate SID embeddings and sequence scores to raise aggregate probability of relevant in-pool items over generator distractors
-     - Generation, beam search and SID-to-item grounding all remain fixed, isolating the scoring stage
-     - Parameter-matched DIN adaptation serves as a control; fixed and daily NBV variants are evaluated on four OpenOneRec backbones and YaMBDa-5B
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code available (no repository in abstract, PDF or GitHub search)
-     - **Novelty: 9/10** — formalizes why teacher-forced NTP diverges from serving under SID collisions and invalid routes, then fixes ranking without retraining generation
-     - **Fairness: 3/10** — no explicit fairness objective; pool-matched supervision may reduce arbitrary collision-driven exclusions
-     - **Robustness: 8/10** — 16 task/backbone/metric comparisons, a parameter-matched control and both fixed and daily refresh settings
-     - **Impact: 9/10** — +13.7-14.6% Recall@32 and +14.2-16.2% Pass@32 on short-video rec plus substantial ads gains in a serving-aligned setup
-
-3. **Generalize or Remember? Rethinking Generative Recommendation from a Data-Centric Perspective (MemOPSD)**
-   * Affiliation: Hefei University of Technology / National University of Singapore / Singapore Management University — *(Yu Wang, Yonghui Yang, Le Wu, Pengyang Shao, Yunshan Ma, Richang Hong)*
-   * Link: [arxiv.org/abs/2612.28748](https://arxiv.org/abs/2612.28748)
-   * Venue: arXiv preprint, cs.IR (submitted 17 Dec 2026; announced 18 Dec 2026)
-   * TL;DR: MemOPSD splits interactions into memory and generalization subsets and transfers a memory-specialized teacher's knowledge only along student-generated SID trajectories where memorization is needed.
-   * Key techniques:
-     - Data-centric partition based on whether a target transition recurs across users, exposing gradient conflict between memory and generalization samples
-     - Memory-specialized teacher selectively distilled into memory samples while the original GR objective is kept on every instance
-     - On-policy distillation follows the student's own generated SID states instead of fixed prefixes that mismatch inference
-     - Experiments across three benchmarks and four GR backbones; Apache-2.0 code packages configs for Amazon Reviews 2023 and Steam
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 8/10** — [github.com/wangyu0627/MemOPSD](https://github.com/wangyu0627/MemOPSD): 82 files, 62 Python sources, Apache-2.0, per-dataset and per-backbone configs, environment.yml and analysis scripts; datasets not bundled and last push predates the paper
-     - **Novelty: 8/10** — turns the generalize-versus-remember trade-off into an explicit data partition with on-policy selective distillation
-     - **Fairness: 4/10** — recurring transitions are cross-user patterns, but no demographic or exposure-fairness study is provided
-     - **Robustness: 7/10** — consistent gains on three datasets and four backbones, with ablations on teacher selectivity and on-policy states
-     - **Impact: 7/10** — practical training recipe for GR systems, though still an unrefereed preprint without deployment evidence
-
-4. **FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation (FaithProfile-Bench)**
-   * Affiliation: Hong Kong Polytechnic University / LightSpeed / CUHK-Shenzhen / The University of Queensland — *(Xiao Chen, Xiangmeng Wang, Haitao Li, Changyi Ma, Hongzhi Yin, Qing Li)*
-   * Link: [arxiv.org/abs/2612.28814](https://arxiv.org/abs/2612.28814)
-   * [Also published on 2026-12-22] — re-hit: 1
-   * Venue: KDD 2027, Dataset and Benchmark Track; arXiv preprint, cs.IR (submitted 17 Dec 2026)
-   * TL;DR: A claim-level benchmark audits whether LLM-written user profiles actually reflect interaction histories, and finds existing faithfulness evaluators especially weak on temporal distortions.
-   * Key techniques:
-     - 1,021 profiles from 10 LLMs over three public recommendation datasets with claim-level evidence annotations and binary profile-level labels
-     - Five-category error taxonomy separating static errors from temporal distortions; static descriptive and dynamic temporal faithfulness scored separately
-     - Counterfactual Temporal Faithfulness (CTF) compares profiles from original versus time-reversed histories to test whether ordering claims respond to the intervention
-     - Evaluator audit shows poor transfer of representative faithfulness judges, especially for temporal errors
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 9/10** — [github.com/ShawnChenn/FaithProfileBench](https://github.com/ShawnChenn/FaithProfileBench): 29 files with 1,021-profile JSONL, labels, data card, 20 Python baseline/eval scripts including CTF and temporal judges, pushed on the announcement day; no LICENSE
-     - **Novelty: 8/10** — first claim-level, evidence-grounded benchmark of profile faithfulness with a counterfactual temporal diagnostic
-     - **Fairness: 7/10** — audits profile hallucination and temporal misrepresentation that can systematically distort user modelling, though not demographic bias
-     - **Robustness: 8/10** — 10 LLMs, three datasets, claim-level annotations and a controlled history-reversal intervention
-     - **Impact: 8/10** — accepted to KDD 2027's Dataset and Benchmark Track and supplies an evaluation layer missing from LLM-based recommenders
-
-5. **STOP: Sparse Task-Orthogonal Projections for Controlled Sharing in Multi-Task Recommendation (STOP)**
-   * Affiliation: Walmart Global Tech — *(Yiming Che, Rajdeep Arora, Omid Memarrast, Ali Yaqoob, Sinduja Subramaniam, Evren Korpeoglu)*
-   * Link: [arxiv.org/abs/2612.27439](https://arxiv.org/abs/2612.27439)
-   * Venue: arXiv preprint, cs.LG/cs.IR (submitted 16 Dec 2026; announced 18 Dec 2026)
-   * TL;DR: Walmart's STOP variant of CGC splits a single embedding table into learned shared and private subspaces and uses sparsemax gates so sparse tasks can borrow strength without dense-task gradient interference.
-   * Key techniques:
-     - One learned orthonormal basis partitions each task input into shared and private subspaces
-     - Stop-gradient lets shared experts write only to the shared subspace, bounding per-sample gradient conflicts to a tunable-rank subspace
-     - Sparsemax gates let a task opt out of shared experts exactly, unlike softmax's strictly positive weights
-     - Theoretical iff condition on task views outside the shared subspace; evaluated on KuaiRand-1K, QK-Video and an industrial dataset
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code available (no repository in abstract, PDF or GitHub search)
-     - **Novelty: 8/10** — controls both embedding-map and shared-expert interference routes with 0.1-0.7% extra parameters and a single table
-     - **Fairness: 3/10** — improves the rarest tasks' AUC, but framed as task sparsity rather than user-group fairness
-     - **Robustness: 8/10** — three datasets, explicit gradient-conflict condition, comparisons to PLE, CGC and STEM with parameter accounting
-     - **Impact: 7/10** — deployable industrial multi-task architecture; +0.89 mean AUC over CGC with 18% fewer parameters than a second PLE level
-
-6. **Understanding Distribution Structure on Calibrated Recommendation Systems: A Study on Genre-Based Movie Recommendation (Calibrated Distribution)**
-   * Affiliation: University of Klagenfurt / Institute of Computing, Federal University of Bahia — *(Diego Corrêa da Silva, Denis Robson Dantas Boaventura, Mayki dos Santos Oliveira, et al.)*
-   * Link: [arxiv.org/abs/2612.27576](https://arxiv.org/abs/2612.27576)
-   * Venue: IEEE Transactions on Big Data (submitted); arXiv preprint, cs.IR (16 Dec 2026)
-   * TL;DR: A five-fold study shows movie-genre preference groups are weak and coarse, and that calibration partially restores preference-group assignments that candidate generation destroys.
-   * Key techniques:
-     - Fits 15 labeling models to user genre-preference distributions on three movie datasets and projects later pipeline stages onto the discovered groups
-     - Matching-invariant ARI/AMI for chance-corrected group preservation, Silhouette for cohesion, plus dispersion and approximate statistical tests
-     - Traces preference, candidate-item and recommendation-list distributions across the calibrated pipeline
-     - Shows calibration weights from 0.1 to 1.0 swap items without changing list genres or miscalibration in the tested divergence
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 7/10** — [github.com/DiegoCorrea/Clustering_Calibration](https://github.com/DiegoCorrea/Clustering_Calibration): 341 files with 78 Python sources, 226 data/result files, Sphinx docs and environment.yml; license marker is NOASSERTION and last push is 18 Nov 2026
-     - **Novelty: 6/10** — diagnostic rather than a new recommender, but applies matching-invariant clustering validation to calibration stages
-     - **Fairness: 7/10** — directly studies preservation of minority genre preference groups through candidate generation and calibration
-     - **Robustness: 7/10** — three datasets, 15 labeling models, five folds and chance-corrected measures with dispersion estimates
-     - **Impact: 5/10** — useful negative result for calibrated rec research; narrow scope and no deployment evidence
-
-7. **Injecting Flashback-Style Spatio-Temporal Signals into Self-Attention for POI Recommendation (STARec)**
-   * Affiliation: Independent Researcher / Jiangxi Normal University — *(Yijie Zhang, Congcong Ma)*
-   * Link: [arxiv.org/abs/2612.28530](https://arxiv.org/abs/2612.28530)
-   * Venue: arXiv preprint, cs.IR (submitted 17 Dec 2026; announced 18 Dec 2026)
-   * TL;DR: STARec modulates self-attention scores with periodicity, temporal decay and geographic distance, finding that spatial modulation helps while the temporal term can hurt on sparse POI data.
-   * Key techniques:
-     - SpatioTemporal Attention (STAttention) adds a temporal term combining periodicity and decay plus a distance-decay spatial term to the attention score
-     - Additive causal mask and softmax normalization keep parallel computation and avoid negative-score issues from naive flashback transfer
-     - Distance-aware negative sampling picks the 1,000 locations nearest the user's last location for a harder, spatially realistic evaluation
-     - Ablations show lower training loss does not imply better test performance and the temporal term is redundant on sparse data
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code available (no repository in abstract, PDF or GitHub search)
-     - **Novelty: 6/10** — adapts flashback-style modulation to causal self-attention with an additive mask rather than a recurrent update
-     - **Fairness: 3/10** — no bias or fairness analysis beyond geographic distance modelling
-     - **Robustness: 6/10** — two POI datasets with hard negatives and honest ablations, but gains are dataset-conditional and SASRec still wins on Foursquare
-     - **Impact: 5/10** — informative eight-page preprint for sequential POI modelling without production validation
-
-8. **Consensus-Anchored Expansion for Noise-Resilient Re-ranking (AgreRank)**
-   * Affiliation: University of Delaware / Microsoft — *(Nischal Subedi, Cencheng Shen)*
-   * Link: [arxiv.org/abs/2612.27849](https://arxiv.org/abs/2612.27849)
-   * Venue: SIGIR 2026 paper, extended version with statistical supplement; arXiv preprint, cs.IR (17 Dec 2026)
-   * TL;DR: AgreRank expands queries only through documents on which sparse and dense retrievers agree, using geometric gating to keep expansion from drifting away from the original intent.
-   * Key techniques:
-     - Anchor documents selected by sparse-dense consensus rather than either retriever's unilateral confidence
-     - Geometric gating suppresses semantic drift during query expansion
-     - Same retrieval and 33M-parameter cross-encoder models used across Dense+CE, RRF+CE and AgreRank comparisons
-     - Copula-based joint upper-tail analysis factors consensus enrichment into likelihood ratios and bounds it under non-random TREC judgements
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 8/10** — [github.com/Nischal1011/agrerank-retrieval](https://github.com/Nischal1011/agrerank-retrieval): 124 files with 53 Python sources, TREC document/preprocessed JSON data and analysis scripts, pushed 17 Dec 2026; no LICENSE
-     - **Novelty: 8/10** — turns retriever agreement into a verified expansion signal with a statistical account of why candidate-pool selection attenuates it
-     - **Fairness: 5/10** — mitigates semantic-drift false positives but does not audit exposure or demographic bias
-     - **Robustness: 8/10** — TREC DL 2021/2022, +3.4-5.7% over Dense+CE, no extra parameters or training, and theoretical bounds under missing judgements
-     - **Impact: 7/10** — SIGIR 2026 re-ranking result with a practical, model-free alternative to scaling cross-encoders
-
-9. **From Relevance to Utility: Yuanbao Search for LLM Agents (Yuanbao Search)**
-   * Affiliation: Tencent Inc. / Wuhan University — *(Yu Lu, Lixin Zou, Jane Xi, et al.)*
-   * Link: [arxiv.org/abs/2612.29115](https://arxiv.org/abs/2612.29115)
-   * Venue: arXiv preprint, cs.IR, technical report (submitted 17 Dec 2026)
-   * TL;DR: Tencent Yuanbao unifies retrieval, ranking and document selection for LLM agents under a Query-Specific Rubric of document-set utility, improving answer quality 11.30% in production.
-   * Key techniques:
-     - Coarse-to-fine pipeline produces a query-specific rubric defining utility for individual documents and document sets
-     - Labeler predicts document utility for retrieval and ranking; a fixed rubric evaluator trains an offline selection teacher
-     - Online Gist Selector is distilled from the teacher and reads a compact candidate pool of a few Gist states
-     - FineGist computes segment-level Gist memory offline and freezes it after multi-task pre-training; hierarchical KV reuse cuts document-side storage
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code available (no repository in abstract, PDF or GitHub search)
-     - **Novelty: 8/10** — replaces human-centric relevance with rubric-defined utility for sets, jointly across retrieval, ranking and selection
-     - **Fairness: 4/10** — utility defined per query may reduce one-size-fits-all ranking bias, but no group-fairness evaluation is reported
-     - **Robustness: 8/10** — offline teacher, fixed evaluator, latency-budget analysis and compressed ranker kept close to the uncompressed upper bound
-     - **Impact: 9/10** — deployed in Yuanbao Search with +11.30% end-to-end answer quality over the online production baseline
-
-10. **SlimPer: Make Personalization Model Slim and Smart (SlimPer)**
-   * Affiliation: Meta Platforms, Inc. — *(Siqi Wang, Xianjie Chen, Shaofeng Deng, et al.)*
-   * Link: [arxiv.org/abs/2607.12281](https://arxiv.org/abs/2607.12281)
-   * Venue: arXiv preprint, cs.IR (v1 Jul 2026; v2 revised 17 Dec 2026 with online A/B results)
-   * TL;DR: Meta reframes personalized ranking as iterative refinement of a fixed-size user-item knowledge base, decoupling model depth from history length and enabling 10k+ historical events in production.
-   * Key techniques:
-     - Each layer selectively queries raw multi-modal user-side tokens, computes explicit relevance matching and updates a compact knowledge base in O(N) cost
-     - Fixed-size intermediate representation keeps compute and memory independent of user history length
-     - Request-only optimization shares one copy of user-side tokens across all candidate items
-     - Unifies sparse, dense and sequence features; layer attention weights expose which history events drive each prediction
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code available (no repository in abstract, PDF or GitHub search)
-     - **Novelty: 8/10** — argues recommendation lacks token-level supervision and replaces autoregressive-style large intermediates with fixed-size iterative refinement
-     - **Fairness: 4/10** — interpretable event attention aids diagnosis, but no fairness metric is evaluated
-     - **Robustness: 8/10** — v2 adds online A/B, OneTrans comparison, public KuaiRand-27K evaluation and extra ablations
-     - **Impact: 9/10** — deployed on Instagram Reels and Feed with measurable engagement gains and streamlined serving
-
-11. **A Description is Worth a Million Clicks (Description vs CF)**
-   * Affiliation: Max Planck Institute for Intelligent Systems / Tübingen AI Center / University of Copenhagen / Cornell University / ELLIS Institute Tübingen — *(André F. Cruz, Andreas Bjerre-Nielsen, Jon Kleinberg, Rediet Abebe)*
-   * Link: [arxiv.org/abs/2612.27582](https://arxiv.org/abs/2612.27582)
-   * [Also published on 2026-12-30] — re-hit: 1
-   * Venue: arXiv preprint, cs.IR (submitted 6 Nov 2026; announced 18 Dec 2026)
-   * TL;DR: A zero-shot LLM given only item descriptions and past reviews matches collaborative filtering trained on about one million interactions across six Amazon and Goodreads datasets.
-   * Key techniques:
-     - Compares heavily tuned collaborative filtering against a zero-shot LLM using only free-form descriptions and review histories
-     - Distills text into thousands of interpretable item characteristics and each user's stated preferences over them
-     - Shows distilled characteristics predict choices as well as raw text, supporting a Lancaster-style bundle-of-characteristics account
-     - Fixed-form interaction and free-form text representations are complementary and jointly outperform either alone
-   * Scores (Opensource? / Novelty / Fairness / Robustness / Impact):
-     - **Opensource?: 0/10** — no public code available (no repository in abstract, PDF or GitHub search)
-     - **Novelty: 8/10** — recasts preference elicitation as language-grounded characteristic matching rather than interaction-only CF
-     - **Fairness: 6/10** — stated-preference text can expose preferences that sparse interaction logs miss, though no formal fairness audit is included
-     - **Robustness: 7/10** — six large-scale Amazon and Goodreads datasets with tuned CF baselines and interpretable feature distillation
-     - **Impact: 8/10** — strong evidence for zero-shot, cold-start-friendly preference modelling from a Kleinberg/Abebe-authored study
-
----
-
 ## Papers Classic Must Read
 
 The list's in no particular order.
@@ -2157,6 +2064,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 9/10 | From Category to Venue: Progressive Category-Collaborative Semantics Aligned Generative POI Recommendation (AlignGPR) — University of Electronic Science and Technology of China, KDD 2027, arXiv 2611.41578 — [github.com/yxhuang-Jade/AlignGPR](https://github.com/yxhuang-Jade/AlignGPR)
 | 9/10 | Yuanbao-Reranker v1.5: Joint Pruning of FFN Width, Attention Heads, and Layer (Yuanbao-Reranker v1.5) — Yuanbao Search / Tencent, arXiv 2612.01429 — [github.com/Tencent/Tencent-Yuanbao-Reranker-v1.5](https://github.com/Tencent/Tencent-Yuanbao-Reranker-v1.5) |
 | 9/10 | DualSpec: Joint Spectral Inversion and Distillation for LLM-enhanced Sequential Recommendation (DualSpec) — University of Chinese Academy of Sciences, arXiv 2612.34193 — [github.com/LIZESHENG13/DualSpec](https://github.com/LIZESHENG13/DualSpec) |
+| 9/10 | From Pretrained LLMs to Industrial Generative Retrieval: Adaptation, Personalization, and Efficiency (KAD) — Kuaishou Technology, arXiv 2612.48404 — [github.com/Greek-Guardian/KADllm](https://github.com/Greek-Guardian/KADllm) |
 | 8.5/10 | Factorized Latent Reasoning for LLM-based Recommendation (FLR) |
 | 8/10 | TFM-Rank: Efficient In-Context Learning to Rank with Tabular Foundation Models (TFM-Rank) — The Hong Kong Polytechnic University, arXiv 2612.46070 — [github.com/Stephen-SMJ/TFM-Rank](https://github.com/Stephen-SMJ/TFM-Rank) |
 | 8/10 | Beyond Two-Tower, Back to Local: Reproducing and Benchmarking ContextGNN for Top-K Recommendation (ContextGNN-TopK-Reproducibility) — Politecnico di Bari / LUISS Guido Carli University / University of Barcelona, ECIR 2027, arXiv 2612.43341 — [github.com/sisinflab/ContextGNN-TopK-Reproducibility](https://github.com/sisinflab/ContextGNN-TopK-Reproducibility) |
@@ -2247,6 +2155,8 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 8/10 | When Historical Labels Are Still Pending: Auditing Search-Onset Prediction at Feed Impressions — Fudan University, WSDM 2027 Short Paper, arXiv 2612.33828 — [github.com/jdding/onsetprediction](https://github.com/jdding/onsetprediction) |
 | 8/10 | Real-Time Adaptive Tour Recommendation with Agentic AI (AdaptTour) — Singapore University of Social Sciences / Singapore Management University, CIKM 2026 Demonstration Track, arXiv 2612.34647 — [github.com/kwanhui/public-adaptiveTourAgent-CIKM2026](https://github.com/kwanhui/public-adaptiveTourAgent-CIKM2026) |
 | 8/10 | Does a Class Weight Pay? A Matched-Twin Audit of Weighted Configurations in Boosted One-vs-Rest Top-$K$ Ranking (Does a Class Weight Pay?) — Shiga University, arXiv 2612.20772 — [github.com/souldrive7/odds-shift-slippage](https://github.com/souldrive7/odds-shift-slippage) |
+| 8/10 | CMR: Content-Anchored Selective Memory Retrieval for Long-Sequence Recommendation (CMR) — Zhejiang University of Technology, arXiv 2612.48366 — [github.com/wpb2007/CMR](https://github.com/wpb2007/CMR) |
+| 8/10 | Preference-Based Food Recommendation Under Phenylketonuria Dietary Limits: An Offline Evaluation with Portion-Level Feasibility Checks — Kean University, arXiv 2612.43045 — [github.com/mardhiat/PKU_RECOMMENDER_APP](https://github.com/mardhiat/PKU_RECOMMENDER_APP) |
 | 7/10 | A Comparative Study of Recommendation Algorithms for E-commerce Under Data Sparsity — Vietnam National University, Hanoi / Foreign Trade University, arXiv 2612.46741 — [github.com/phuonggiant161/recsys-pipeline](https://github.com/phuonggiant161/recsys-pipeline) |
 | 7/10 | Do Recommender Systems Serve Users with Accessibility Needs? Introducing the AccessRec Benchmark (AccessRec) — The University of Queensland, arXiv 2612.38365 — [anonymous.4open.science/r/AccessRec](https://anonymous.4open.science/r/AccessRec/) |
 | 7/10 | Addressing Missing Data Issue for Diffusion-based Recommendation (TDM) — University of Science and Technology of China / The Hong Kong Polytechnic University, SIGIR 2025, arXiv 2505.12283 — [github.com/maowenyu-11/TDM](https://github.com/maowenyu-11/TDM) |
@@ -2468,13 +2378,15 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 | 2/10 | Verifiable Reasoning for LLM-based Generative Recommendation (VRec) |
 | 1/10 | TSPORec: Token Selection via Preference Optimization for LLM-Based Sequential Recommendation (TSPORec) |
 
-**Count:** 346 papers as of December 30.
+**Count:** 349 papers as of December 31.
 
 ---
 
 ## By Keyword
 
 ### Beam Search Decoding
+- SwiftDiff: Replacing Serial Denoising with Parallel Mixtures for Generative Recommendation (SwiftDiff) — Tencent / Nanjing University / The Hong Kong Polytechnic University, arXiv 2612.48268 (user-gated parallel JUMP mixture branches + FlashJUMP fused full-catalog scoring replace serial denoising / beam expansion, 23-140x speedup)
+- From Pretrained LLMs to Industrial Generative Retrieval: Adaptation, Personalization, and Efficiency (KAD) — Kuaishou Technology, arXiv 2612.48404 (GRBeam wide-beam SID generation via stateless suffix replay on hybrid-attention LLMs)
 - Blocking Is Not Enough: Real-Time Item Filtering for Generative Recommendation (BADGER) — Independent Researcher / University of Southern Queensland / RMIT University, arXiv 2612.44000 (demand-aligned SID codebook + purchase-frequency table rescales surviving beam branches under real-time item filtering)
 - Generalizable Generative Recommendation with Relationship-Aware Code Indices (GenGR) — Leiden University / National University of Singapore, arXiv 2612.40566 (adaptive neighborhood decoding redistributes next-code probabilities before beam expansion)
 - Diffusion Generative Retrieval of Ordered Slates (DiffROS) — Meta, arXiv 2612.31790 (denoises a full-slate canvas in parallel at each SID level with constant decoding depth, compared against beam-searched autoregressive decoding)
@@ -2666,6 +2578,7 @@ Papers whose daily entry lists **Opensource?** strictly above **0/10**. Sorted b
 - ReqSteer: Say What You Want, Skip What You Don't: Steering Generative Recommenders via Decoupled Reading and Descendant Look-Ahead — City University of Hong Kong / Shenzhen Technology University / HK Polytechnic University, arXiv 2612.29876 (cumulative descendant look-ahead over the finite SID catalog trie before beam pruning)
 
 ### RL / Reinforcement Learning
+- From Mind to Action: Reinforcement Fine-Tuning based E-commerce Customer Behavior Prediction with Theory of Mind (ECommerceToM) — Amazon Inc. / Hong Kong University of Science and Technology / University of Illinois Chicago, arXiv 2612.48600 (BDI-annotated Theory-of-Mind benchmark + BDI-enhanced reinforcement fine-tuning for e-commerce customer behavior)
 - GR-MARC: Group-Robust Multi-Attribution Reward Calibration for Long-Term User Retention in Short-Video Recommendation (GR-MARC) — Harbin Institute of Technology, Shenzhen, arXiv 2612.41843 (delayed multi-attribution reward model + group χ²-DRO + GRPO session-level calibration, +0.048% online retention)
 - Mitigating Reward Hacking in LLM-based Recommendation: A Preference Optimization Approach (SIRIUS) — University of Science and Technology of China, ICML 2026, arXiv 2612.43339 (pseudo-negatives shrink the ε-insensitive region of DPO/SimPO pairwise updates) [opensource]
 - Does Reinforcement-Learned Reasoning Make LLM Rerankers Generalise? A Reproducibility Study of Rank-R1 (Rank-R1 Repro) — Independent Researcher, United States, ECIR 2027, arXiv 2612.36112 (replicates GRPO vs SFT setwise rerankers on one 24 GB GPU and shows GRPO's generalization gain vanishes on new temporal/conversational benchmarks)
