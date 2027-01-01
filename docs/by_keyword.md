@@ -1,6 +1,8 @@
 # Papers by Keyword
 
 ### Agent / LLM Agent
+- LaMR: Latent Memory for Long-Horizon Recommendation Agents — The Hong Kong Polytechnic University, arXiv 2612.50101 (differentiable fixed-size latent hidden-state memory with semantic-collaborative codebook and generation-free recurrent memory update)
+- GainRank: Marginal-Gain Reranking for Deep-Research Agents — The University of Queensland / Keenable.ai, arXiv 2612.49492 (compact cross-encoder scoring candidates by marginal gain relative to visit history)
 - The Closed-World Fallacy in User Simulation: What Chat-Only Evaluation Misses — Scrunch AI, arXiv 2612.45938 (chat-only scoring hides LLM user-simulator errors in off-chat web activity)
 - MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters (MAG) — DeepLethe / HKUST-GZ / SJTU / Tsinghua University / Beihang University, arXiv 2612.37124 (one 4B model's weights specialize by depth and input into retrieval, early-exit reranking and multi-hop search planning) [opensource]
 - GameHook: Hook First, Play Real — Kuaishou / USTC / NUS, arXiv 2612.23903 (hook-centric multi-agent framework coordinating narrative planning, hook refinement and audiovisual composition)
@@ -128,6 +130,7 @@
 - Real-Time Adaptive Tour Recommendation with Agentic AI — Singapore University of Social Sciences / Singapore Management University, arXiv 2612.34647
 
 ### Beam Search / Constrained Decoding
+- Across the Beam, Along the Path: Learning to Survive Beam Search in Generative Recommendation (B-Alive) — Renmin University of China / Tencent Inc., arXiv 2612.49878 (bottleneck cumulative-gap path loss plus pruning-boundary proxy and draft model, +18.2% Recall)
 - SwiftDiff: Replacing Serial Denoising with Parallel Mixtures for Generative Recommendation (SwiftDiff) — Tencent / Nanjing University / The Hong Kong Polytechnic University, arXiv 2612.48268 (user-gated parallel JUMP mixture branches + FlashJUMP fused full-catalog scoring replace serial denoising / beam expansion, 23-140x speedup)
 - From Pretrained LLMs to Industrial Generative Retrieval: Adaptation, Personalization, and Efficiency (KAD) — Kuaishou Technology, arXiv 2612.48404 (GRBeam wide-beam SID generation via stateless suffix replay on hybrid-attention LLMs) [opensource]
 - Blocking Is Not Enough: Real-Time Item Filtering for Generative Recommendation (BADGER) — Independent Researcher / University of Southern Queensland / RMIT University, arXiv 2612.44000 (demand-aligned SID codebook + purchase-frequency table rescales surviving beam branches without retraining)
@@ -246,6 +249,7 @@
 - Obliviate: Efficient Unlearning in Recommender Systems (Obliviate) — Sony Research India / Graphic Era University, ICML 2026, arXiv 2607.22665 (Low-Rank Unlearning Adapter plus Locality-Aware Calibration with ranking objectives)
 
 ### Contrastive Learning
+- InfoDCL: Informative Noise Enhanced Diffusion Based Contrastive Learning — Beijing Institute of Technology / Xi'an Jiaotong University, arXiv 2512.16576 (semantic-informed single-step diffusion generates authentic preference contrastive views)
 - GCIB: Graph Contrastive Information Bottleneck for Multi-Behavior Recommendation
 - Harmonizing Semantic and Collaborative in LLMs: Reasoning-based Embedding Generator for Sequential Recommendation (ReaEmb)
 - POI Recommendation with LLM-Augmented Multi-Graph Learning and Contrastive Alignment (LLM-MGCL)
@@ -413,6 +417,8 @@
 - Addressing Missing Data Issue for Diffusion-based Recommendation (TDM) — University of Science and Technology of China / The Hong Kong Polytechnic University, SIGIR 2025, arXiv 2505.12283 (dual-side Thompson sampling simulates extra missing data for consistency-regularized diffusion guidance) [opensource]
 
 ### Diagnostics / Analysis
+- From Brand Preference to Position Bias: How Marketing Claims Reshape LLM Product Recommendations — Trine University, arXiv 2612.49494 (counterbalanced-order audit over 12,514 choices showing marketing claims can hand control to position bias)
+- Auditing Human-AI Agreement in E-Commerce Evaluation — UCLA Anderson School of Management, WSDM 2027 LLM4ECommerce, arXiv 2612.50085 (pair-counting identities and bounds showing pooled Fleiss' kappa can hide model-human agreement)
 - After Cold Start: Why Post-Cutoff Items Still Miss the Candidate List — Tongji University / Hunan University, arXiv 2612.45997 (decomposes fresh-item candidate misses across streams, graph hops and the ranker)
 - The Closed-World Fallacy in User Simulation: What Chat-Only Evaluation Misses — Scrunch AI, arXiv 2612.45938 (linked panel web activity exposes off-chat search errors hidden by chat-only evaluation)
 - A Second Look at System One: What Reranking Benchmarks Miss — Scrunch AI, arXiv 2612.45640 (audits unjudged-passage bias and separates correction sensitivity from accuracy)
@@ -475,6 +481,7 @@
 - When Historical Labels Are Still Pending: Auditing Search-Onset Prediction at Feed Impressions — Fudan University, arXiv 2612.33828
 
 ### Diffusion
+- InfoDCL: Informative Noise Enhanced Diffusion Based Contrastive Learning — Beijing Institute of Technology / Xi'an Jiaotong University, arXiv 2512.16576 (single-step semantic-informed diffusion for recommendation contrastive views)
 - SwiftDiff: Replacing Serial Denoising with Parallel Mixtures for Generative Recommendation (SwiftDiff) — Tencent / Nanjing University / The Hong Kong Polytechnic University, arXiv 2612.48268 (one-pass discrete diffusion with spherical-quantized orthogonal-subspace SIDs and History-Aware Tilting)
 - Personalized Flow Matching with Dual Preference Dynamics for Sequential Recommendation (PMFlow) — Texas A&M University, arXiv 2612.37739 (history-derived personalized flow prior with separate Global Preference Flow and Instant Interest Flow)
 - HydraLTV: Heterogeneous Behavior-Conditioned Diffusion for Lifetime Value Prediction in Ride-Hailing Platforms (HydraLTV) — HKUST(GZ) / University of Macau, AAAI 2027, arXiv 2612.16191 (hurdle-gated increment diffusion over multi-horizon LTV)
@@ -542,6 +549,8 @@
 - G-W-L Cascade formalizes gradient-to-weight-to-loss divergence in billion-interaction recommenders — arXiv 2610.14394 (Distributed Training / Systems)
 
 ### Evaluation / Benchmark
+- Visibility in Generative Search: The Role of Engagement Signals — Toronto Metropolitan University, AAAI 2027, arXiv 2612.49665 (controlled 149K-post audit of engagement-driven citation bias) [opensource]
+- Auditing Human-AI Agreement in E-Commerce Evaluation — UCLA Anderson School of Management, WSDM 2027 LLM4ECommerce, arXiv 2612.50085 (model-human vs human-human agreement bounds from published label frequencies)
 - Reproducing Three Knowledge Tracing Models — Duke University, arXiv 2612.48888 (network / lookup / sibling-row answer-leakage audit with checks for KT and cached-feature recommenders)
 - Preference-Based Food Recommendation Under Phenylketonuria Dietary Limits: An Offline Evaluation with Portion-Level Feasibility Checks — Kean University, arXiv 2612.43045 (638-dish PKU catalog with deterministic per-meal portion feasibility and nutrient-table audit) [opensource]
 - The Closed-World Fallacy in User Simulation: What Chat-Only Evaluation Misses — Scrunch AI, arXiv 2612.45938 (validation checklist for LLM user simulators beyond chat-only logs)
@@ -671,6 +680,9 @@
 - When Historical Labels Are Still Pending: Auditing Search-Onset Prediction at Feed Impressions — Fudan University, arXiv 2612.33828
 
 ### Fairness
+- Visibility in Generative Search: The Role of Engagement Signals — Toronto Metropolitan University, AAAI 2027, arXiv 2612.49665 (engagement signals amplify popularity bias and reduce source relevance) [opensource]
+- From Brand Preference to Position Bias: How Marketing Claims Reshape LLM Product Recommendations — Trine University, arXiv 2612.49494 (model-dependent presentation-order bias in LLM product choice) [opensource]
+- WSP4Rec: Towards Controllable Weight-Space Programming for Recommender Systems — Fudan University / Kuaishou Technology / Tongji University / Shanghai University of Finance and Economics, arXiv 2612.50459 (controllable weight-space edits targeting popularity-bias mitigation)
 - Exposure-Aware Generative Creator Ranking (REDS) — Toronto Metropolitan University, arXiv 2612.42165 (KL-based exposure distribution shaping over visibility-aware creator groups and individual creators) [opensource]
 - Who Gets Seen? Creator Visibility from Ranking to Generation (EAR) — Toronto Metropolitan University, arXiv 2612.42157 (prominence-relative pairwise Exposure-Aware Ranking traced through downstream generation)
 - GR-MARC: Group-Robust Multi-Attribution Reward Calibration for Long-Term User Retention in Short-Video Recommendation (GR-MARC) — Harbin Institute of Technology, Shenzhen, arXiv 2612.41843 (group χ²-DRO emphasizes under-optimized behavioral groups)
@@ -843,6 +855,9 @@
 - AlignGPR: Progressive Category-Collaborative Semantics Aligned Generative POI Recommendation — UESTC, KDD 2027, arXiv 2611.41578
 
 ### Generative Recommendation / VAE
+- Across the Beam, Along the Path: Learning to Survive Beam Search in Generative Recommendation (B-Alive) — Renmin University of China / Tencent Inc., arXiv 2612.49878 (target-path beam survival objective with +2.7% online ad revenue)
+- WSP4Rec: Towards Controllable Weight-Space Programming for Recommender Systems — Fudan University / Kuaishou Technology, arXiv 2612.50459 (four weight-space reasoning principles for LLM-driven controllable editing)
+- LaMR: Latent Memory for Long-Horizon Recommendation Agents — The Hong Kong Polytechnic University, arXiv 2612.50101 (continuous latent user memory for long-horizon RecAgents)
 - SwiftDiff: Replacing Serial Denoising with Parallel Mixtures for Generative Recommendation (SwiftDiff) — Tencent / Nanjing University / The Hong Kong Polytechnic University, arXiv 2612.48268 (JUMP user-conditioned parallel mixture + HAT + FlashJUMP one-pass full-catalog scoring)
 - Blocking Is Not Enough: Real-Time Item Filtering for Generative Recommendation (BADGER) — Independent Researcher / University of Southern Queensland / RMIT University, arXiv 2612.44000 (builds a demand-group SID codebook and reads the last digit from a purchase-frequency table)
 - DriftSID-Bench: Measuring Semantic-ID Codebook Drift, Head-vs-Cold Trade-Offs, and Serving Physics in Generative Recommendation (DriftSID-Bench) — Atlassian / Afterdays, arXiv 2612.42339 (12-window longitudinal SID codebook drift benchmark with SRQ-VAE vs RQ-VAE collision analysis) [opensource]
@@ -1089,6 +1104,8 @@
 - Preference Optimization for LLM-Native Music Recommendation — Meta Platforms, arXiv 2612.34227
 
 ### Generative Retrieval / Ranking
+- SURF: Expressive Structural Adaptation for Billion-Scale Link Prediction with Graph Foundation Models — Snap Inc. / Rice University, arXiv 2612.49730 (precomputed full-neighborhood signatures + query-side structural operators preserving indexed retrieval)
+- Across the Beam, Along the Path: Learning to Survive Beam Search in Generative Recommendation (B-Alive) — Renmin University of China / Tencent Inc., arXiv 2612.49878 (bottleneck-gap path loss for SID beam search)
 - From Pretrained LLMs to Industrial Generative Retrieval: Adaptation, Personalization, and Efficiency (KAD) — Kuaishou Technology, arXiv 2612.48404 (WideTuning FFN channel expansion + InterGate soft-token profile gating + GRBeam, +2.23% revenue on Kuaishou e-commerce advertising) [opensource]
 - ColdCast: Building and Operating a Generative Audience Index for Cold-Start Commerce Videos — ByteDance, arXiv 2612.46318 (hourly inverted generative audience-code index for serving-time-free cold-start retrieval)
 - TFM-Rank: Efficient In-Context Learning to Rank with Tabular Foundation Models — The Hong Kong Polytechnic University, arXiv 2612.46070 (adaptive query clustering and anchored context compression scale TFM ICL-to-rank) [opensource]
@@ -1274,6 +1291,7 @@
 - The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search (Scalpel Edit) — Yuanbao Team, Tencent, arXiv 2612.40698 (regularized least-squares margin editing of selected ranker weights for vertical specialization)
 
 ### Graph-based Recommendation
+- SURF: Expressive Structural Adaptation for Billion-Scale Link Prediction with Graph Foundation Models — Snap Inc. / Rice University, arXiv 2612.49730 (retrieval-compatible structural adaptation on HGT with 73.4%-183.6% production MRR gains)
 - A Text-Attentive GCN for Scholarly Paper Recommendation on the AMiner Citation Network (Text-Attentive GCN) — BPIT, GGSIPU, arXiv 2612.13931 (citation/co-author GCN fused with TF-IDF text attention and cluster pseudo-labels)
 - Learning-Free Attribute Hypergraphs for Relational Retrieval (Attribute Hypergraphs) — Keio University / Dai Nippon Printing, arXiv 2612.15128 (random-walk, one-step and BM25 scores on shared-attribute hypergraphs match trained GNNs)
 - Adapting Knowledge Graphs for Behavior Denoising in Sequential Recommendation (AdaptedKG)
@@ -1856,6 +1874,10 @@
 - Etsy Expert-Aligned LLM Annotator — arXiv 2612.22527 (self-consistent reasoning aligns an LLM judge with subjective marketplace relevance labels)
 
 ### LLM-based Recommendation
+- WSP4Rec: Towards Controllable Weight-Space Programming for Recommender Systems — Fudan University / Kuaishou Technology / Tongji University / Shanghai University of Finance and Economics, arXiv 2612.50459 (principle-guided LLM weight-space programmer and critic)
+- LaMR: Latent Memory for Long-Horizon Recommendation Agents — The Hong Kong Polytechnic University, arXiv 2612.50101 (generation-free latent hidden-state memory with semantic-collaborative codebook)
+- From Brand Preference to Position Bias: How Marketing Claims Reshape LLM Product Recommendations — Trine University, arXiv 2612.49494 (paired-order audit of marketing claims and position bias) [opensource]
+- Visibility in Generative Search: The Role of Engagement Signals — Toronto Metropolitan University, AAAI 2027, arXiv 2612.49665 (engagement-signal citation bias) [opensource]
 - Noise-tolerant Interest-Chain Distillation from Heterogeneous Evidence for LLM-based Recommendation Systems (NICD) — Beijing University of Technology, arXiv 2612.42006 (heterogeneous evidence profiling + uncertainty-aware interest-chain distillation) [opensource]
 - Knowing How to Profile: Difficulty-Adaptive Inference for Reliable User Profiling (DAUPI) — University of Chinese Academy of Sciences / ICT CAS, arXiv 2612.36552 (routes each user attribute by evidence state to direct extraction, aggregation or conflict verification with calibrated acceptance)
 - Is it Explanation or Control? An Experimental Study of Counterfactual Explanations and User Control in News Recommender Systems (Explanation or Control) — Jheronimus Academy of Data Science / Eindhoven University of Technology / University of Amsterdam, IUI 2027, arXiv 2612.17106 (NewsFlow 2×2 study of counterfactual explanations and reading-history control)
@@ -2201,6 +2223,8 @@
 - Real-Time Adaptive Tour Recommendation with Agentic AI — Singapore University of Social Sciences / Singapore Management University, arXiv 2612.34647
 
 ### Memory Augmentation
+- LaMR: Latent Memory for Long-Horizon Recommendation Agents — The Hong Kong Polytechnic University, arXiv 2612.50101 (fixed-size continuous hidden-state memory with recurrent memory update and anchored reading)
+- Eliciting User Intent through Adaptive Multiple-Choice Questions for Interactive Recommendation (ChoiceRec) — Leiden University / Shandong University, arXiv 2612.49707 (Bayesian latent intent memory with Laplace posterior updates)
 - CMR: Content-Anchored Selective Memory Retrieval for Long-Sequence Recommendation (CMR) — Zhejiang University of Technology, arXiv 2612.48366 (fixed-budget selective readout anchored on frozen offline content keys for catalog transfer) [opensource]
 - Hierarchical Conditional Transition Memory for Generative Recommendation (HCTM) — USTC / BUPT / Shanxi University, arXiv 2612.03251 (item-internal bigram memory + prefix-conditioned successor memory with gated residual fusion)
 - HEM-Med: A Hierarchical Agentic Memory Framework for Safe Multi-Center Medication Recommendation (HEM-Med) — Qilu University of Technology / UTS, arXiv 2610.20191
@@ -2240,6 +2264,7 @@
 - MemVista: Domain-Adaptive User Memory Evolution for LLM Recommendation Agents — Institute of Automation, Chinese Academy of Sciences / JD.com, arXiv 2612.34311
 
 ### Model / Architecture
+- SURF: Expressive Structural Adaptation for Billion-Scale Link Prediction with Graph Foundation Models — Snap Inc. / Rice University, arXiv 2612.49730 (relation-conditioned query-side structural operators on a frozen shared HGT backbone)
 - RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving — Tencent, arXiv 2612.26106 (DASE/TASE encoders plus SeqDecoder with Seq Memory Tokens for dense-sequence co-scaling)
 - From Stable Semantics to Fine-grained Signals: Hierarchical Semantic Residual Learning (HSRL) — Meta, arXiv 2612.15929 (distilled proxy inside residual tiers prevents coarse-signal relearning)
 - Affective Music Recommendation: A Rollout-Based World Model for Offline Preference Optimization (AMRS)
@@ -2526,6 +2551,7 @@
 - CC-Gittins: Cost-Efficient Pareto Recommendation for LLM Agentic Workflows — Columbia University / Microsoft, arXiv 2610.26676 [opensource]
 
 ### Re-ranking
+- GainRank: Marginal-Gain Reranking for Deep-Research Agents — The University of Queensland / Keenable.ai, arXiv 2612.49492 (visit-history-conditioned marginal-gain cross-encoder, +7.0-8.0pp accuracy)
 - A Second Look at System One: What Reranking Benchmarks Miss — Scrunch AI, arXiv 2612.45640 (unjudged-passage audit of the reranker-vs-decision-model gap)
 - Screening tables as supervision: a contemporary reaction benchmark and data-efficient condition recommendation (SCORank) — SJTU / Shanghai AI Laboratory / HIT / Wuhan University, arXiv 2612.45937 (open-ended contextual ranking of reaction conditions)
 - Exposure-Aware Generative Creator Ranking (REDS) — Toronto Metropolitan University, arXiv 2612.42165 (exposure-aware distribution shaping for generative creator ranking) [opensource]
@@ -2816,6 +2842,7 @@
 - SARAF: Review-guided Sequence Augmentation with Reasoning and AI Feedback (SARAF) — National University of Singapore / Singapore Management University, arXiv 2612.40880 (Direct Preference Optimization over LLM-generated augmentation candidates)
 
 ### Retrieval / Representation
+- SURF: Expressive Structural Adaptation for Billion-Scale Link Prediction with Graph Foundation Models — Snap Inc. / Rice University, arXiv 2612.49730 (full-neighborhood node signatures with indexed retrieval compatibility)
 - After Cold Start: Why Post-Cutoff Items Still Miss the Candidate List — Tongji University / Hunan University, arXiv 2612.45997 (selective post-cutoff neighbor expansion at ranks 33-64 recovers fresh-item coverage)
 - Beyond the Top-K: Iterative Retrieval Refinement Lets a Weak Retriever Identify Products (IRR) — Harvard University et al., arXiv 2612.26040 (training-free VLM-guided coarse-to-fine retrieval refinement for product identification)
 - ARMED: Adaptive Retrieval-Augmented Medication Recommendation (ARMED) — UX Factory / KAIST, ICTAI 2026, arXiv 2610.16440
@@ -3156,6 +3183,8 @@
 - Preference Optimization for LLM-Native Music Recommendation — Meta Platforms, arXiv 2612.34227
 
 ### Sequential Modeling / RoPE
+- LaMR: Latent Memory for Long-Horizon Recommendation Agents — The Hong Kong Polytechnic University, arXiv 2612.50101 (chain-wise next-item prediction supervises recurrent latent states)
+- InfoDCL: Informative Noise Enhanced Diffusion Based Contrastive Learning — Beijing Institute of Technology / Xi'an Jiaotong University, arXiv 2512.16576 (semantic-informed diffusion contrastive views for sequential interaction graphs)
 - CMR: Content-Anchored Selective Memory Retrieval for Long-Sequence Recommendation (CMR) — Zhejiang University of Technology, arXiv 2612.48366 (controlled-comparison fixed-budget readout with frozen content keys for next-item prediction) [opensource]
 - A Comparative Study of Recommendation Algorithms for E-commerce Under Data Sparsity — Vietnam National University, Hanoi / Foreign Trade University, arXiv 2612.46741 (SASRec and LightGCN lead at AIU 9+, NeuMF and SASRec excel for short histories) [opensource]
 - Learning spatiotemporal preferences from online travelogues for tourist itinerary planning (SA-MEIRL) — HKUST-GZ / University of Hong Kong, arXiv 2612.45916 (multi-day route sequence generation)
